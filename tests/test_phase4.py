@@ -141,3 +141,20 @@ def test_configurable_rules_and_pipeline() -> None:
     assert is_it is True
     assert updated.it_relevance == ITRelevance.HIGH
     assert updated.employment_type == EmploymentType.CONTRACTUAL
+
+
+def test_project_and_contractual_beat_boilerplate_internship_mentions() -> None:
+    _, clf = _load_configs()
+    res_project = classify_employment(
+        "Walk-in for Project Engineer on project basis. Note: Internship period will not be counted as experience.",
+        "Autonomous",
+        clf,
+    )
+    assert res_project.employment_type == EmploymentType.PROJECT_BASED
+
+    res_walkin = classify_employment(
+        "Walk-In interview for Software Developer. Past internship does not qualify as work experience.",
+        "PSU",
+        clf,
+    )
+    assert res_walkin.employment_type == EmploymentType.CONTRACTUAL

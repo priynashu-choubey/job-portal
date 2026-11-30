@@ -207,3 +207,17 @@ def test_http_client_aborts_oversized_response() -> None:
     with pytest.raises(ValueError, match="Content-Length exceeds"):
         client.get("https://example.gov.in/huge.pdf", max_bytes=1024)
     client.close()
+
+
+def test_discover_pdf_links_skips_administrative_noise() -> None:
+    html = """
+    <html><body>
+      <a href="/Circular-Holidays-2026.pdf">Holidays</a>
+      <a href="/Jobseeker_registration_flowchart.pdf">Registration Flowchart</a>
+      <a href="/Written_Exam_Result_Project_Engineer.pdf">Written Examination Result for Project Engineer</a>
+      <a href="/Application-Form-Walk-In.pdf">Application Form for Walk-In Interview</a>
+      <a href="/advt_programmer_2026.pdf">Advertisement for Programmer</a>
+    </body></html>
+    """
+    links = discover_pdf_links(html, "https://www.cdac.in/careers")
+    assert [link.url for link in links] == ["https://www.cdac.in/advt_programmer_2026.pdf"]

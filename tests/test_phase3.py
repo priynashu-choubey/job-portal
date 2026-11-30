@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import fitz
 
-from backend.database.schemas import Notification
+from backend.database.schemas import ApplicationStatus, Notification, VerificationStatus
 from backend.extractors.pdf_extractor import (
     extract_document_text,
     extract_text_pdfplumber,
@@ -13,7 +13,10 @@ from backend.extractors.pdf_extractor import (
 )
 from backend.extractors.vacancy_extractor import (
     extract_age_limit,
+    extract_application_url,
     extract_dates,
+    extract_description_summary,
+    extract_experience,
     extract_location,
     extract_qualifications,
     extract_salary,
@@ -145,3 +148,56 @@ def test_end_to_end_pdf_to_validated_vacancy() -> None:
     assert vac.application_end_date == "2026-12-20"
     assert vac.state == "Madhya Pradesh" and vac.district == "Bhopal"
     assert vac.official_notification_url == "https://mpsedc.mp.gov.in/ap.pdf"
+
+
+def test_extended_dates_details_and_non_recruitment_guard() -> None:
+    assert parse_indian_date("22nd November 2026") == "2026-11-22"
+    assert parse_indian_date("15.12.2026") == "2026-12-15"
+
+    rich_text = """
+    Notification Date: 01.11.2026
+    Post Name: System Analyst
+    Experience Required: 3 years in Linux and PostgreSQL administration
+    Apply Online: https://apply.mpsedc.mp.gov.in/portal
+    Last Date for Submission of Online Application:
+    15.12.2026
+    """
+    dates = extract_dates(rich_text)
+    assert dates["notification_date"] == "2026-11-01"
+    assert dates["application_end_date"] == "2026-12-15"
+    assert "3 years" in extract_experience(rich_text)
+    assert extract_application_url(rich_text, "https://mpsedc.mp.gov.in/ad.pdf") == "https://apply.mpsedc.mp.gov.in/portal"
+    assert "System Analyst" in extract_description_summary(rich_text)
+
+    closed_notif = Notification(
+        notification_id="mpsedc-old-1",
+        source_id="mpsedc-mp",
+        organization="MPSEDC",
+        title="System Analyst Notice",
+        official_notification_url="https://mpsedc.mp.gov.in/ad.pdf",
+        source_url="https://mpsedc.mp.gov.in/jobs",
+        document_hash="h1",
+        first_discovered_at="2025-01-01T10:00:00+00:00",
+    )
+    keywords_cfg = json.loads((CONFIG_DIR / "keywords.json").read_text(encoding="utf-8"))
+    closed_vacs = extract_vacancies_from_text(
+        "Post Name: System Analyst\nLast Date: 10.01.2025\nQualification: MCA",
+        closed_notif,
+        "State Government",
+        keywords_cfg,
+    )
+    assert len(closed_vacs) == 1
+    assert closed_vacs[0].application_status == ApplicationStatus.CLOSED
+    assert closed_vacs[0].verification_status == VerificationStatus.EXPIRED
+
+    noise_notif = Notification(
+        notification_id="cdac-noise-1",
+        source_id="cdac-india",
+        organization="C-DAC",
+        title="Written Examination Result for Project Engineer",
+        official_notification_url="https://cdac.in/Written_Exam_Result.pdf",
+        source_url="https://cdac.in/careers",
+        document_hash="h2",
+        first_discovered_at="2026-11-27T10:00:00+00:00",
+    )
+    assert extract_vacancies_from_text("Project Engineer result", noise_notif, "Autonomous", keywords_cfg) == []

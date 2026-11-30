@@ -15,7 +15,7 @@ from backend.database.json_store import JsonStorageBackend
 from backend.database.schemas import Source
 from backend.logger import get_logger
 from backend.notifications.telegram_bot import TelegramConfig, TelegramNotifier
-from backend.pipeline import run_full_pipeline
+from backend.pipeline import reprocess_stored_notifications, run_full_pipeline
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT_DIR / "config"
@@ -29,6 +29,18 @@ def load_settings(config_dir: Path = CONFIG_DIR) -> Dict:
 def load_configured_sources(config_dir: Path = CONFIG_DIR) -> List[Source]:
     data = json.loads((config_dir / "sources.json").read_text(encoding="utf-8"))
     return [Source.model_validate(item) for item in data.get("sources", [])]
+
+
+def _build_http_client(settings: Dict) -> SafeHttpClient:
+    crawler_cfg = settings.get("crawler", {})
+    return SafeHttpClient(
+        timeout_seconds=crawler_cfg.get("request_timeout_seconds", 20),
+        max_retries=crawler_cfg.get("max_retries", 3),
+        backoff_factor=crawler_cfg.get("backoff_factor", 1.5),
+        per_domain_delay_seconds=crawler_cfg.get("per_domain_delay_seconds", 2.0),
+        user_agent=crawler_cfg.get("user_agent", "GovITJobsIndiaBot/1.0"),
+        respect_robots_txt=crawler_cfg.get("respect_robots_txt", True),
+    )
 
 
 def validate_project(config_dir: Path = CONFIG_DIR, data_dir: Path = DATA_DIR) -> bool:
@@ -60,16 +72,7 @@ def run_crawl(
     force: bool = False,
 ) -> Dict[str, int]:
     """Run the source monitoring engine across configured sources."""
-    settings = load_settings(config_dir)
-    crawler_cfg = settings.get("crawler", {})
-    client = SafeHttpClient(
-        timeout_seconds=crawler_cfg.get("request_timeout_seconds", 20),
-        max_retries=crawler_cfg.get("max_retries", 3),
-        backoff_factor=crawler_cfg.get("backoff_factor", 1.5),
-        per_domain_delay_seconds=crawler_cfg.get("per_domain_delay_seconds", 2.0),
-        user_agent=crawler_cfg.get("user_agent", "GovITJobsIndiaBot/1.0"),
-        respect_robots_txt=crawler_cfg.get("respect_robots_txt", True),
-    )
+    client = _build_http_client(load_settings(config_dir))
     try:
         monitor = SourceMonitor(JsonStorageBackend(data_dir), client)
         return monitor.run(load_configured_sources(config_dir), force=force)
@@ -82,6 +85,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--validate", action="store_true", help="Validate configs and data")
     parser.add_argument("--crawl", action="store_true", help="Run source monitoring engine")
     parser.add_argument("--pipeline", action="store_true", help="Run full crawl, extract, and classify pipeline")
+    parser.add_argument("--reprocess", action="store_true", help="Re-extract and re-classify stored notifications")
     parser.add_argument("--force", action="store_true", help="Ignore crawl frequency intervals")
     parser.add_argument("--notify", action="store_true", help="Send Telegram notifications")
     parser.add_argument("--dry-run", action="store_true", help="Run notifications without sending")
@@ -110,30 +114,31 @@ def main(argv: Optional[List[str]] = None) -> int:
         logger.info("Crawl summary: %s | health=%s", summary, health)
         return 0
 
-    if args.pipeline:
-        settings = load_settings(CONFIG_DIR)
-        crawler_cfg = settings.get("crawler", {})
+    if args.pipeline or args.reprocess:
         keywords_cfg = json.loads((CONFIG_DIR / "keywords.json").read_text(encoding="utf-8"))
         classifications_cfg = json.loads(
             (CONFIG_DIR / "classifications.json").read_text(encoding="utf-8")
         )
-        client = SafeHttpClient(
-            timeout_seconds=crawler_cfg.get("request_timeout_seconds", 20),
-            max_retries=crawler_cfg.get("max_retries", 3),
-            backoff_factor=crawler_cfg.get("backoff_factor", 1.5),
-            per_domain_delay_seconds=crawler_cfg.get("per_domain_delay_seconds", 2.0),
-            user_agent=crawler_cfg.get("user_agent", "GovITJobsIndiaBot/1.0"),
-            respect_robots_txt=crawler_cfg.get("respect_robots_txt", True),
-        )
+        client = _build_http_client(settings)
         try:
-            summary = run_full_pipeline(
-                storage=JsonStorageBackend(DATA_DIR),
-                client=client,
-                configured_sources=load_configured_sources(CONFIG_DIR),
-                keywords_cfg=keywords_cfg,
-                classifications_cfg=classifications_cfg,
-                force=args.force,
-            )
+            if args.pipeline:
+                summary = run_full_pipeline(
+                    storage=JsonStorageBackend(DATA_DIR),
+                    client=client,
+                    configured_sources=load_configured_sources(CONFIG_DIR),
+                    keywords_cfg=keywords_cfg,
+                    classifications_cfg=classifications_cfg,
+                    force=args.force,
+                    reprocess=args.reprocess,
+                )
+            else:
+                summary = reprocess_stored_notifications(
+                    storage=JsonStorageBackend(DATA_DIR),
+                    client=client,
+                    configured_sources=load_configured_sources(CONFIG_DIR),
+                    keywords_cfg=keywords_cfg,
+                    classifications_cfg=classifications_cfg,
+                )
             save_crawl_state(JsonStorageBackend(DATA_DIR), DATA_DIR / "crawl_state.json")
             logger.info("Pipeline summary: %s", summary)
         finally:

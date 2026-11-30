@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Dict, List, Optional, Tuple
 
 from backend.database.schemas import (
@@ -21,8 +21,8 @@ _MONTHS = (
 
 _DATE_PATTERNS = [
     r"\b\d{4}-\d{2}-\d{2}\b",
-    r"\b\d{1,2}[/-]\d{1,2}[/-]\d{4}\b",
-    rf"\b\d{{1,2}}\s+(?:{_MONTHS})\s+\d{{4}}\b",
+    r"\b\d{1,2}[./-]\d{1,2}[./-]\d{4}\b",
+    rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+(?:{_MONTHS})\s*,?\s*\d{{4}}\b",
 ]
 
 _MP_DISTRICTS = (
@@ -30,12 +30,22 @@ _MP_DISTRICTS = (
     "Satna", "Dewas", "Ratlam", "Chhindwara", "Katni", "Singrauli", "Vidisha",
 )
 
+_NON_RECRUITMENT_DOC_RE = re.compile(
+    r"(?:written\s+exam(?:ination)?\s+result|list\s+of\s+selected\s+candidates|"
+    r"application\s+form\b|application\s+format\b|interview\s+application|"
+    r"circular[\s_-]+holidays|holiday\s+list|registration\s+flowchart|"
+    r"model\s+career\s+center|syllabus\b|admit\s+card|answer\s+key)",
+    flags=re.IGNORECASE,
+)
+
 
 def parse_indian_date(raw: str) -> Optional[str]:
     """Normalize common Indian date strings to ISO 8601 (YYYY-MM-DD)."""
-    cleaned = re.sub(r"\s+", " ", raw.strip())
+    cleaned = re.sub(r"\b(\d{1,2})(?:st|nd|rd|th)\b", r"\1", raw.strip(), flags=re.IGNORECASE)
+    cleaned = cleaned.replace(",", " ")
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
     for fmt in (
-        "%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d %B %Y", "%d %b %Y",
+        "%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y", "%d %B %Y", "%d %b %Y",
     ):
         try:
             return datetime.strptime(cleaned, fmt).strftime("%Y-%m-%d")
@@ -46,7 +56,7 @@ def parse_indian_date(raw: str) -> Optional[str]:
 
 def _find_labeled_date(text: str, label_pattern: str) -> Optional[str]:
     date_union = "|".join(_DATE_PATTERNS)
-    pattern = rf"(?:{label_pattern})[^\n\r:]*[:\-]?\s*({date_union})"
+    pattern = rf"(?:{label_pattern})[^\n\r:]{{0,45}}(?:\r?\n[^\n\r]{{0,25}})?[:\-]?\s*({date_union})"
     match = re.search(pattern, text, flags=re.IGNORECASE)
     return parse_indian_date(match.group(1)) if match else None
 
@@ -55,13 +65,16 @@ def extract_dates(text: str) -> Dict[str, Optional[str]]:
     """Extract notification, application start, and application end dates."""
     return {
         "notification_date": _find_labeled_date(
-            text, r"notification\s*date|dated|date\s*of\s*issue"
+            text, r"notification\s*date|date\s*of\s*(?:issue|publication|advt)|dated"
         ),
         "application_start_date": _find_labeled_date(
             text, r"start\s*date|opening\s*date|commencement|apply\s*from"
         ),
         "application_end_date": _find_labeled_date(
-            text, r"last\s*date|closing\s*date|end\s*date|deadline|apply\s*till|up\s*to"
+            text,
+            r"last\s*date(?:\s*(?:of|for)\s*(?:submission|applying|receipt|online\s*application))?"
+            r"|closing\s*date|end\s*date|deadline|apply\s*(?:till|up\s*to|on\s*or\s*before)"
+            r"|walk[\s\-]*in(?:\s*interview)?\s*(?:date|on)",
         ),
     }
 
@@ -125,10 +138,53 @@ def extract_age_limit(text: str) -> str:
     return candidate
 
 
+def extract_experience(text: str) -> str:
+    """Extract explicit post-qualification experience requirement when present."""
+    match = re.search(
+        r"(?:experience(?:\s*required)?|post[\s\-]*qualification\s*experience)[^\n\r:]{0,20}[:\-]\s*([^\n\r]{3,80})",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if match:
+        candidate = re.sub(r"\s+", " ", match.group(1)).strip(" .")
+        if re.search(r"\b(?:\d+|fresher|nil|essential)\b", candidate, flags=re.IGNORECASE):
+            return candidate
+    inline = re.search(
+        r"\bminimum\s+\d+\s*(?:\+\s*)?(?:years?|yrs?)\s+(?:of\s+)?(?:relevant\s+|post[\s\-]*qualification\s+)?experience\b",
+        text,
+        flags=re.IGNORECASE,
+    )
+    return inline.group(0).strip() if inline else ""
+
+
+def extract_application_url(text: str, official_pdf_url: str) -> str:
+    """Extract explicit online application URL when distinct from the PDF URL."""
+    match = re.search(
+        r"(?:apply\s*online|application\s*(?:link|portal)|online\s*registration)[^\n\r]{0,40}?(https?://[^\s<>\"')\]]+)",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if not match:
+        return ""
+    candidate = match.group(1).rstrip(".,;:")
+    return "" if candidate == official_pdf_url else candidate
+
+
+def extract_description_summary(text: str, max_chars: int = 480) -> str:
+    """Extract a clean plain-text excerpt from the notice without fabricating prose."""
+    cleaned = re.sub(r"\s+", " ", text).strip()
+    if len(cleaned) < 20:
+        return ""
+    if len(cleaned) <= max_chars:
+        return cleaned
+    clipped = cleaned[:max_chars].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return f"{clipped}…"
+
+
 def extract_vacancies_count(text: str) -> Optional[int]:
     """Extract integer vacancy count when specified, ignoring year numbers."""
     match = re.search(
-        r"(?:total\s*vacancies|no\.?\s*of\s*posts?|vacancies|number\s*of\s*vacancies)\s*[:\-]?\s*(\d{1,4})\b",
+        r"(?:total\s*vacancies|no\.?\s*of\s*posts?|vacancies|number\s*of\s*vacancies|posts)\s*[:\-]?\s*(\d{1,4})\b",
         text,
         flags=re.IGNORECASE,
     )
@@ -177,6 +233,12 @@ def extract_designations(text: str, keywords_cfg: Dict) -> List[str]:
     return found
 
 
+def _clean_slug_title(raw: str) -> str:
+    cleaned = re.sub(r"[_]+", " ", raw)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" -.")
+    return cleaned
+
+
 def _resolve_fallback_title(text: str, notif_title: str, pdf_url: str) -> str:
     """Pick a meaningful post title when no configured designation matched."""
     post_match = re.search(
@@ -193,7 +255,23 @@ def _resolve_fallback_title(text: str, notif_title: str, pdf_url: str) -> str:
         cleaned = re.sub(r"[-_]+", " ", cleaned).strip()
         if cleaned:
             return cleaned
-    return notif_title
+    return _clean_slug_title(notif_title)
+
+
+def _derive_application_status(end_date_iso: Optional[str]) -> ApplicationStatus:
+    if not end_date_iso:
+        return ApplicationStatus.UNKNOWN
+    try:
+        end_dt = date.fromisoformat(end_date_iso)
+    except ValueError:
+        return ApplicationStatus.UNKNOWN
+    return ApplicationStatus.CLOSED if end_dt < datetime.now(timezone.utc).date() else ApplicationStatus.OPEN
+
+
+def is_non_recruitment_document(notif_title: str, pdf_url: str) -> bool:
+    """Return True if the notification title or URL is clearly not a job opening notice."""
+    combined = f"{notif_title} {pdf_url}"
+    return bool(_NON_RECRUITMENT_DOC_RE.search(combined))
 
 
 def extract_vacancies_from_text(
@@ -204,16 +282,29 @@ def extract_vacancies_from_text(
     default_state: str = "",
 ) -> List[Vacancy]:
     """Build validated Vacancy records from extracted document text."""
+    if is_non_recruitment_document(notification.title, notification.official_notification_url):
+        return []
+
     now_iso = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     dates = extract_dates(text)
     quals, degrees, branches = extract_qualifications(text, keywords_cfg)
     sal_min, sal_max, sal_desc = extract_salary(text)
     age_limit = extract_age_limit(text)
+    experience = extract_experience(text)
+    app_url = extract_application_url(text, notification.official_notification_url)
+    summary = extract_description_summary(text)
     vac_count = extract_vacancies_count(text)
     location, state, district = extract_location(text, default_state=default_state)
     designations = extract_designations(text, keywords_cfg) or [
         _resolve_fallback_title(text, notification.title, notification.official_notification_url)
     ]
+
+    app_status = _derive_application_status(dates["application_end_date"])
+    ver_status = (
+        VerificationStatus.EXPIRED
+        if app_status == ApplicationStatus.CLOSED
+        else VerificationStatus.AWAITING_VERIFICATION
+    )
 
     vacancies: List[Vacancy] = []
     for idx, post in enumerate(designations, start=1):
@@ -224,12 +315,15 @@ def extract_vacancies_from_text(
                 organization=notification.organization,
                 organization_category=organization_category,
                 post_name=post,
+                job_description=summary,
+                employer=notification.organization,
                 job_location=location,
                 state=state,
                 district=district,
                 qualification=quals,
                 eligible_degrees=degrees,
                 eligible_branches=branches,
+                experience_required=experience,
                 age_limit=age_limit,
                 salary_min=sal_min,
                 salary_max=sal_max,
@@ -237,13 +331,14 @@ def extract_vacancies_from_text(
                 vacancies_count=vac_count,
                 application_start_date=dates["application_start_date"],
                 application_end_date=dates["application_end_date"],
-                notification_date=dates["notification_date"],
+                notification_date=dates["notification_date"] or notification.notification_date,
+                application_url=app_url,
                 official_notification_url=notification.official_notification_url,
                 source_url=notification.source_url,
                 document_hash=notification.document_hash,
                 it_relevance=ITRelevance.LOW,
-                verification_status=VerificationStatus.AWAITING_VERIFICATION,
-                application_status=ApplicationStatus.UNKNOWN,
+                verification_status=ver_status,
+                application_status=app_status,
                 first_discovered_at=notification.first_discovered_at,
                 last_updated_at=now_iso,
             )

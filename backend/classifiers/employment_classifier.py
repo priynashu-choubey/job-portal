@@ -10,9 +10,9 @@ from backend.database.schemas import EmploymentType
 
 _PRIORITY_ORDER = (
     EmploymentType.OUTSOURCED,
-    EmploymentType.APPRENTICESHIP,
     EmploymentType.PROJECT_BASED,
     EmploymentType.CONTRACTUAL,
+    EmploymentType.APPRENTICESHIP,
     EmploymentType.TEMPORARY,
     EmploymentType.PSU_REGULAR,
     EmploymentType.PERMANENT,

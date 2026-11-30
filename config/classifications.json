@@ -85,7 +85,10 @@
       "project based",
       "under project",
       "project staff",
-      "co-terminus with project"
+      "co-terminus with project",
+      "project engineer",
+      "project manager",
+      "project associate"
     ],
     "Contractual Job": [
       "contractual",
@@ -94,7 +97,9 @@
       "fixed term",
       "fixed-term",
       "fixed term engagement",
-      "consolidated pay"
+      "consolidated pay",
+      "walk-in",
+      "walk in"
     ],
     "Temporary Job": [
       "temporary",

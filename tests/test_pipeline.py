@@ -111,4 +111,18 @@ def test_full_pipeline_crawl_extract_classify_and_dedup(tmp_path: Path) -> None:
     )
     assert summary2["vacancies_added"] == 0
     assert summary2["total_vacancies"] == 1
+
+    # Reprocess mode must refresh extracted fields cleanly without duplicating
+    re_summary = run_full_pipeline(
+        storage=store,
+        client=client,
+        configured_sources=[source],
+        keywords_cfg=keywords_cfg,
+        classifications_cfg=classifications_cfg,
+        force=True,
+        reprocess=True,
+    )
+    assert re_summary["reprocessed_notifications"] == 2
+    assert re_summary["total_vacancies"] == 1
+    assert store.load_vacancies()[0].application_end_date == "2026-12-31"
     client.close()

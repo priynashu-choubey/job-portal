@@ -67,8 +67,47 @@ _SKIP_PDF_KEYWORDS = (
     "pwd_certificate",
     "application-form",
     "application-format",
+    "application form",
+    "application format",
+    "holiday",
+    "circular",
+    "flowchart",
+    "appeal",
+    "model career",
+    "model-career",
+    "selected candidate",
+    "selected-candidate",
+    "merit list",
+    "merit-list",
+    "admit card",
+    "admit-card",
+    "answer key",
+    "answer-key",
     "csr",
     "result",
+)
+_HARD_NON_RECRUITMENT = (
+    "holiday",
+    "circular",
+    "flowchart",
+    "appeal",
+    "model career",
+    "model-career",
+    "syllabus",
+    "application form",
+    "application format",
+    "application-form",
+    "application-format",
+    "selected candidate",
+    "selected-candidate",
+    "merit list",
+    "merit-list",
+    "admit card",
+    "admit-card",
+    "answer key",
+    "answer-key",
+    "written examination result",
+    "written exam result",
 )
 _RECRUIT_KEEP_KEYWORDS = (
     "recruit",
@@ -90,6 +129,8 @@ _RECRUIT_KEEP_KEYWORDS = (
 
 def _is_likely_non_recruitment_pdf(url: str, title: str) -> bool:
     combined = f"{url} {title}".lower()
+    if any(k in combined for k in _HARD_NON_RECRUITMENT):
+        return True
     if any(k in combined for k in _RECRUIT_KEEP_KEYWORDS):
         return False
     return any(k in combined for k in _SKIP_PDF_KEYWORDS)
@@ -162,7 +203,6 @@ class SourceMonitor:
         try:
             page = self.client.get(source.recruitment_page_url)
             html_text = page.content.decode("utf-8", errors="replace")
-            page_hash = compute_sha256(page.content)
             pdf_links = discover_pdf_links(html_text, page.url)[:max_pdfs]
 
             for link in pdf_links:
@@ -199,7 +239,7 @@ class SourceMonitor:
                     )
                 )
 
-            if new_notifications or page_hash not in existing_hashes:
+            if new_notifications:
                 source.last_detected_change_at = now_iso
             source.last_successful_check_at = now_iso
             source.health_status = HealthStatus.HEALTHY
