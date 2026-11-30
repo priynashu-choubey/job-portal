@@ -1,0 +1,44 @@
+name: Scheduled Crawl & Telegram Notify
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crawl-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Tesseract OCR
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Run full crawl, extract, and classify pipeline
+        run: python -m backend.main --pipeline
+      - name: Validate data schemas before commit
+        run: python -m backend.main --validate
+      - name: Send Telegram alerts (if configured)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_MP_CHAT_ID: ${{ secrets.TELEGRAM_MP_CHAT_ID }}
+        run: python -m backend.main --notify
+      - name: Commit updated data files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): update crawl state and notifications"
+            git push
+          fi

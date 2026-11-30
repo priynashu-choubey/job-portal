@@ -1,0 +1,120 @@
+{
+  "version": "1.0",
+  "employment_types": [
+    "Permanent Government Job",
+    "Regular PSU Job",
+    "Contractual Job",
+    "Outsourced Job",
+    "Project-Based Job",
+    "Temporary Job",
+    "Apprenticeship / Internship",
+    "Unclassified / Needs Verification"
+  ],
+  "relevance_levels": [
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+  ],
+  "verification_statuses": [
+    "Official notification verified",
+    "Official recruitment page detected",
+    "Extracted details awaiting verification",
+    "Needs manual review",
+    "Updated notification available",
+    "Cancelled",
+    "Expired"
+  ],
+  "relevance_rules": {
+    "department_keywords": [
+      "information technology",
+      "computer science",
+      "software",
+      "e-governance",
+      "cyber security",
+      "cybersecurity",
+      "data centre",
+      "data center",
+      "network",
+      "it cell",
+      "computer cell"
+    ],
+    "responsibility_keywords": [
+      "software development",
+      "web application",
+      "database administration",
+      "network administration",
+      "system administration",
+      "python",
+      "java",
+      "sql",
+      "cloud",
+      "cybersecurity",
+      "api",
+      "devops",
+      "programming",
+      "full stack",
+      "linux"
+    ],
+    "diploma_keywords": [
+      "pgdca",
+      "dca",
+      "diploma in computer",
+      "diploma in it",
+      "diploma in information technology",
+      "doeacc",
+      "nielit o level",
+      "nielit a level"
+    ]
+  },
+  "employment_rules": {
+    "Outsourced Job": [
+      "outsourced",
+      "outsourcing",
+      "manpower agency",
+      "staffing agency",
+      "deployed through"
+    ],
+    "Apprenticeship / Internship": [
+      "apprentice",
+      "apprenticeship",
+      "internship",
+      "nats"
+    ],
+    "Project-Based Job": [
+      "project-based",
+      "project based",
+      "under project",
+      "project staff",
+      "co-terminus with project"
+    ],
+    "Contractual Job": [
+      "contractual",
+      "on contract",
+      "contract basis",
+      "fixed term",
+      "fixed-term",
+      "fixed term engagement",
+      "consolidated pay"
+    ],
+    "Temporary Job": [
+      "temporary",
+      "ad-hoc",
+      "adhoc",
+      "purely temporary"
+    ],
+    "Regular PSU Job": [
+      "regular psu",
+      "psu regular",
+      "executive trainee",
+      "management trainee"
+    ],
+    "Permanent Government Job": [
+      "permanent",
+      "regular basis",
+      "direct recruitment",
+      "pay level",
+      "7th cpc",
+      "substantive"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "crawler": {
+    "request_timeout_seconds": 8,
+    "max_retries": 2,
+    "backoff_factor": 1.5,
+    "per_domain_delay_seconds": 1.0,
+    "respect_robots_txt": true,
+    "user_agent": "Mozilla/5.0 (compatible; GovITJobsIndia/1.0; +https://github.com/govit-jobs-india)"
+  },
+  "storage": {
+    "backend": "json",
+    "data_dir": "data"
+  },
+  "logging": {
+    "level": "INFO",
+    "log_file": "logs/govit.log"
+  }
+}

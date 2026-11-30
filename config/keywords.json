@@ -1,0 +1,53 @@
+{
+  "version": "1.0",
+  "high_relevance_designations": [
+    "Software Developer",
+    "Software Engineer",
+    "Programmer",
+    "Assistant Programmer",
+    "Web Developer",
+    "Application Developer",
+    "IT Officer",
+    "IT Manager",
+    "System Administrator",
+    "Network Administrator",
+    "Database Administrator",
+    "Technical Assistant (Computer)",
+    "Computer Operator",
+    "Data Centre Operator",
+    "Project Engineer (IT)",
+    "Technical Resource Person",
+    "Cybersecurity Analyst",
+    "Data Analyst",
+    "AI/ML Engineer",
+    "Technical Support Engineer",
+    "Application Support Engineer",
+    "System Analyst",
+    "Scientific Assistant (Computer Science)",
+    "Computer Faculty",
+    "IT & Network Engineer",
+    "Network Engineer"
+  ],
+  "eligible_degrees": [
+    "B.Tech",
+    "B.E.",
+    "MCA",
+    "BCA",
+    "M.Sc.",
+    "B.Sc.",
+    "M.Tech",
+    "Diploma"
+  ],
+  "eligible_branches": [
+    "Computer Science",
+    "Computer Science and Engineering",
+    "Information Technology",
+    "Computer Applications",
+    "Software Engineering",
+    "Computer Engineering"
+  ],
+  "exclude_general_phrases": [
+    "basic computer knowledge",
+    "working knowledge of computer"
+  ]
+}

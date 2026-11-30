@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Logs & raw downloads
+logs/
+*.log
+raw_documents/
+
+# Environment & secrets
+.env
+.env.*
+
+# Node / Next.js (Phase 5)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# OS
+.DS_Store

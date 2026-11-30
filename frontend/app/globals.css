@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f7f7f5;
+  --bg-surface: #ffffff;
+  --bg-muted: #f0f2f3;
+  --text-primary: #17212b;
+  --text-secondary: #596575;
+  --accent-blue: #174a7e;
+  --accent-blue-hover: #10375e;
+  --accent-amber: #b47b35;
+  --border-default: #dde1e5;
+  --status-success: #23734d;
+  --status-warning: #9a681b;
+  --status-error: #b13c3c;
+
+  --font-heading: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading,
+.font-meta {
+  font-family: var(--font-heading);
+}
+
+h1,
+h2,
+h3 {
+  scroll-margin-top: 5.5rem;
+  text-wrap: balance;
+}
+
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tabular-nums {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+a,
+select,
+input {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* Primary navigation active indicator (shape + >=3:1 contrast) */
+.nav-link-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.625rem 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.nav-link-item:hover {
+  color: var(--text-primary);
+}
+
+.nav-link-item[aria-current="page"] {
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+.nav-link-item[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid var(--accent-blue);
+}
+
+/* Accessible single-row horizontal tablist */
+.gov-tablist {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-muted);
+  scrollbar-width: thin;
+}
+
+.gov-tab {
+  position: relative;
+  flex: none;
+  padding: 0.7rem 1rem;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.gov-tab:hover {
+  color: var(--text-primary);
+  background-color: #e8ecef;
+}
+
+.gov-tab[aria-selected="true"] {
+  color: var(--accent-blue);
+  background-color: var(--bg-surface);
+}
+
+.gov-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid var(--accent-blue);
+}
+
+/* Responsive data table */
+.gov-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(740px, 78dvh);
+  container-type: inline-size;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+}
+
+.gov-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.gov-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border-default);
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.gov-table tbody tr {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
+.gov-table tbody th,
+.gov-table tbody td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid var(--border-default);
+  vertical-align: top;
+  background: var(--bg-surface);
+}
+
+.gov-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  font-weight: 500;
+}
+
+.gov-table tbody tr:last-child th,
+.gov-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.gov-table tbody tr:hover th,
+.gov-table tbody tr:hover td {
+  background: #f5f7f9;
+}
+
+@container (width < 680px) {
+  .gov-table-wrapper {
+    max-block-size: none;
+    border: 0;
+    background: transparent;
+  }
+
+  .gov-table,
+  .gov-table thead,
+  .gov-table tbody,
+  .gov-table tr,
+  .gov-table th,
+  .gov-table td {
+    display: block;
+  }
+
+  .gov-table thead {
+    display: none;
+  }
+
+  .gov-table tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid var(--border-default);
+    border-radius: 4px;
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .gov-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--bg-muted);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .gov-table tbody td {
+    border-bottom: 1px solid var(--bg-muted);
+    padding: 0.55rem 0.9rem;
+  }
+
+  .gov-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .gov-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+}
+
+/* Native top-layer modal drawer */
+.nav-drawer {
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-inline-size: none;
+  max-block-size: none;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.nav-drawer::backdrop {
+  background: rgb(23 33 43 / 0.45);
+}
+
+.nav-drawer-panel {
+  inline-size: min(21rem, 86dvw);
+  block-size: 100dvh;
+  background: var(--bg-surface);
+  border-inline-end: 1px solid var(--border-default);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
