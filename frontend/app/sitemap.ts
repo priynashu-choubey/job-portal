@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllVacancies } from "@/lib/data";
+import { getSiteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -17,16 +18,12 @@ const STATIC_ROUTES = [
   "/organizations/",
   "/sources/",
   "/qualifications/",
-  "/saved/",
   "/archive/",
   "/about/",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://govit-jobs.pages.dev").replace(
-    /\/$/,
-    ""
-  );
+  const siteUrl = getSiteUrl();
   const now = new Date();
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({

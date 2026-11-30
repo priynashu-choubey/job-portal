@@ -1,5 +1,13 @@
 import Link from "next/link";
 import { getActiveVacancies, getSources } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  title: "Government & PSU Organization Directory",
+  description:
+    "Central government bodies, PSUs, research centers, and Madhya Pradesh portals monitored for CS/IT recruitment.",
+  path: "/organizations/",
+});
 
 export default function OrganizationsPage() {
   const sources = getSources();

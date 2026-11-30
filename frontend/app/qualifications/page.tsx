@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { VacancyExplorer } from "@/components/VacancyExplorer";
 import { getActiveVacancies } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  title: "CS & IT Government Jobs by Qualification",
+  description:
+    "Browse verified government Computer Science and IT openings for B.Tech, M.Tech, MCA, BCA, and Diploma holders.",
+  path: "/qualifications/",
+});
 
 const POPULAR_QUALIFICATIONS = ["B.Tech", "MCA", "BCA", "M.Tech", "Diploma", "Computer Science"];
 

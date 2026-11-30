@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
 import { SaveJobButton } from "@/components/SaveJobButton";
@@ -10,6 +11,35 @@ import {
   isClosingSoonClient,
 } from "@/lib/format";
 import { getAllVacancies, getVacancyById } from "@/lib/data";
+import { buildJobPostingJsonLd, buildPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const vacancy = getVacancyById(id);
+  if (!vacancy) {
+    return buildPageMetadata({
+      title: "Recruitment Record Not Found",
+      description: "Requested government CS/IT recruitment record was not found.",
+      path: `/job/${id}/`,
+      noIndex: true,
+    });
+  }
+  const title = formatPostTitle(vacancy.post_name);
+  const quals =
+    vacancy.qualification.length > 0 ? `Qualification: ${vacancy.qualification.join(", ")}. ` : "";
+  const deadline = vacancy.application_end_date
+    ? `Last date: ${formatDateIN(vacancy.application_end_date)}. `
+    : "";
+  return buildPageMetadata({
+    title: `${title} — ${vacancy.organization}`,
+    description: `${title} (${vacancy.employment_type}) at ${vacancy.organization}. ${quals}${deadline}Direct official notification PDF and details.`,
+    path: `/job/${vacancy.vacancy_id}/`,
+  });
+}
 
 export function generateStaticParams() {
   const vacancies = getAllVacancies();
@@ -70,8 +100,11 @@ export default async function VacancyDetailPage({
     .filter((x, idx, arr) => Boolean(x) && arr.indexOf(x) === idx)
     .join(", ");
 
+  const jsonLd = JSON.stringify(buildJobPostingJsonLd(vacancy)).replace(/</g, "\\u003c");
+
   return (
     <div className="space-y-6 max-w-5xl">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDE1E5] pb-3 text-[12px] font-heading">
         <nav aria-label="Breadcrumb" className="text-[#596575] flex items-center gap-2 min-w-0">
           <Link href="/" className="hover:text-[#174A7E] hover:underline shrink-0">

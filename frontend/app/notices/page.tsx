@@ -1,5 +1,13 @@
 import { formatTimestampIN } from "@/lib/format";
 import { getNotifications } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  title: "Official Notices, Corrigenda & Advisories",
+  description:
+    "All raw recruitment PDFs, corrigenda, and exam notices indexed across monitored Indian government portals.",
+  path: "/notices/",
+});
 
 export default function NoticesPage() {
   const notifications = getNotifications();

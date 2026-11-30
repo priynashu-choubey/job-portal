@@ -2,12 +2,25 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getActiveVacancies, getSources, isClosingSoon } from "@/lib/data";
+import { getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "GovIT Jobs India — Government CS & IT Recruitment Directory",
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: "GovIT Jobs India — Government CS & IT Recruitment Directory",
+    template: "%s | GovIT Jobs India",
+  },
   description:
     "Editorial directory of verified Computer Science and IT recruitment across Central Government bodies, PSUs, IITs/NITs, and Madhya Pradesh portals.",
+  openGraph: {
+    siteName: "GovIT Jobs India",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+  },
 };
 
 function getLatestTimestamp(timestamps: Array<string | null | undefined>): string | null {

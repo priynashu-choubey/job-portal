@@ -5,6 +5,14 @@ import {
   getSources,
   isClosingSoon,
 } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  title: "GovIT Jobs India — Government CS & IT Recruitment Directory",
+  description:
+    "Discover verified Computer Science, IT, and engineering recruitment from Central ministries, PSUs, IITs/NITs, C-DAC, BEL, and Madhya Pradesh portals.",
+  path: "/",
+});
 
 export default function HomePage() {
   const active = getActiveVacancies();

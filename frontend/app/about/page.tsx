@@ -1,4 +1,12 @@
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  title: "Methodology & Verification Standards",
+  description:
+    "How GovIT Jobs India collects, classifies, and verifies government CS/IT vacancies using official source PDFs.",
+  path: "/about/",
+});
 
 export default function AboutPage() {
   return (

@@ -1,5 +1,13 @@
 import { formatTimestampIN } from "@/lib/format";
 import { getSources } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  title: "Monitored Official Sources & Crawl Health",
+  description:
+    "Live crawl health and official portal registry across all monitored Indian government recruitment websites.",
+  path: "/sources/",
+});
 
 function healthStyles(status?: string): { dot: string; text: string; label: string } {
   if (status === "healthy") {

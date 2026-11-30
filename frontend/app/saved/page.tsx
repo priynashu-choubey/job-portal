@@ -1,5 +1,13 @@
 import { SavedJobsView } from "@/components/SavedJobsView";
 import { getAllVacancies } from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  title: "Saved Recruitment Records",
+  description: "Locally bookmarked government CS/IT recruitment notices.",
+  path: "/saved/",
+  noIndex: true,
+});
 
 export default function SavedJobsPage() {
   return (
