@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "update_id": "upd-cdac-india-68b8303e7a3c",
+    "notification_id": "cdac-india-68b8303e7a3c",
+    "source_id": "cdac-india",
+    "organization": "Centre for Development of Advanced Computing (C-DAC)",
+    "title": "CORRIGENDUM - ADVERTISEMENT REF. NO. CORP/JIT/03/2026",
+    "update_type": "corrigendum",
+    "official_notification_url": "https://www.cdac.in/index.aspx?id=pdf_hrd&dynamicId=CORRIGENDUM-ADVT-CORP-JIT-03-2026.pdf",
+    "related_notification_id": null,
+    "extended_end_date": null,
+    "detected_at": "2026-11-27T10:08:24+00:00"
+  },
+  {
+    "update_id": "upd-rbi-india-777945199792",
+    "notification_id": "rbi-india-777945199792",
+    "source_id": "rbi-india",
+    "organization": "Reserve Bank of India (RBI)",
+    "title": "BMCEP30112026_EN70260414704C4C6581A0B02680A3A563.PDF",
+    "update_type": "corrigendum",
+    "official_notification_url": "https://rbidocs.rbi.org.in/rdocs/Content/PDFs/BMCEP30112026_EN70260414704C4C6581A0B02680A3A563.PDF",
+    "related_notification_id": null,
+    "extended_end_date": null,
+    "detected_at": "2026-12-01T07:06:01+00:00"
+  },
+  {
+    "update_id": "upd-rpsc-rj-b739c78f7bc0",
+    "notification_id": "rpsc-rj-b739c78f7bc0",
+    "source_id": "rpsc-rj",
+    "organization": "Rajasthan Public Service Commission (RPSC)",
+    "title": "05/11/2026 Press Note Regarding Corrigendum No. 16/2026-27 for Asst. Prof. (College Education) Exam- 2025",
+    "update_type": "corrigendum",
+    "official_notification_url": "https://rpsc.rajasthan.gov.in/Static/PressNotes/84A388F2-0589-4C83-AF23-CB7C5D703AC7.pdf",
+    "related_notification_id": null,
+    "extended_end_date": null,
+    "detected_at": "2026-12-01T07:06:01+00:00"
+  }
+]

@@ -25,7 +25,7 @@ export function buildPageMetadata({
   return {
     title,
     description,
-    alternates: { canonical: canonicalPath },
+    alternates: { canonical: url },
     robots: noIndex ? { index: false, follow: true } : undefined,
     openGraph: {
       title: `${title} | GovIT Jobs India`,

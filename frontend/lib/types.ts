@@ -18,6 +18,9 @@ export interface Vacancy {
   eligible_branches: string[];
   experience_required: string;
   age_limit: string;
+  application_fee?: string;
+  selection_process?: string;
+  vacancy_breakdown?: string;
   salary_min: number | null;
   salary_max: number | null;
   salary_description: string;
@@ -67,4 +70,32 @@ export interface NotificationRecord {
   first_discovered_at: string;
   last_verified_at?: string | null;
   verification_status: string;
+  update_type?: string | null;
+  extraction_status?: string | null;
+}
+
+export interface VacancyUpdate {
+  update_id: string;
+  notification_id: string;
+  source_id: string;
+  organization: string;
+  title: string;
+  update_type: string;
+  official_notification_url: string;
+  related_notification_id?: string | null;
+  extended_end_date?: string | null;
+  detected_at: string;
+}
+
+export interface CrawlState {
+  last_run_at: string;
+  total_sources: number;
+  active_sources: number;
+  healthy_sources: number;
+  degraded_sources: number;
+  failed_sources: number;
+  documents_discovered_today: number;
+  vacancies_extracted_today: number;
+  total_notifications: number;
+  total_vacancies: number;
 }

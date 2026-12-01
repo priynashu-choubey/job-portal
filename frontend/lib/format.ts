@@ -75,6 +75,10 @@ export function employmentDotColor(type: string): string {
   return "bg-[#596575]";
 }
 
+export function todayISOInIST(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+}
+
 export function isArchivedClient(v: Vacancy): boolean {
   if (
     v.verification_status === "Expired" ||
@@ -84,13 +88,8 @@ export function isArchivedClient(v: Vacancy): boolean {
   ) {
     return true;
   }
-  if (v.application_end_date) {
-    const end = new Date(v.application_end_date);
-    if (!Number.isNaN(end.getTime())) {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      return end < today;
-    }
+  if (v.application_end_date && /^\d{4}-\d{2}-\d{2}/.test(v.application_end_date)) {
+    return v.application_end_date.slice(0, 10) < todayISOInIST();
   }
   return false;
 }
@@ -99,11 +98,10 @@ export function isClosingSoonClient(v: Vacancy, days = 7): boolean {
   if (!v.application_end_date || isArchivedClient(v)) {
     return false;
   }
-  const end = new Date(v.application_end_date);
-  if (Number.isNaN(end.getTime())) return false;
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
-  const diffDays = (end.getTime() - now.getTime()) / (1000 * 60 * 60 * 24);
+  const end = new Date(`${v.application_end_date.slice(0, 10)}T00:00:00Z`);
+  const today = new Date(`${todayISOInIST()}T00:00:00Z`);
+  if (Number.isNaN(end.getTime()) || Number.isNaN(today.getTime())) return false;
+  const diffDays = (end.getTime() - today.getTime()) / (1000 * 60 * 60 * 24);
   return diffDays >= 0 && diffDays <= days;
 }
 

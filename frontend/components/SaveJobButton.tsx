@@ -18,14 +18,15 @@ export function SaveJobButton({
       onClick={() => toggleSave(vacancyId)}
       aria-pressed={saved}
       className={`${
-        compact ? "px-2.5 py-1.5 text-[12px]" : "px-3.5 py-2 text-[13px]"
-      } rounded-sm border font-heading font-medium transition-colors motion-reduce:transition-none cursor-pointer ${
+        compact ? "px-3 py-2 text-[13px]" : "px-4 py-2.5 text-[14px]"
+      } rounded-[8px] border font-medium transition-colors motion-reduce:transition-none cursor-pointer inline-flex items-center justify-center gap-1.5 ${
         saved
-          ? "border-[#174A7E] bg-[#EEF3F8] text-[#174A7E] hover:bg-[#E1EAF3]"
-          : "border-[#DDE1E5] bg-[#FFFFFF] text-[#17212B] hover:border-[#174A7E] hover:text-[#174A7E]"
+          ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text)] hover:bg-[var(--elevated)]"
+          : "border-[var(--border)] bg-transparent text-[var(--text-secondary)] hover:bg-[var(--elevated)] hover:text-[var(--text)]"
       }`}
     >
-      {saved ? "Saved" : "Save"}
+      <span aria-hidden="true">{saved ? "★" : "☆"}</span>
+      <span>{saved ? "Saved" : "Save Job"}</span>
     </button>
   );
 }

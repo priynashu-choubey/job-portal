@@ -30,6 +30,7 @@ def classify_vacancy(
         text=full_text,
         organization_category=vacancy.organization_category,
         classifications_cfg=classifications_cfg,
+        title_text=vacancy.post_name,
     )
 
     updated = vacancy.model_copy(

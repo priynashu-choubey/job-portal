@@ -1,1 +1,290 @@
-[]
+[
+  {
+    "organization_id": "nic-india",
+    "name": "National Informatics Centre (NIC)",
+    "short_name": null,
+    "category": "Central Government",
+    "state": "All India",
+    "official_website": "https://www.nic.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "nielit-india",
+    "name": "National Institute of Electronics and Information Technology (NIELIT)",
+    "short_name": null,
+    "category": "Central Government",
+    "state": "All India",
+    "official_website": "https://www.nielit.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "cdac-india",
+    "name": "Centre for Development of Advanced Computing (C-DAC)",
+    "short_name": null,
+    "category": "Central Government",
+    "state": "All India",
+    "official_website": "https://www.cdac.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "isro-india",
+    "name": "Indian Space Research Organisation (ISRO)",
+    "short_name": null,
+    "category": "Central Government",
+    "state": "All India",
+    "official_website": "https://www.isro.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "drdo-india",
+    "name": "Defence Research and Development Organisation (DRDO)",
+    "short_name": null,
+    "category": "Central Government",
+    "state": "All India",
+    "official_website": "https://www.drdo.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "barc-india",
+    "name": "Bhabha Atomic Research Centre (BARC)",
+    "short_name": null,
+    "category": "Central Government",
+    "state": "All India",
+    "official_website": "https://www.barc.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "cdot-india",
+    "name": "Centre for Development of Telematics (C-DOT)",
+    "short_name": null,
+    "category": "Central Government",
+    "state": "All India",
+    "official_website": "https://www.cdot.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "sameer-india",
+    "name": "Society for Applied Microwave Electronics Engineering & Research (SAMEER)",
+    "short_name": null,
+    "category": "Central Government",
+    "state": "All India",
+    "official_website": "https://sameer.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "stpi-india",
+    "name": "Software Technology Parks of India (STPI)",
+    "short_name": null,
+    "category": "Central Government",
+    "state": "All India",
+    "official_website": "https://stpi.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "bel-psu",
+    "name": "Bharat Electronics Limited (BEL)",
+    "short_name": null,
+    "category": "PSU",
+    "state": "All India",
+    "official_website": "https://bel-india.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "rbi-india",
+    "name": "Reserve Bank of India (RBI)",
+    "short_name": null,
+    "category": "Central Government",
+    "state": "All India",
+    "official_website": "https://www.rbi.org.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "sebi-india",
+    "name": "Securities and Exchange Board of India (SEBI)",
+    "short_name": null,
+    "category": "Central Government",
+    "state": "All India",
+    "official_website": "https://www.sebi.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "ncs-india",
+    "name": "National Career Service (NCS)",
+    "short_name": null,
+    "category": "Central Government",
+    "state": "All India",
+    "official_website": "https://ncs.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "mpsedc-mp",
+    "name": "Madhya Pradesh State Electronics Development Corporation (MPSEDC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Madhya Pradesh",
+    "official_website": "https://mpsedc.mp.gov.in",
+    "is_mp_focused": true
+  },
+  {
+    "organization_id": "mapit-mp",
+    "name": "Madhya Pradesh Agency for Promotion of Information Technology (MAP_IT)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Madhya Pradesh",
+    "official_website": "https://www.mapit.gov.in",
+    "is_mp_focused": true
+  },
+  {
+    "organization_id": "mponline-mp",
+    "name": "MPOnline Limited",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Madhya Pradesh",
+    "official_website": "https://www.mponline.gov.in",
+    "is_mp_focused": true
+  },
+  {
+    "organization_id": "mppsc-mp",
+    "name": "Madhya Pradesh Public Service Commission (MPPSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Madhya Pradesh",
+    "official_website": "https://mppsc.mp.gov.in",
+    "is_mp_focused": true
+  },
+  {
+    "organization_id": "iiti-mp",
+    "name": "IIT Indore",
+    "short_name": null,
+    "category": "Educational & Research",
+    "state": "Madhya Pradesh",
+    "official_website": "https://www.iiti.ac.in",
+    "is_mp_focused": true
+  },
+  {
+    "organization_id": "manit-mp",
+    "name": "MANIT Bhopal",
+    "short_name": null,
+    "category": "Educational & Research",
+    "state": "Madhya Pradesh",
+    "official_website": "https://www.manit.ac.in",
+    "is_mp_focused": true
+  },
+  {
+    "organization_id": "rpsc-rj",
+    "name": "Rajasthan Public Service Commission (RPSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Rajasthan",
+    "official_website": "https://rpsc.rajasthan.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "bpsc-br",
+    "name": "Bihar Public Service Commission (BPSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Bihar",
+    "official_website": "https://bpsc.bihar.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "gpsc-gj",
+    "name": "Gujarat Public Service Commission (GPSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Gujarat",
+    "official_website": "https://gpsc.gujarat.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "hpsc-hr",
+    "name": "Haryana Public Service Commission (HPSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Haryana",
+    "official_website": "https://hpsc.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "jpsc-jh",
+    "name": "Jharkhand Public Service Commission (JPSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Jharkhand",
+    "official_website": "https://www.jpsc.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "cgpsc-cg",
+    "name": "Chhattisgarh Public Service Commission (CGPSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Chhattisgarh",
+    "official_website": "https://psc.cg.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "wbpsc-wb",
+    "name": "West Bengal Public Service Commission (WBPSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "West Bengal",
+    "official_website": "https://psc.wb.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "tnpsc-tn",
+    "name": "Tamil Nadu Public Service Commission (TNPSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Tamil Nadu",
+    "official_website": "https://www.tnpsc.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "keralapsc-kl",
+    "name": "Kerala Public Service Commission (Kerala PSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Kerala",
+    "official_website": "https://www.keralapsc.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "opsc-od",
+    "name": "Odisha Public Service Commission (OPSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Odisha",
+    "official_website": "https://www.opsc.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "apsc-as",
+    "name": "Assam Public Service Commission (APSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Assam",
+    "official_website": "https://apsc.nic.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "hppsc-hp",
+    "name": "Himachal Pradesh Public Service Commission (HPPSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Himachal Pradesh",
+    "official_website": "https://hppsc.hp.gov.in",
+    "is_mp_focused": false
+  },
+  {
+    "organization_id": "ukpsc-uk",
+    "name": "Uttarakhand Public Service Commission (UKPSC)",
+    "short_name": null,
+    "category": "State Government",
+    "state": "Uttarakhand",
+    "official_website": "https://psc.uk.gov.in",
+    "is_mp_focused": false
+  }
+]

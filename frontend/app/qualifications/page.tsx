@@ -17,11 +17,11 @@ export default function QualificationsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-[#FFFFFF] border border-[#DDE1E5] rounded-sm p-4 sm:p-5 space-y-3">
-        <h2 className="font-heading text-[12px] font-semibold uppercase tracking-[0.06em] text-[#596575]">
-          Qualification Index
+      <div className="bg-[var(--card)] border border-[var(--border)] rounded-[12px] p-5 space-y-3">
+        <h2 className="text-[13px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Quick Qualification Index
         </h2>
-        <div className="flex flex-wrap gap-2 text-[13px] font-heading">
+        <div className="flex flex-wrap gap-2 text-[13px]">
           {POPULAR_QUALIFICATIONS.map((q) => {
             const count = active.filter((v) =>
               [...v.qualification, ...v.eligible_degrees, ...v.eligible_branches]
@@ -33,9 +33,9 @@ export default function QualificationsPage() {
               <Link
                 key={q}
                 href={`/jobs?qual=${encodeURIComponent(q)}`}
-                className="px-3 py-1.5 bg-[#F7F7F5] border border-[#DDE1E5] rounded-sm hover:border-[#174A7E] hover:text-[#174A7E] text-[#17212B] tabular-nums transition-colors"
+                className="px-3.5 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-[8px] hover:border-[var(--accent)] text-[var(--text)] font-medium tabular-nums transition-colors"
               >
-                {q} ({count})
+                {q} <span className="font-mono text-[var(--text-muted)] ms-1">{count}</span>
               </Link>
             );
           })}
@@ -45,7 +45,7 @@ export default function QualificationsPage() {
       <VacancyExplorer
         vacancies={active}
         title="Browse by Qualification"
-        subtitle="Filter active CS/IT vacancies by degree, branch, or diploma requirement."
+        subtitle="Filter active CS/IT jobs by degree, branch, or diploma."
       />
     </div>
   );

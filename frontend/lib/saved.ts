@@ -16,6 +16,11 @@ function readSaved(): string[] {
   }
 }
 
+function writeSaved(ids: string[]) {
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+  window.dispatchEvent(new Event(SYNC_EVENT));
+}
+
 export function useSavedVacancies() {
   const [savedIds, setSavedIds] = useState<string[]>([]);
 
@@ -35,12 +40,22 @@ export function useSavedVacancies() {
     const next = current.includes(id)
       ? current.filter((x) => x !== id)
       : [...current, id];
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    writeSaved(next);
     setSavedIds(next);
-    window.dispatchEvent(new Event(SYNC_EVENT));
+  }, []);
+
+  const clearSaved = useCallback(() => {
+    writeSaved([]);
+    setSavedIds([]);
+  }, []);
+
+  const retainValid = useCallback((validIds: Set<string>) => {
+    const next = readSaved().filter((id) => validIds.has(id));
+    writeSaved(next);
+    setSavedIds(next);
   }, []);
 
   const isSaved = useCallback((id: string) => savedIds.includes(id), [savedIds]);
 
-  return { savedIds, toggleSave, isSaved };
+  return { savedIds, toggleSave, clearSaved, retainValid, isSaved };
 }

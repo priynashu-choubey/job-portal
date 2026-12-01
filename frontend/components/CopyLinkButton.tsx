@@ -28,9 +28,9 @@ export function CopyLinkButton({ url }: { url: string }) {
       type="button"
       onClick={handleCopy}
       aria-live="polite"
-      className="px-3.5 py-2 border border-[#DDE1E5] bg-[#FFFFFF] text-[#17212B] rounded-sm hover:border-[#174A7E] hover:text-[#174A7E] text-[13px] font-heading font-medium transition-colors motion-reduce:transition-none cursor-pointer"
+      className="px-3.5 py-2.5 border border-[var(--border)] bg-transparent hover:bg-[var(--elevated)] text-[var(--text-secondary)] hover:text-[var(--text)] rounded-[8px] text-[14px] font-medium transition-colors motion-reduce:transition-none cursor-pointer"
     >
-      {copied ? "Copied Official URL" : "Copy Official URL"}
+      {copied ? "Copied Official Link" : "Copy Official Link"}
     </button>
   );
 }

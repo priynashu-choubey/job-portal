@@ -133,12 +133,31 @@ class Notification(BaseModel):
     )
     related_notification_id: Optional[str] = None
     update_type: Optional[str] = None
+    extraction_status: Optional[str] = None
 
     @field_validator(
         "notification_date", "first_discovered_at", "last_verified_at"
     )
     @classmethod
     def check_dates(cls, v: Optional[str]) -> Optional[str]:
+        return _validate_iso_date(v)
+
+
+class VacancyUpdate(BaseModel):
+    update_id: str = Field(..., min_length=1)
+    notification_id: str = Field(..., min_length=1)
+    source_id: str = Field(..., min_length=1)
+    organization: str = Field(..., min_length=1)
+    title: str = Field(..., min_length=1)
+    update_type: str = Field(default="corrigendum")
+    official_notification_url: str = Field(..., pattern=r"^https?://")
+    related_notification_id: Optional[str] = None
+    extended_end_date: Optional[str] = None
+    detected_at: str
+
+    @field_validator("extended_end_date", "detected_at")
+    @classmethod
+    def check_update_dates(cls, v: Optional[str]) -> Optional[str]:
         return _validate_iso_date(v)
 
 
@@ -162,6 +181,9 @@ class Vacancy(BaseModel):
     eligible_branches: List[str] = Field(default_factory=list)
     experience_required: str = ""
     age_limit: str = ""
+    application_fee: str = ""
+    selection_process: str = ""
+    vacancy_breakdown: str = ""
     salary_min: Optional[int] = Field(default=None, ge=0)
     salary_max: Optional[int] = Field(default=None, ge=0)
     salary_description: str = ""
@@ -190,4 +212,22 @@ class Vacancy(BaseModel):
     )
     @classmethod
     def check_dates(cls, v: Optional[str]) -> Optional[str]:
+        return _validate_iso_date(v)
+
+
+class VacancyUpdate(BaseModel):
+    update_id: str = Field(..., min_length=1)
+    notification_id: str = Field(..., min_length=1)
+    source_id: str = Field(..., min_length=1)
+    organization: str = Field(..., min_length=1)
+    title: str = Field(..., min_length=1)
+    update_type: str = Field(default="corrigendum")
+    official_notification_url: str = Field(..., pattern=r"^https?://")
+    related_notification_id: Optional[str] = None
+    extended_end_date: Optional[str] = None
+    detected_at: str
+
+    @field_validator("extended_end_date", "detected_at")
+    @classmethod
+    def check_update_dates(cls, v: Optional[str]) -> Optional[str]:
         return _validate_iso_date(v)

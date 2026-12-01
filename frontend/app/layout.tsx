@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getActiveVacancies, getCrawlState, getSources, isClosingSoon } from "@/lib/data";
 import { getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "GovIT Jobs India — Government CS & IT Recruitment Directory",
+    default: "GovIT Jobs India — Government CS & IT Recruitment Platform",
     template: "%s | GovIT Jobs India",
   },
   description:
-    "Editorial directory of verified Computer Science and IT recruitment across Central Government bodies, PSUs, IITs/NITs, and state portals.",
+    "Discover, filter, and verify Computer Science and IT recruitment opportunities across Indian government departments, PSUs, IITs/NITs, and state portals.",
   openGraph: {
     siteName: "GovIT Jobs India",
     locale: "en_IN",
@@ -22,37 +23,60 @@ export const metadata: Metadata = {
   },
 };
 
+function getLatestTimestamp(timestamps: Array<string | null | undefined>): string | null {
+  const valid = timestamps.filter((t): t is string => Boolean(t));
+  if (valid.length === 0) return null;
+  return valid.sort((a, b) => b.localeCompare(a))[0];
+}
+
+const THEME_INIT_SCRIPT = `try{var s=localStorage.getItem("govit_theme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const active = getActiveVacancies();
+  const sources = getSources();
+  const crawlState = getCrawlState();
+  const closingSoonCount = active.filter((v) => isClosingSoon(v, 7)).length;
+  const lastUpdatedAt = getLatestTimestamp([
+    crawlState?.last_run_at,
+    ...active.map((v) => v.last_updated_at),
+    ...sources.map((s) => s.last_checked_at),
+  ]);
+
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en">
       <head>
         <meta name="color-scheme" content="dark" />
-        <meta name="theme-color" content="#0E1220" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <meta name="theme-color" content="#101112" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap"
         />
       </head>
       <body className="min-h-screen flex flex-col antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:bg-[var(--btn-bg)] focus:text-[var(--btn-text)] text-[12px] font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:bg-[var(--accent)] focus:text-[var(--accent-fg)] focus:rounded-[6px] text-[13px] font-semibold"
         >
           Skip to main content
         </a>
 
-        <SiteHeader />
+        <SiteHeader closingSoonCount={closingSoonCount} />
 
         <main
           id="main-content"
-          className="flex-1 w-full max-w-[860px] mx-auto px-5 sm:px-6 pt-8 pb-12 sm:pt-10 sm:pb-16"
+          className="flex-1 max-w-[1280px] w-full min-w-0 mx-auto px-4 sm:px-6 py-7 sm:py-9"
         >
           {children}
         </main>
 
-        <SiteFooter />
+        <SiteFooter
+          lastUpdatedAt={lastUpdatedAt}
+          sourcesCount={sources.length}
+          activeCount={active.length}
+        />
       </body>
     </html>
   );

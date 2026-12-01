@@ -13,6 +13,13 @@ def _contains_any(text: str, terms: List[str]) -> bool:
     return any(re.search(rf"\b{re.escape(t.lower())}\b", lower) for t in terms)
 
 
+_NON_IT_DOMAIN_RE = re.compile(
+    r"\b(?:geology|mining|medical\s+officer|staff\s+nurse|nursing|ayurved|veterinary|"
+    r"agriculture|horticulture|forensic|civil\s+engineer|mechanical\s+engineer)\b",
+    flags=re.IGNORECASE,
+)
+
+
 def classify_it_relevance(
     post_name: str,
     department: str,
@@ -41,6 +48,9 @@ def classify_it_relevance(
     has_it_resp = _contains_any(
         job_description or combined_text, rules.get("responsibility_keywords", [])
     )
+
+    if _NON_IT_DOMAIN_RE.search(post_name) and not (has_it_designation or has_it_branch):
+        return ITRelevance.LOW, False
 
     if has_it_designation or (has_it_dept and (has_it_branch or has_mca_bca or has_diploma)):
         return ITRelevance.HIGH, True

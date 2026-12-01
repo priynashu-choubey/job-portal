@@ -31,10 +31,32 @@ _MP_DISTRICTS = (
 )
 
 _NON_RECRUITMENT_DOC_RE = re.compile(
-    r"(?:written\s+exam(?:ination)?\s+result|list\s+of\s+selected\s+candidates|"
+    r"(?:written\s+exam(?:ination)?\s+result|list\s+of\s+(?:selected|shortlisted)\s+candidates|"
     r"application\s+form\b|application\s+format\b|interview\s+application|"
     r"circular[\s_-]+holidays|holiday\s+list|registration\s+flowchart|"
-    r"model\s+career\s+center|syllabus\b|admit\s+card|answer\s+key)",
+    r"model\s+career\s+center|syllabus\b|admit\s+card|answer\s+key|"
+    r"authori[sz]ed\s+signatory|final\s+selection|provisional\s+list|"
+    r"user[\s_-]*manual|sb[\s_-]*collect|making\s+payment|"
+    r"document\s+verification|rejected\s+list|submission\s+of\s+bid|"
+    r"tender\b|notice\s+inviting\s+tender|request\s+for\s+proposal)",
+    flags=re.IGNORECASE,
+)
+
+_CORRIGENDUM_RE = re.compile(
+    r"\b(?:corrigendum|addendum|date\s+extended|extension\s+of\s+(?:last|closing)\s+date|"
+    r"deadline\s+extended|cancellation\s+notice)\b",
+    flags=re.IGNORECASE,
+)
+
+_NON_JOB_CORRIGENDUM_RE = re.compile(
+    r"\b(?:bid|tender|rfp|quotation|procurement|vendor|forest\s+watcher)\b",
+    flags=re.IGNORECASE,
+)
+
+_RECRUITMENT_SIGNAL_RE = re.compile(
+    r"\b(?:recruit(?:ment)?|vacanc(?:y|ies)|advt|advertisement|application|"
+    r"apply|walk[\s\-]*in|salary|remuneration|stipend|pay\s*level|"
+    r"last\s*date|closing\s*date|eligible|engagement\s+of|apprentice)\b",
     flags=re.IGNORECASE,
 )
 
@@ -56,7 +78,11 @@ def parse_indian_date(raw: str) -> Optional[str]:
 
 def _find_labeled_date(text: str, label_pattern: str) -> Optional[str]:
     date_union = "|".join(_DATE_PATTERNS)
-    pattern = rf"(?:{label_pattern})[^\n\r:]{{0,45}}(?:\r?\n[^\n\r]{{0,25}})?[:\-]?\s*({date_union})"
+    time_prefix = r"(?:up\s*to\s*\d{1,2}[:.]\d{2}\s*(?:hrs?|hours|am|pm)?\s*(?:on\s*)?)?"
+    pattern = (
+        rf"(?:{label_pattern})[^\n\r:]{{0,65}}(?:\r?\n[^\n\r]{{0,30}})?[:\-]?\s*"
+        rf"{time_prefix}({date_union})"
+    )
     match = re.search(pattern, text, flags=re.IGNORECASE)
     return parse_indian_date(match.group(1)) if match else None
 
@@ -72,11 +98,27 @@ def extract_dates(text: str) -> Dict[str, Optional[str]]:
         ),
         "application_end_date": _find_labeled_date(
             text,
-            r"last\s*date(?:\s*(?:of|for)\s*(?:submission|applying|receipt|online\s*application))?"
-            r"|closing\s*date|end\s*date|deadline|apply\s*(?:till|up\s*to|on\s*or\s*before)"
+            r"last\s*date(?:\s*(?:of|for|to)\s*(?:submission|applying|apply|receipt|online\s*application))?"
+            r"|closing\s*(?:date|on)|end\s*date|deadline|valid\s*till"
+            r"|submit(?:ted)?\s*(?:on\s+or\s+)?before|apply\s*(?:till|up\s*to|on\s*or\s*before)"
             r"|walk[\s\-]*in(?:\s*interview)?\s*(?:date|on)",
         ),
     }
+
+
+def detect_corrigendum_extension(text: str, title: str = "") -> Tuple[bool, Optional[str]]:
+    """Detect whether notice is a corrigendum/extension and return any extended end date."""
+    combined = f"{title}\n{text[:1500]}"
+    if _NON_JOB_CORRIGENDUM_RE.search(combined):
+        return False, None
+    is_corr = bool(_CORRIGENDUM_RE.search(combined))
+    if not is_corr:
+        return False, None
+    ext = _find_labeled_date(
+        text,
+        r"extended\s*(?:up\s*to|till|to)|revised\s*(?:last|closing)\s*date|last\s*date|closing\s*date",
+    )
+    return True, ext
 
 
 def extract_qualifications(
@@ -239,23 +281,72 @@ def _clean_slug_title(raw: str) -> str:
     return cleaned
 
 
+def extract_application_fee(text: str) -> str:
+    """Extract explicit application fee summary when mentioned."""
+    match = re.search(
+        r"(?:application\s*fee|examination\s*fee|fee\s*payable)[^\n\r:]{0,25}[:\-]?\s*([^\n\r]{3,90})",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if match:
+        val = re.sub(r"\s+", " ", match.group(1)).strip(" .")
+        if re.search(r"(?:rs\.?|inr|₹|\d+|nil|exempt|no\s+fee)", val, flags=re.IGNORECASE):
+            return val
+    return ""
+
+
+def extract_selection_process(text: str) -> str:
+    """Extract explicit selection methodology when present."""
+    match = re.search(
+        r"(?:selection\s*process|mode\s*of\s*selection|method\s*of\s*selection)[^\n\r:]{0,25}[:\-]?\s*([^\n\r]{4,110})",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if match:
+        return re.sub(r"\s+", " ", match.group(1)).strip(" .")
+    return ""
+
+
+def _is_noisy_title(candidate: str) -> bool:
+    clean = re.sub(r"[^a-zA-Z0-9]+", " ", candidate).strip().lower()
+    if len(clean) < 4:
+        return True
+    bad = {
+        "name", "s no", "sr no", "read more", "view more", "click here",
+        "details", "vacancy details", "notification", "mca", "bca", "b tech", "m tech",
+    }
+    if clean in bad or candidate.lstrip().startswith((",", ".", ":", "-", "/")):
+        return True
+    return False
+
+
 def _resolve_fallback_title(text: str, notif_title: str, pdf_url: str) -> str:
     """Pick a meaningful post title when no configured designation matched."""
     post_match = re.search(
-        r"(?:name\s*of\s*(?:the\s*)?post|post\s*name|position)\s*[:\-]\s*([^\n\r]{3,90})",
+        r"(?:name\s*of\s*(?:the\s*)?post|post\s*name)\s*[:\-]\s*([^\n\r]{4,90})"
+        r"|\b(?:engagement\s+of|recruitment\s+(?:of|for))\s+([A-Za-z][^\n\r]{4,85})",
         text,
         flags=re.IGNORECASE,
     )
     if post_match:
-        return post_match.group(1).strip(" .")
-    lower = notif_title.lower()
-    if any(noise in lower for noise in ("click here", "view detailed", "view the detailed", "download")):
-        slug = pdf_url.rsplit("/", 1)[-1].split("?")[0]
-        cleaned = re.sub(r"\.pdf$", "", slug, flags=re.IGNORECASE)
-        cleaned = re.sub(r"[-_]+", " ", cleaned).strip()
-        if cleaned:
-            return cleaned
-    return _clean_slug_title(notif_title)
+        raw_cap = (post_match.group(1) or post_match.group(2) or "").strip(" .:-”\"")
+        cleaned_cap = re.sub(r"\s+", " ", raw_cap)
+        if not _is_noisy_title(cleaned_cap):
+            return cleaned_cap
+
+    lower = notif_title.lower().strip()
+    noisy_anchor = any(
+        noise in lower
+        for noise in ("click here", "view detailed", "view the detailed", "download", "read more", "view more", "vacancy details")
+    )
+    cleaned_notif = _clean_slug_title(notif_title)
+    if not noisy_anchor and not _is_noisy_title(cleaned_notif):
+        return cleaned_notif
+
+    slug = pdf_url.rsplit("/", 1)[-1].split("?")[0]
+    cleaned = re.sub(r"\.pdf$", "", slug, flags=re.IGNORECASE)
+    cleaned = re.sub(r"[-_]+", " ", cleaned).strip()
+    return cleaned or cleaned_notif or "Recruitment Notice"
 
 
 def _derive_application_status(end_date_iso: Optional[str]) -> ApplicationStatus:
@@ -284,6 +375,8 @@ def extract_vacancies_from_text(
     """Build validated Vacancy records from extracted document text."""
     if is_non_recruitment_document(notification.title, notification.official_notification_url):
         return []
+    if not _RECRUITMENT_SIGNAL_RE.search(f"{notification.title}\n{text}"):
+        return []
 
     now_iso = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     dates = extract_dates(text)
@@ -291,6 +384,8 @@ def extract_vacancies_from_text(
     sal_min, sal_max, sal_desc = extract_salary(text)
     age_limit = extract_age_limit(text)
     experience = extract_experience(text)
+    app_fee = extract_application_fee(text)
+    sel_proc = extract_selection_process(text)
     app_url = extract_application_url(text, notification.official_notification_url)
     summary = extract_description_summary(text)
     vac_count = extract_vacancies_count(text)
@@ -325,6 +420,8 @@ def extract_vacancies_from_text(
                 eligible_branches=branches,
                 experience_required=experience,
                 age_limit=age_limit,
+                application_fee=app_fee,
+                selection_process=sel_proc,
                 salary_min=sal_min,
                 salary_max=sal_max,
                 salary_description=sal_desc,

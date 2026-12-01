@@ -9,17 +9,11 @@ export const metadata = buildPageMetadata({
   path: "/sources/",
 });
 
-function healthStyles(status?: string): { dot: string; text: string; label: string } {
-  if (status === "healthy") {
-    return { dot: "bg-[#23734D]", text: "text-[#23734D]", label: "Healthy" };
-  }
-  if (status === "degraded") {
-    return { dot: "bg-[#9A681B]", text: "text-[#9A681B]", label: "Degraded" };
-  }
-  if (status === "failed") {
-    return { dot: "bg-[#B13C3C]", text: "text-[#B13C3C]", label: "Failed" };
-  }
-  return { dot: "bg-[#596575]", text: "text-[#596575]", label: "Unknown" };
+function healthStyle(status?: string): { text: string; label: string } {
+  if (status === "healthy") return { text: "text-[var(--success)]", label: "Healthy" };
+  if (status === "degraded") return { text: "text-[var(--warning)]", label: "Degraded" };
+  if (status === "failed") return { text: "text-[var(--error)]", label: "Failed" };
+  return { text: "text-[var(--text-muted)]", label: "Unknown" };
 }
 
 export default function SourcesPage() {
@@ -30,31 +24,21 @@ export default function SourcesPage() {
 
   return (
     <section className="space-y-6">
-      <div className="border-b border-[#DDE1E5] pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="border-b border-[var(--border)] pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="font-heading text-[27px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#17212B]">
+          <h1 className="font-heading text-[30px] sm:text-[34px] font-semibold tracking-[-0.02em] text-[var(--text)]">
             Monitored Official Sources
           </h1>
-          <p className="text-[14px] sm:text-[15px] text-[#596575] tabular-nums">
-            Live crawl status across all {sources.length} official portals. Restricted or failed
-            sources remain visible for verification transparency.
+          <p className="text-[15px] text-[var(--text-secondary)] tabular-nums">
+            Live crawl health across all {sources.length} configured official recruitment portals.
           </p>
         </div>
 
-        <dl className="flex flex-wrap items-center gap-4 text-[12px] font-heading tabular-nums bg-[#FFFFFF] border border-[#DDE1E5] rounded-sm px-3.5 py-2 shrink-0">
-          <div>
-            <dt className="inline text-[#23734D] font-medium">Healthy: </dt>
-            <dd className="inline font-semibold text-[#17212B]">{healthy}</dd>
-          </div>
-          <div>
-            <dt className="inline text-[#9A681B] font-medium">Degraded: </dt>
-            <dd className="inline font-semibold text-[#17212B]">{degraded}</dd>
-          </div>
-          <div>
-            <dt className="inline text-[#B13C3C] font-medium">Failed: </dt>
-            <dd className="inline font-semibold text-[#17212B]">{failed}</dd>
-          </div>
-        </dl>
+        <div className="flex flex-wrap gap-4 text-[13px] font-mono tabular-nums bg-[var(--card)] border border-[var(--border)] rounded-[10px] px-4 py-2.5 shrink-0">
+          <span className="text-[var(--success)]">Healthy: {healthy}</span>
+          <span className="text-[var(--warning)]">Degraded: {degraded}</span>
+          <span className="text-[var(--error)]">Failed: {failed}</span>
+        </div>
       </div>
 
       <div tabIndex={0} role="region" aria-labelledby="sources-table-cap" className="gov-table-wrapper">
@@ -75,49 +59,43 @@ export default function SourcesPage() {
           </thead>
           <tbody>
             {sources.map((s) => {
-              const hs = healthStyles(s.health_status);
+              const hs = healthStyle(s.health_status);
               return (
                 <tr key={s.source_id}>
                   <th scope="row" className="sm:min-w-[230px]">
-                    <span className="font-heading text-[#17212B] font-semibold block break-words">
+                    <span className="font-heading text-[var(--text)] font-semibold block break-words">
                       {s.organization_name}
                     </span>
                     {s.error_message && (
-                      <span className="text-[12px] font-normal text-[#B13C3C] block mt-0.5 break-words">
+                      <span className="text-[12px] font-normal text-[var(--error)] block mt-0.5 break-words">
                         {s.error_message}
                       </span>
                     )}
                   </th>
-                  <td data-label="Category" className="text-[12px] text-[#596575] whitespace-nowrap">
+                  <td data-label="Category" className="text-[13px] text-[var(--text-secondary)] whitespace-nowrap">
                     {s.organization_category}
                   </td>
-                  <td data-label="State" className="text-[12px] text-[#596575] whitespace-nowrap">
+                  <td data-label="State" className="text-[13px] text-[var(--text-secondary)] whitespace-nowrap">
                     {s.state}
                   </td>
-                  <td
-                    data-label="Priority"
-                    className="text-[12px] font-heading tabular-nums text-[#17212B] whitespace-nowrap"
-                  >
+                  <td data-label="Priority" className="font-mono text-[12px] tabular-nums text-[var(--text)] whitespace-nowrap">
                     {s.monitoring_priority}
                   </td>
                   <td data-label="Health" className="whitespace-nowrap">
-                    <span className={`inline-flex items-center gap-1.5 font-heading text-[12px] font-medium ${hs.text}`}>
-                      <span className={`h-2 w-2 rounded-full ${hs.dot}`} aria-hidden="true" />
+                    <span className={`inline-flex items-center gap-1.5 text-[13px] font-medium ${hs.text}`}>
+                      <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
                       {hs.label}
                     </span>
                   </td>
-                  <td
-                    data-label="Last Checked"
-                    className="text-[12px] tabular-nums text-[#596575] whitespace-nowrap"
-                  >
+                  <td data-label="Last Checked" className="font-mono text-[12px] tabular-nums text-[var(--text-muted)] whitespace-nowrap">
                     {formatTimestampIN(s.last_checked_at)}
                   </td>
-                  <td data-label="Official Page" className="text-[12px] whitespace-nowrap">
+                  <td data-label="Official Page" className="text-[13px] whitespace-nowrap">
                     <a
                       href={s.recruitment_page_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#174A7E] hover:underline font-heading font-semibold"
+                      className="text-[var(--accent-link)] hover:underline font-medium"
                     >
                       Visit ↗
                     </a>

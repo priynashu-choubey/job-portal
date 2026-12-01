@@ -14,7 +14,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "cdot-india-08947f365f25",
@@ -31,7 +32,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "cdac-india-68b8303e7a3c",
@@ -46,9 +48,10 @@
     "notification_date": null,
     "first_discovered_at": "2026-11-27T10:08:24+00:00",
     "last_verified_at": "2026-11-27T10:08:24+00:00",
-    "verification_status": "Official recruitment page detected",
+    "verification_status": "Updated notification available",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": "corrigendum",
+    "extraction_status": "corrigendum"
   },
   {
     "notification_id": "cdac-india-1e8d5f10f904",
@@ -63,9 +66,10 @@
     "notification_date": null,
     "first_discovered_at": "2026-11-27T10:08:24+00:00",
     "last_verified_at": "2026-11-27T10:08:24+00:00",
-    "verification_status": "Official recruitment page detected",
+    "verification_status": "Extracted details awaiting verification",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "extracted"
   },
   {
     "notification_id": "cdac-india-25405d9c9748",
@@ -82,7 +86,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "cdac-india-5ba3f61248bc",
@@ -97,9 +102,10 @@
     "notification_date": null,
     "first_discovered_at": "2026-11-27T10:08:24+00:00",
     "last_verified_at": "2026-11-27T10:08:24+00:00",
-    "verification_status": "Official recruitment page detected",
+    "verification_status": "Extracted details awaiting verification",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "extracted"
   },
   {
     "notification_id": "cdac-india-015ef2387d9a",
@@ -116,7 +122,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "cdac-india-220965d9c2a4",
@@ -131,9 +138,10 @@
     "notification_date": null,
     "first_discovered_at": "2026-11-27T10:08:24+00:00",
     "last_verified_at": "2026-11-27T10:08:24+00:00",
-    "verification_status": "Official recruitment page detected",
+    "verification_status": "Extracted details awaiting verification",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "extracted"
   },
   {
     "notification_id": "cdac-india-daf7fb7edec7",
@@ -150,7 +158,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "cdac-india-73c726684c58",
@@ -167,7 +176,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "ncs-india-9eda25d8d8b0",
@@ -184,7 +194,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "ncs-india-a0f63b883aa1",
@@ -201,7 +212,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "ncs-india-8f143624019b",
@@ -218,7 +230,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "ncs-india-19ff8172a0a9",
@@ -235,7 +248,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "iiti-mp-86c715b970a4",
@@ -252,7 +266,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "bel-psu-37ce5fff1a58",
@@ -269,7 +284,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "bel-psu-2692293244ca",
@@ -286,7 +302,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "bel-psu-3b4d6e93df79",
@@ -303,7 +320,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "bel-psu-1cfe6c0b5bf6",
@@ -320,7 +338,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "bel-psu-bee7579b923d",
@@ -335,9 +354,10 @@
     "notification_date": null,
     "first_discovered_at": "2026-11-27T10:08:24+00:00",
     "last_verified_at": "2026-11-27T10:08:24+00:00",
-    "verification_status": "Official recruitment page detected",
+    "verification_status": "Extracted details awaiting verification",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "extracted"
   },
   {
     "notification_id": "bel-psu-7dc5fbf7693f",
@@ -354,7 +374,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "bel-psu-1e32d002bb88",
@@ -371,7 +392,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "bel-psu-1109271d530b",
@@ -386,9 +408,10 @@
     "notification_date": null,
     "first_discovered_at": "2026-11-27T10:08:24+00:00",
     "last_verified_at": "2026-11-27T10:08:24+00:00",
-    "verification_status": "Official recruitment page detected",
+    "verification_status": "Extracted details awaiting verification",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "extracted"
   },
   {
     "notification_id": "barc-india-31d26d9e6856",
@@ -405,7 +428,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "barc-india-fc0dd1a56416",
@@ -422,7 +446,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "barc-india-bcb6d0b9a91f",
@@ -439,7 +464,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "barc-india-de86dd845e26",
@@ -456,7 +482,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "barc-india-67481d1f3bc7",
@@ -473,7 +500,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "barc-india-4fd7a78a29a2",
@@ -490,7 +518,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "bpsc-br-38fdc92637e7",
@@ -507,7 +536,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "bpsc-br-6cac8812645c",
@@ -524,7 +554,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "bpsc-br-17ca678ab164",
@@ -541,7 +572,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "bpsc-br-355c344658d7",
@@ -558,7 +590,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "bpsc-br-79e27b410041",
@@ -575,7 +608,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "bpsc-br-a8eb505fa19c",
@@ -592,7 +626,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "bpsc-br-49731bfbd9f6",
@@ -609,7 +644,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "bpsc-br-70dc4b9c8875",
@@ -626,7 +662,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "gpsc-gj-a1595d5e7016",
@@ -643,7 +680,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "gpsc-gj-f57009108500",
@@ -660,7 +698,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "gpsc-gj-7625ba814701",
@@ -677,7 +716,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "gpsc-gj-b16ebf35aacc",
@@ -694,7 +734,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "gpsc-gj-7c8d99867357",
@@ -711,7 +752,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "gpsc-gj-b273f205d5e7",
@@ -728,7 +770,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "gpsc-gj-7f80f827d1e9",
@@ -745,7 +788,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "gpsc-gj-05f45e3780a6",
@@ -762,7 +806,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "jpsc-jh-d29619f9f64d",
@@ -779,7 +824,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "jpsc-jh-9111f7f275c1",
@@ -796,7 +842,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "jpsc-jh-971c192760aa",
@@ -813,7 +860,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "jpsc-jh-f20e378fdc33",
@@ -830,7 +878,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "jpsc-jh-44e2c28af52e",
@@ -847,7 +896,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "jpsc-jh-f90e017342f5",
@@ -864,7 +914,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "jpsc-jh-ed6209f2ea9a",
@@ -881,7 +932,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "jpsc-jh-cac06b326b7c",
@@ -898,7 +950,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "manit-mp-141a86bfa874",
@@ -915,7 +968,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "manit-mp-6472d057373a",
@@ -932,7 +986,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "manit-mp-9636f06bc672",
@@ -949,7 +1004,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "manit-mp-f42dd55ed80e",
@@ -966,7 +1022,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "manit-mp-b8fe553fd764",
@@ -983,7 +1040,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "manit-mp-ebb13b8f9063",
@@ -1000,7 +1058,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "manit-mp-f0a6f8793807",
@@ -1017,7 +1076,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "manit-mp-6b1073b3f146",
@@ -1034,7 +1094,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "rpsc-rj-86fcb27e57df",
@@ -1051,7 +1112,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "rpsc-rj-f3ffbdd87858",
@@ -1068,7 +1130,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "rpsc-rj-55615ceec065",
@@ -1085,7 +1148,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "rpsc-rj-005c0ea1e328",
@@ -1102,7 +1166,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "cgpsc-cg-f4d11ad11752",
@@ -1119,7 +1184,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "cgpsc-cg-4f8057203c26",
@@ -1136,7 +1202,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "cgpsc-cg-0d7f2cdbdb18",
@@ -1153,7 +1220,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "cgpsc-cg-bb52d249925d",
@@ -1170,7 +1238,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "cgpsc-cg-038049dcc187",
@@ -1187,7 +1256,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "cgpsc-cg-308bc413a3e0",
@@ -1204,7 +1274,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "cgpsc-cg-d33d24da8df2",
@@ -1221,7 +1292,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "cgpsc-cg-8302abf0c3e3",
@@ -1238,7 +1310,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "keralapsc-kl-34b5c54d5efe",
@@ -1253,9 +1326,10 @@
     "notification_date": null,
     "first_discovered_at": "2026-11-27T10:08:24+00:00",
     "last_verified_at": "2026-11-27T10:08:24+00:00",
-    "verification_status": "Official recruitment page detected",
+    "verification_status": "Updated notification available",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": "corrigendum",
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "keralapsc-kl-c95732e5215f",
@@ -1272,7 +1346,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "keralapsc-kl-47510b7ebcc2",
@@ -1289,7 +1364,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "apsc-as-80bbab6e61bb",
@@ -1304,9 +1380,10 @@
     "notification_date": null,
     "first_discovered_at": "2026-11-27T10:08:24+00:00",
     "last_verified_at": "2026-11-27T10:08:24+00:00",
-    "verification_status": "Official recruitment page detected",
+    "verification_status": "Extracted details awaiting verification",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "extracted"
   },
   {
     "notification_id": "apsc-as-2d03dbcab1e1",
@@ -1323,7 +1400,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "apsc-as-219aadc020a2",
@@ -1340,7 +1418,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "apsc-as-04b3a16e92f2",
@@ -1357,7 +1436,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "apsc-as-b45db408df3b",
@@ -1374,7 +1454,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "apsc-as-01ae0516505c",
@@ -1391,7 +1472,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "apsc-as-446ccd3f7b65",
@@ -1408,7 +1490,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "apsc-as-4cc38bf75766",
@@ -1425,7 +1508,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_recruitment"
   },
   {
     "notification_id": "ukpsc-uk-6cca30d468ab",
@@ -1442,7 +1526,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "ukpsc-uk-e18470afa96d",
@@ -1459,7 +1544,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "ukpsc-uk-b9beabc3da23",
@@ -1476,7 +1562,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "ukpsc-uk-c2f3a997e137",
@@ -1493,7 +1580,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "ukpsc-uk-e5250be0eb9b",
@@ -1510,7 +1598,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "ukpsc-uk-35bdb736dff0",
@@ -1527,7 +1616,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "ukpsc-uk-16ad6f507f34",
@@ -1544,7 +1634,8 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
   },
   {
     "notification_id": "ukpsc-uk-20257f476c03",
@@ -1561,6 +1652,1969 @@
     "last_verified_at": "2026-11-27T10:08:24+00:00",
     "verification_status": "Official recruitment page detected",
     "related_notification_id": null,
-    "update_type": null
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "nic-india-fb014bac332c",
+    "source_id": "nic-india",
+    "organization": "National Informatics Centre (NIC)",
+    "notification_number": null,
+    "title": "Collaborative and Desktop 3D Design & Engineering Drawing Tool",
+    "official_notification_url": "https://www.nic.gov.in/project/collabcad/",
+    "source_url": "https://www.nic.gov.in/",
+    "document_type": "html",
+    "document_hash": "fb014bac332ce0b536d140b9dd9bf0c1da7f2dd0d557194b0c0b7d292c56ccce",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "cdac-india-39f4d506f026",
+    "source_id": "cdac-india",
+    "organization": "Centre for Development of Advanced Computing (C-DAC)",
+    "notification_number": null,
+    "title": "Careers",
+    "official_notification_url": "https://www.cdac.in/index.aspx?id=career",
+    "source_url": "https://www.cdac.in/index.aspx?id=current_jobs",
+    "document_type": "html",
+    "document_hash": "39f4d506f02622b9e3d7cd30da8245c0652d0afe21714e9cfedd452080152e95",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "cdac-india-1e91a646d38e",
+    "source_id": "cdac-india",
+    "organization": "Centre for Development of Advanced Computing (C-DAC)",
+    "notification_number": null,
+    "title": "CDAC TVM-Select List-Walk in/Online- PM/SPE/PE/PA for Various Location (Notification No. CDACT/RCT/01/2026 dated 13/05/2026)",
+    "official_notification_url": "https://www.cdac.in/index.aspx?id=ca_SelectListWalkinTVMDELPATBGL2026",
+    "source_url": "https://www.cdac.in/index.aspx?id=current_jobs",
+    "document_type": "html",
+    "document_hash": "1e91a646d38e716ccdedd6169842fa0fca66e2cec5e839f75c54c5aa3168e150",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "bel-psu-81f042b19a7e",
+    "source_id": "bel-psu",
+    "organization": "Bharat Electronics Limited (BEL)",
+    "notification_number": null,
+    "title": "Detailed Advertisement for the Post Trainee Engineer-I - [pdf, 779.57 KB]",
+    "official_notification_url": "https://bel-india.in/wp-content/uploads/2026/11/AdvertisementTE-I.pdf",
+    "source_url": "https://bel-india.in/job-notifications/",
+    "document_type": "pdf",
+    "document_hash": "81f042b19a7ed208275a3ee5aef5e6f635dd730a077cc41fa12abb6e64e68178",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "bel-psu-fbc24a025eac",
+    "source_id": "bel-psu",
+    "organization": "Bharat Electronics Limited (BEL)",
+    "notification_number": null,
+    "title": "Click here to view detailed advertisement - [pdf, 236.1 KB]",
+    "official_notification_url": "https://bel-india.in/wp-content/uploads/2026/11/BEEI-Recruitment-Fixed-Tenure-Teachers-Job-Description.pdf",
+    "source_url": "https://bel-india.in/job-notifications/",
+    "document_type": "pdf",
+    "document_hash": "fbc24a025eaced3049a2d397774b8e1e44946377f966cbacb12f6dc8c546f12a",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "stpi-india-f8879637eee5",
+    "source_id": "stpi-india",
+    "organization": "Software Technology Parks of India (STPI)",
+    "notification_number": null,
+    "title": "Notification",
+    "official_notification_url": "https://stpi.in/sites/default/files/inline-files/notfn30112026.pdf",
+    "source_url": "https://stpi.in/en/main-career",
+    "document_type": "pdf",
+    "document_hash": "f8879637eee54d086fd002bc1903af54d0cd1c3bcac6106cbc5230f00770455f",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "stpi-india-2d13b1170914",
+    "source_id": "stpi-india",
+    "organization": "Software Technology Parks of India (STPI)",
+    "notification_number": null,
+    "title": "Advt.",
+    "official_notification_url": "https://stpi.in/sites/default/files/career-documents/ignitenotice.pdf",
+    "source_url": "https://stpi.in/en/main-career",
+    "document_type": "pdf",
+    "document_hash": "2d13b117091473a6c56c343869ebd6f0584401563d100610155260889152c948",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "stpi-india-9bfa96729141",
+    "source_id": "stpi-india",
+    "organization": "Software Technology Parks of India (STPI)",
+    "notification_number": null,
+    "title": "Advt",
+    "official_notification_url": "https://stpi.in/sites/default/files/career-documents/eanotice.pdf",
+    "source_url": "https://stpi.in/en/main-career",
+    "document_type": "pdf",
+    "document_hash": "9bfa96729141d42e106e42c3d265b5900016a4f4d4bef9ecab1b5283b84c5547",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "stpi-india-7f01451b91c3",
+    "source_id": "stpi-india",
+    "organization": "Software Technology Parks of India (STPI)",
+    "notification_number": null,
+    "title": "Advt.",
+    "official_notification_url": "https://stpi.in/sites/default/files/career-documents/aicnotice_0.pdf",
+    "source_url": "https://stpi.in/en/main-career",
+    "document_type": "pdf",
+    "document_hash": "7f01451b91c3a9eda6223c517a5cf657b8397c28f11b1b4521fda50e2365e9a8",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "barc-india-9c8176653e7a",
+    "source_id": "barc-india",
+    "organization": "Bhabha Atomic Research Centre (BARC)",
+    "notification_number": null,
+    "title": "Material Sciences & Engineering",
+    "official_notification_url": "https://www.barc.gov.in/randd/mse.html",
+    "source_url": "https://www.barc.gov.in/careers/recruitment.html",
+    "document_type": "html",
+    "document_hash": "9c8176653e7af955109da1c1021143eec7eccdf00978db69845c6e722b9e1191",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "barc-india-2fdf9003f2b9",
+    "source_id": "barc-india",
+    "organization": "Bhabha Atomic Research Centre (BARC)",
+    "notification_number": null,
+    "title": "Chemical Engineering & Technology",
+    "official_notification_url": "https://www.barc.gov.in/randd/cet.html",
+    "source_url": "https://www.barc.gov.in/careers/recruitment.html",
+    "document_type": "html",
+    "document_hash": "2fdf9003f2b9d6363bb53758b08970efa4c42623162eb774ee395b82b7160f66",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "barc-india-c764eab8d3be",
+    "source_id": "barc-india",
+    "organization": "Bhabha Atomic Research Centre (BARC)",
+    "notification_number": null,
+    "title": "Human Resources",
+    "official_notification_url": "https://www.barc.gov.in/careers/index.html",
+    "source_url": "https://www.barc.gov.in/careers/recruitment.html",
+    "document_type": "html",
+    "document_hash": "c764eab8d3beb0b68305601277359cc0e5c46a0d50cf741f3d1cf8a8d458c22d",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "barc-india-39e412783a64",
+    "source_id": "barc-india",
+    "organization": "Bhabha Atomic Research Centre (BARC)",
+    "notification_number": null,
+    "title": "result28.pdf",
+    "official_notification_url": "https://www.barc.gov.in/careers/result28.pdf",
+    "source_url": "https://www.barc.gov.in/careers/recruitment.html",
+    "document_type": "pdf",
+    "document_hash": "39e412783a64644bc4753a6fb1baf84d997a54b781449b14d07567323f28c82e",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "barc-india-e9c5cbc90112",
+    "source_id": "barc-india",
+    "organization": "Bhabha Atomic Research Centre (BARC)",
+    "notification_number": null,
+    "title": "result27.pdf",
+    "official_notification_url": "https://www.barc.gov.in/careers/result27.pdf",
+    "source_url": "https://www.barc.gov.in/careers/recruitment.html",
+    "document_type": "pdf",
+    "document_hash": "e9c5cbc901124a333ae31af1c93ae3269ff17f3af3c23717a0ab8d0dca932aeb",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "barc-india-a169fbb7d608",
+    "source_id": "barc-india",
+    "organization": "Bhabha Atomic Research Centre (BARC)",
+    "notification_number": null,
+    "title": "result26.pdf",
+    "official_notification_url": "https://www.barc.gov.in/careers/result26.pdf",
+    "source_url": "https://www.barc.gov.in/careers/recruitment.html",
+    "document_type": "pdf",
+    "document_hash": "a169fbb7d608c52ed3860cefbec926ae0bd49a968f0f7567943d6f0bcb40e365",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "barc-india-1d74b267daee",
+    "source_id": "barc-india",
+    "organization": "Bhabha Atomic Research Centre (BARC)",
+    "notification_number": null,
+    "title": "More Information",
+    "official_notification_url": "https://www.barc.gov.in/careers/barc_ts_OCES_DGFS_brochure.pdf",
+    "source_url": "https://www.barc.gov.in/careers/recruitment.html",
+    "document_type": "pdf",
+    "document_hash": "1d74b267daee0d5cfab4b3e653b34954420dbc92f4c35bf171cc034ae8b61932",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "sameer-india-5d92632a43e3",
+    "source_id": "sameer-india",
+    "organization": "Society for Applied Microwave Electronics Engineering & Research (SAMEER)",
+    "notification_number": null,
+    "title": "Archived Recruitment",
+    "official_notification_url": "https://sameer.gov.in/recruitment/archive",
+    "source_url": "https://sameer.gov.in/recruitment",
+    "document_type": "html",
+    "document_hash": "5d92632a43e30af4619ae0a1bee160a7e596f3514a4f98334eb96284af183d1b",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "sameer-india-f36e35b09bfa",
+    "source_id": "sameer-india",
+    "organization": "Society for Applied Microwave Electronics Engineering & Research (SAMEER)",
+    "notification_number": null,
+    "title": "Click here for the full Notification",
+    "official_notification_url": "https://sameer.gov.in/storage/recruitment/CTXZobtWucBlnM43xfSrKvtSyxvUaBBN8epm5Lqq.pdf",
+    "source_url": "https://sameer.gov.in/recruitment",
+    "document_type": "pdf",
+    "document_hash": "f36e35b09bfaac73c839db032254ec13a6fd5c61bce4b8d03b7ce690fcef779e",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "sameer-india-0107cc04e140",
+    "source_id": "sameer-india",
+    "organization": "Society for Applied Microwave Electronics Engineering & Research (SAMEER)",
+    "notification_number": null,
+    "title": "Vacancy Details",
+    "official_notification_url": "https://sameer.gov.in/storage/recruitment/urT6oGAInLn0p1VXsAQL8Olhwx5dSDdiSAb1DaS2.pdf",
+    "source_url": "https://sameer.gov.in/recruitment",
+    "document_type": "pdf",
+    "document_hash": "0107cc04e140aa5b77d6f4bda675194fa518f5b995a6282d0c8ddc1c1c3ba45a",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "sameer-india-0993f8ab6d50",
+    "source_id": "sameer-india",
+    "organization": "Society for Applied Microwave Electronics Engineering & Research (SAMEER)",
+    "notification_number": null,
+    "title": "Schedule of Exam Interview (.pdf file, 183 kb)",
+    "official_notification_url": "https://sameer.gov.in/storage/ck_uploads/o27w771m9esuCVEEsyDvZdGR7A4FQiLoZ57IRkgt.pdf",
+    "source_url": "https://sameer.gov.in/recruitment",
+    "document_type": "pdf",
+    "document_hash": "0993f8ab6d50b6ceb18f2942256e9a875921d0f74d5311388a26ef192a1b5aaf",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "sameer-india-f9f04e5e3f21",
+    "source_id": "sameer-india",
+    "organization": "Society for Applied Microwave Electronics Engineering & Research (SAMEER)",
+    "notification_number": null,
+    "title": "General Instructions (.pdf file, 183 kb)",
+    "official_notification_url": "https://sameer.gov.in/storage/ck_uploads/fnsXnWdm084hraLU92cY6OsPEjBEyjId35r1decG.pdf",
+    "source_url": "https://sameer.gov.in/recruitment",
+    "document_type": "pdf",
+    "document_hash": "f9f04e5e3f2136ba18af2fad0dabcf0cc93e2396ffe85cb81cf8cafe367fee30",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "sameer-india-582f893cdd35",
+    "source_id": "sameer-india",
+    "organization": "Society for Applied Microwave Electronics Engineering & Research (SAMEER)",
+    "notification_number": null,
+    "title": "Vacancy Details",
+    "official_notification_url": "https://sameer.gov.in/storage/recruitment/lvKr4I05B1WemFMjGZQaJQYHwbgQVLjAp3IUHhVR.pdf",
+    "source_url": "https://sameer.gov.in/recruitment",
+    "document_type": "pdf",
+    "document_hash": "582f893cdd3583f2b351ca89e34f5e621c84bfa3746ab4c66e749b35851ee113",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "sameer-india-4b42787aad9d",
+    "source_id": "sameer-india",
+    "organization": "Society for Applied Microwave Electronics Engineering & Research (SAMEER)",
+    "notification_number": null,
+    "title": "Vacancy Details",
+    "official_notification_url": "https://sameer.gov.in/storage/recruitment/NTj3t5IwRvij5CVDWxMDIgKYDMUfINkCA5cHzECt.pdf",
+    "source_url": "https://sameer.gov.in/recruitment",
+    "document_type": "pdf",
+    "document_hash": "4b42787aad9d764d137efe9be28ba31b194df2df1b84abce87147040ce9c44ca",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "isro-india-938ebeaf4e6f",
+    "source_id": "isro-india",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "notification_number": null,
+    "title": "Read more",
+    "official_notification_url": "https://www.isro.gov.in/CareerOpportunities.html",
+    "source_url": "https://www.isro.gov.in/Careers.html",
+    "document_type": "html",
+    "document_hash": "938ebeaf4e6fec73467462cabeb767a286104b94e458d23e82ad0713aae46917",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "isro-india-7259bdda5eca",
+    "source_id": "isro-india",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "notification_number": null,
+    "title": "Read more",
+    "official_notification_url": "https://www.isro.gov.in/FAQsonCareers.html",
+    "source_url": "https://www.isro.gov.in/Careers.html",
+    "document_type": "html",
+    "document_hash": "7259bdda5eca8a00b144af9c68d884beca87cfe5d8a8116cb0438fac5ae0a15c",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "isro-india-8118252804ca",
+    "source_id": "isro-india",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "notification_number": null,
+    "title": "Civil-ISRO & PRL - BE004/4A",
+    "official_notification_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Nov/Civil_ISRO_PRL_BE004_4A_Result_20112026.pdf",
+    "source_url": "https://www.isro.gov.in/Careers.html",
+    "document_type": "pdf",
+    "document_hash": "8118252804ca1b2c2ef41882fb1bce58f0419baf49480781eba78688b4f02336",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "isro-india-24491827d4e5",
+    "source_id": "isro-india",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "notification_number": null,
+    "title": "Electrical - BE005",
+    "official_notification_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Nov/Electrical_BE005_Result_20112026.pdf",
+    "source_url": "https://www.isro.gov.in/Careers.html",
+    "document_type": "pdf",
+    "document_hash": "24491827d4e5dc70b5f5ab54117bc5ad763d46674b847b67b8f8461928871f5a",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "isro-india-318640a47052",
+    "source_id": "isro-india",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "notification_number": null,
+    "title": "Refrigeration & Air-conditioning - BE006",
+    "official_notification_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Nov/Refrigeration_Air_conditioning_BE006_Result_20112026.pdf",
+    "source_url": "https://www.isro.gov.in/Careers.html",
+    "document_type": "pdf",
+    "document_hash": "318640a47052154bc65555432f70b9524ca167a703eafa2e2fdff1c99b06953b",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "isro-india-2b917c3e24e8",
+    "source_id": "isro-india",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "notification_number": null,
+    "title": "TECHNICIAN – B Electronic Mechanic (001)",
+    "official_notification_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Nov/PC001_List_of_Candidates_Shortlisted_for_Skill_Test_18112026.pdf",
+    "source_url": "https://www.isro.gov.in/Careers.html",
+    "document_type": "pdf",
+    "document_hash": "2b917c3e24e8f4990b359e2b3f68adbac21e90deb29218e5839df37fc895936f",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "isro-india-9eb86eba9646",
+    "source_id": "isro-india",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "notification_number": null,
+    "title": "TECHNICIAN – B Carpenter (002)",
+    "official_notification_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Nov/PC_002_List_of_Candidates_Shortlisted_for_Skill_Test_18112026.pdf",
+    "source_url": "https://www.isro.gov.in/Careers.html",
+    "document_type": "pdf",
+    "document_hash": "9eb86eba9646540d5aaea2adf9c5047afdcbc97948e3526fe172a19b30aa5ae9",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "isro-india-001352b7cadf",
+    "source_id": "isro-india",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "notification_number": null,
+    "title": "DRAUGHTSMAN– B CIVIL (003)",
+    "official_notification_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Nov/PC_003_List_of_Candidates_Shortlisted_for_Skill_Test_18112026.pdf",
+    "source_url": "https://www.isro.gov.in/Careers.html",
+    "document_type": "pdf",
+    "document_hash": "001352b7cadf26cb52e286d5377ce04084ef7218dff56fb1d630f9b6568605d9",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "isro-india-384bcde09fa0",
+    "source_id": "isro-india",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "notification_number": null,
+    "title": "Schedule of Interview for the post of Sci/ Eng.- 'SC' (Industrial Engineering)",
+    "official_notification_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Nov/Schedule_of_Interview_17112026.pdf",
+    "source_url": "https://www.isro.gov.in/Careers.html",
+    "document_type": "pdf",
+    "document_hash": "384bcde09fa08a0344f42c6e99c2b511af0d4f63b199359049255509788e1664",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "isro-india-3f24329fd718",
+    "source_id": "isro-india",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "notification_number": null,
+    "title": "Bio-data form PDF - 585 KB",
+    "official_notification_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Nov/Bio_Data_Updated_17112026.pdf",
+    "source_url": "https://www.isro.gov.in/Careers.html",
+    "document_type": "pdf",
+    "document_hash": "3f24329fd718b7348c30348780eb3b2f6e8b7a6685ea3a4eb41e73c11512346f",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "isro-india-6ca62aca96f8",
+    "source_id": "isro-india",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "notification_number": null,
+    "title": "Declaration form PDF - 148 KB",
+    "official_notification_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Nov/Declaration_Form_17112026.pdf",
+    "source_url": "https://www.isro.gov.in/Careers.html",
+    "document_type": "pdf",
+    "document_hash": "6ca62aca96f881d6885f765cef52d7347e4823e675d7c95f0ac641f81d7eed7a",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "sebi-india-21a2ac41f8c2",
+    "source_id": "sebi-india",
+    "organization": "Securities and Exchange Board of India (SEBI)",
+    "notification_number": null,
+    "title": "SEBI Special Recruitment Drive for persons with Disabilities (PWD)",
+    "official_notification_url": "https://www.sebi.gov.in/sebiweb/other/careerdetail.jsp?careerId=9",
+    "source_url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doVacancies=yes",
+    "document_type": "html",
+    "document_hash": "21a2ac41f8c2d22ea9d4ae4aebe2d9267aaf214579d6d8af62c4e28e277fc31e",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "ncs-india-f72dd3bbf069",
+    "source_id": "ncs-india",
+    "organization": "National Career Service (NCS)",
+    "notification_number": null,
+    "title": "https://indianc...",
+    "official_notification_url": "https://indiancoastguard.gov.in/sites/default/files/Chargeman%20Eng.pdf",
+    "source_url": "https://ncs.gov.in",
+    "document_type": "pdf",
+    "document_hash": "f72dd3bbf06946cfb8fe8d65edc81453e166c120f661daabc7b1751deb7541f7",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "ncs-india-f9b8503fa93e",
+    "source_id": "ncs-india",
+    "organization": "National Career Service (NCS)",
+    "notification_number": null,
+    "title": "https://drdo.go...",
+    "official_notification_url": "https://drdo.gov.in/drdo/sites/default/files/vacancy/advtITR09102026.pdf",
+    "source_url": "https://ncs.gov.in",
+    "document_type": "pdf",
+    "document_hash": "f9b8503fa93e2f649faa23a3e7c68988fe702533e4b8367a558d49edf813c41f",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "rbi-india-3ee807c5f1ec",
+    "source_id": "rbi-india",
+    "organization": "Reserve Bank of India (RBI)",
+    "notification_number": null,
+    "title": "Recruitment Calendar",
+    "official_notification_url": "https://opportunities.rbi.org.in/downloads/Class_I_(Officers)_Annual_Recruitment_Calendar_2027.pdf",
+    "source_url": "https://opportunities.rbi.org.in/Scripts/vacancies.aspx",
+    "document_type": "pdf",
+    "document_hash": "3ee807c5f1ec73a06157ea6c8f686d456d5cbaaad1a753c8c9bd504b6ffad7f2",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "rbi-india-3c61a811cf07",
+    "source_id": "rbi-india",
+    "organization": "Reserve Bank of India (RBI)",
+    "notification_number": null,
+    "title": "RBI’s Vision and Values",
+    "official_notification_url": "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
+    "source_url": "https://opportunities.rbi.org.in/Scripts/vacancies.aspx",
+    "document_type": "pdf",
+    "document_hash": "3c61a811cf07930378974dc558d152496327b9c039ae5965dab49bd6ec0b10ab",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "rbi-india-25c5b1a845e6",
+    "source_id": "rbi-india",
+    "organization": "Reserve Bank of India (RBI)",
+    "notification_number": null,
+    "title": "Grade B DR (General) 2025",
+    "official_notification_url": "http://rbidocs.rbi.org.in/rdocs/content/pdfs/1GradeBDRG23062026.pdf",
+    "source_url": "https://opportunities.rbi.org.in/Scripts/vacancies.aspx",
+    "document_type": "pdf",
+    "document_hash": "25c5b1a845e604842b0592b3c22b8340eea2df5e936f99d8dbd498034bf47785",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "rbi-india-4025220e577b",
+    "source_id": "rbi-india",
+    "organization": "Reserve Bank of India (RBI)",
+    "notification_number": null,
+    "title": "Grade B (DR) Campus Recruitment 2025",
+    "official_notification_url": "http://rbidocs.rbi.org.in/rdocs/content/pdfs/2GradeBDRCR23062026.pdf",
+    "source_url": "https://opportunities.rbi.org.in/Scripts/vacancies.aspx",
+    "document_type": "pdf",
+    "document_hash": "4025220e577bc0bd8665f771cb5b5e8298d7807c689e2a8b78bd028da9a6c3d3",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "rbi-india-dfcab2e02108",
+    "source_id": "rbi-india",
+    "organization": "Reserve Bank of India (RBI)",
+    "notification_number": null,
+    "title": "ESBMCHR01122026F9C32818312C3434187C83D819D2B4748.PDF",
+    "official_notification_url": "https://rbidocs.rbi.org.in/rdocs/Content/PDFs/ESBMCHR01122026F9C32818312C3434187C83D819D2B4748.PDF",
+    "source_url": "https://opportunities.rbi.org.in/Scripts/vacancies.aspx",
+    "document_type": "pdf",
+    "document_hash": "dfcab2e02108885c9a608463060f6910567979cd1e1fc87accefbb1ea77fa995",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "rbi-india-ee7dff7ff990",
+    "source_id": "rbi-india",
+    "organization": "Reserve Bank of India (RBI)",
+    "notification_number": null,
+    "title": "Applications",
+    "official_notification_url": "https://rbidocs.rbi.org.in/rdocs/content/pdfs/ESBMCHR01122026_AN3.pdf",
+    "source_url": "https://opportunities.rbi.org.in/Scripts/vacancies.aspx",
+    "document_type": "pdf",
+    "document_hash": "ee7dff7ff990141c7e0be424575f54322a8747c9bddb8af7ea3def0de0b8c230",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "rbi-india-777945199792",
+    "source_id": "rbi-india",
+    "organization": "Reserve Bank of India (RBI)",
+    "notification_number": null,
+    "title": "BMCEP30112026_EN70260414704C4C6581A0B02680A3A563.PDF",
+    "official_notification_url": "https://rbidocs.rbi.org.in/rdocs/Content/PDFs/BMCEP30112026_EN70260414704C4C6581A0B02680A3A563.PDF",
+    "source_url": "https://opportunities.rbi.org.in/Scripts/vacancies.aspx",
+    "document_type": "pdf",
+    "document_hash": "77794519979220e2537721b5449167ddc9a7519df8d6f314380aad06216c4c76",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Updated notification available",
+    "related_notification_id": null,
+    "update_type": "corrigendum",
+    "extraction_status": "corrigendum"
+  },
+  {
+    "notification_id": "rbi-india-f1527c383265",
+    "source_id": "rbi-india",
+    "organization": "Reserve Bank of India (RBI)",
+    "notification_number": null,
+    "title": "Applications",
+    "official_notification_url": "https://rbidocs.rbi.org.in/rdocs/content/pdfs/BMCEP30112026_AN3.pdf",
+    "source_url": "https://opportunities.rbi.org.in/Scripts/vacancies.aspx",
+    "document_type": "pdf",
+    "document_hash": "f1527c383265a46202be58028ddc6054eeb32c1610f2b66e698a5f0a87ef32ee",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "rbi-india-6debfb0fc2c1",
+    "source_id": "rbi-india",
+    "organization": "Reserve Bank of India (RBI)",
+    "notification_number": null,
+    "title": "MCCBFH02112026AC3B4BE6490E40A9AC8DBF3D99F81618.PDF",
+    "official_notification_url": "https://rbidocs.rbi.org.in/rdocs/Content/PDFs/MCCBFH02112026AC3B4BE6490E40A9AC8DBF3D99F81618.PDF",
+    "source_url": "https://opportunities.rbi.org.in/Scripts/vacancies.aspx",
+    "document_type": "pdf",
+    "document_hash": "6debfb0fc2c1d51846d799502e1ef0326ef0d2f7460f1225edc28336a52f64f3",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "manit-mp-d2b716db1f1a",
+    "source_id": "manit-mp",
+    "organization": "MANIT Bhopal",
+    "notification_number": null,
+    "title": "Mechanical Engineering",
+    "official_notification_url": "http://www.manit.ac.in/sites/default/files/documents/Research%20areas_ME_deptt.pdf",
+    "source_url": "https://www.manit.ac.in/content/non-teaching-positions",
+    "document_type": "pdf",
+    "document_hash": "d2b716db1f1a998bc4bf2ccf3031e3eb502843977f24a5ec6a3b9bc8949ee6af",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "manit-mp-30e0508a1fbb",
+    "source_id": "manit-mp",
+    "organization": "MANIT Bhopal",
+    "notification_number": null,
+    "title": "MCA",
+    "official_notification_url": "http://www.manit.ac.in/sites/default/files/documents/UPDATED%20FINAL-RESEARCH%20AREAS.pdf",
+    "source_url": "https://www.manit.ac.in/content/non-teaching-positions",
+    "document_type": "pdf",
+    "document_hash": "30e0508a1fbba9dbf69a973f18f994808ce00b426114823c9803298f01cd24d6",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "manit-mp-cd0bb4590850",
+    "source_id": "manit-mp",
+    "organization": "MANIT Bhopal",
+    "notification_number": null,
+    "title": "MME",
+    "official_notification_url": "http://www.manit.ac.in/sites/default/files/documents/MME_Research_Group.pdf",
+    "source_url": "https://www.manit.ac.in/content/non-teaching-positions",
+    "document_type": "pdf",
+    "document_hash": "cd0bb4590850cbe90d6b5748e934966ad2913d09b97f3d7ada3c9d998df241bc",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "manit-mp-e0871f579169",
+    "source_id": "manit-mp",
+    "organization": "MANIT Bhopal",
+    "notification_number": null,
+    "title": "Management Studies",
+    "official_notification_url": "http://www.manit.ac.in/sites/default/files/documents/Managment_Studies_0.pdf",
+    "source_url": "https://www.manit.ac.in/content/non-teaching-positions",
+    "document_type": "pdf",
+    "document_hash": "e0871f579169cb5ad6119afd87ea9ac8f7ef8dcbeedf2dc361efddb4944814c3",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "manit-mp-29aa475187b7",
+    "source_id": "manit-mp",
+    "organization": "MANIT Bhopal",
+    "notification_number": null,
+    "title": "ICSC Report",
+    "official_notification_url": "http://www.manit.ac.in/sites/default/files/documents/ICSC_150620.pdf",
+    "source_url": "https://www.manit.ac.in/content/non-teaching-positions",
+    "document_type": "pdf",
+    "document_hash": "29aa475187b7beb9af365f909b7b748cd4cc386ab3ed0578ce91ba310fe04757",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "manit-mp-a1efabc56e1c",
+    "source_id": "manit-mp",
+    "organization": "MANIT Bhopal",
+    "notification_number": null,
+    "title": "Integrity Pact & Appointment of IEM",
+    "official_notification_url": "https://www.manit.ac.in/sites/default/files/documents/Content%20for%20Website_2.pdf",
+    "source_url": "https://www.manit.ac.in/content/non-teaching-positions",
+    "document_type": "pdf",
+    "document_hash": "a1efabc56e1cd2c01961db127f05b0bd00787ea8391f3d895552750a2dd4e4dc",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "manit-mp-bbee53cc6b38",
+    "source_id": "manit-mp",
+    "organization": "MANIT Bhopal",
+    "notification_number": null,
+    "title": "Refund / Cancellation",
+    "official_notification_url": "https://www.manit.ac.in/sites/default/files/documents/Refund_Cancellation.pdf",
+    "source_url": "https://www.manit.ac.in/content/non-teaching-positions",
+    "document_type": "pdf",
+    "document_hash": "bbee53cc6b38a75ba05af1bb88833ec37b040ef02dcf55626ad3d91774e5f098",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "gpsc-gj-3bd81d1eb350",
+    "source_id": "gpsc-gj",
+    "organization": "Gujarat Public Service Commission (GPSC)",
+    "notification_number": null,
+    "title": "Waiting List",
+    "official_notification_url": "https://gpsc.gujarat.gov.in/Documents/Waiting-List.pdf",
+    "source_url": "https://gpsc.gujarat.gov.in/dashboard?stage=Advertisement",
+    "document_type": "pdf",
+    "document_hash": "3bd81d1eb350e1d6920abaaa35eb19813f4bcb9149d6758c498a2602410d664a",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "rpsc-rj-2d0da7f530b6",
+    "source_id": "rpsc-rj",
+    "organization": "Rajasthan Public Service Commission (RPSC)",
+    "notification_number": null,
+    "title": "20/11/2026 Press Note Regarding Interview Dates for Asst. Prof. (College Education) - 2025 (GPEM)",
+    "official_notification_url": "https://rpsc.rajasthan.gov.in/Static/PressNotes/11E8C263-D664-4759-8157-953E737D7938.pdf",
+    "source_url": "https://rpsc.rajasthan.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "2d0da7f530b6fe883af794a198e41e3ac5306061760ca7e6e5f68e702c82b6c0",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "rpsc-rj-b739c78f7bc0",
+    "source_id": "rpsc-rj",
+    "organization": "Rajasthan Public Service Commission (RPSC)",
+    "notification_number": null,
+    "title": "05/11/2026 Press Note Regarding Corrigendum No. 16/2026-27 for Asst. Prof. (College Education) Exam- 2025",
+    "official_notification_url": "https://rpsc.rajasthan.gov.in/Static/PressNotes/84A388F2-0589-4C83-AF23-CB7C5D703AC7.pdf",
+    "source_url": "https://rpsc.rajasthan.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "b739c78f7bc0622555cd81bc5ae883e7c434498680f9c181156df67bcda030c7",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Updated notification available",
+    "related_notification_id": null,
+    "update_type": "corrigendum",
+    "extraction_status": "corrigendum"
+  },
+  {
+    "notification_id": "jpsc-jh-0eee4a4f2945",
+    "source_id": "jpsc-jh",
+    "organization": "Jharkhand Public Service Commission (JPSC)",
+    "notification_number": null,
+    "title": "Notice regarding recruitment of Jharkhand Combined Civil Services Examination-2025 Advt.No.-01/2026 (29-07-2026)",
+    "official_notification_url": "https://www.jpsc.gov.in/data/Notice.pdf",
+    "source_url": "https://www.jpsc.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "0eee4a4f2945256659d665858478620e85b834808f4d5d25949326b9248cd9e0",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "jpsc-jh-7e1156e51db1",
+    "source_id": "jpsc-jh",
+    "organization": "Jharkhand Public Service Commission (JPSC)",
+    "notification_number": null,
+    "title": "Press release regarding recruitment of Civil Judge (Junior Division) Main Examination Advt.No.-22/2023 (17-07-2026)",
+    "official_notification_url": "https://www.jpsc.gov.in/data/Press_Release_22_23_dated_17_07_2026.pdf",
+    "source_url": "https://www.jpsc.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "7e1156e51db1faf85eff752087750119da483b522cb7c14a6742cd9635d800fe",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "cgpsc-cg-8be4bc00aa2d",
+    "source_id": "cgpsc-cg",
+    "organization": "Chhattisgarh Public Service Commission (CGPSC)",
+    "notification_number": null,
+    "title": "STATE_SERVICE_EXAMINATION-2025_CORRIGENDUM (03-12-2025)",
+    "official_notification_url": "https://psc.cg.gov.in/PDFs/advertisement/STATE_SERVICE_EXAMINATION-2025_CORRIGENDUM (03-12-2025).pdf",
+    "source_url": "https://psc.cg.gov.in/Advertisement.php",
+    "document_type": "pdf",
+    "document_hash": "8be4bc00aa2d997c551ddc41c4374a022bee87eca5b7e7149a9ba34db12152e4",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "cgpsc-cg-59ed26fb4428",
+    "source_id": "cgpsc-cg",
+    "organization": "Chhattisgarh Public Service Commission (CGPSC)",
+    "notification_number": null,
+    "title": "STATE_SERVICE_EXAMINATION-2025_ADVERTISEMENT (26-11-2025)",
+    "official_notification_url": "https://psc.cg.gov.in/PDFs/advertisement/STATE_SERVICE_EXAMINATION-2025_ADVERTISEMENT (26-11-2025).pdf",
+    "source_url": "https://psc.cg.gov.in/Advertisement.php",
+    "document_type": "pdf",
+    "document_hash": "59ed26fb442850bfd3280b0279f292307af89683eb0726e88363e426448f420b",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "cgpsc-cg-ddc8dc0e2f1b",
+    "source_id": "cgpsc-cg",
+    "organization": "Chhattisgarh Public Service Commission (CGPSC)",
+    "notification_number": null,
+    "title": "ASSISTANT_PROFESSOR_[DEPT._OF_MEDICAL_EDUCATION]-2025_ADVERTISEMENT (17-11-2025)",
+    "official_notification_url": "https://psc.cg.gov.in/PDFs/advertisement/ASSISTANT_PROFESSOR_[DEPT._OF_MEDICAL_EDUCATION]-2025_ADVERTISEMENT (17-11-2025).pdf",
+    "source_url": "https://psc.cg.gov.in/Advertisement.php",
+    "document_type": "pdf",
+    "document_hash": "ddc8dc0e2f1b3bdc7f5365d5683bab13300c3027436f3ef54879c6b1b9c598ec",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "cgpsc-cg-c04e2cd39483",
+    "source_id": "cgpsc-cg",
+    "organization": "Chhattisgarh Public Service Commission (CGPSC)",
+    "notification_number": null,
+    "title": "SUPERINTENDENT_(WOMEN_AND_CHILD_DEVELOPMENT_DEPT.)-2025_CORRIGENDUM (06-11-2025)",
+    "official_notification_url": "https://psc.cg.gov.in/PDFs/advertisement/SUPERINTENDENT_(WOMEN_AND_CHILD_DEVELOPMENT_DEPT.)-2025_CORRIGENDUM (06-11-2025).pdf",
+    "source_url": "https://psc.cg.gov.in/Advertisement.php",
+    "document_type": "pdf",
+    "document_hash": "c04e2cd394834a08beae2c727928e52837207e515acd2e86abb13fb181255170",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "cgpsc-cg-68865b50f5e4",
+    "source_id": "cgpsc-cg",
+    "organization": "Chhattisgarh Public Service Commission (CGPSC)",
+    "notification_number": null,
+    "title": "SUPERINTENDENT_(WOMEN_AND_CHILD_DEVELOPMENT_DEPT.)-2025_ADVERTISEMENT (06-11-2025)",
+    "official_notification_url": "https://psc.cg.gov.in/PDFs/advertisement/SUPERINTENDENT_(WOMEN_AND_CHILD_DEVELOPMENT_DEPT.)-2025_ADVERTISEMENT (06-11-2025).pdf",
+    "source_url": "https://psc.cg.gov.in/Advertisement.php",
+    "document_type": "pdf",
+    "document_hash": "68865b50f5e44d42fde50dcad1a269e3d949b35f2a844c16f6b4df37fe8d8539",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "cgpsc-cg-fdd8eb1dcf2b",
+    "source_id": "cgpsc-cg",
+    "organization": "Chhattisgarh Public Service Commission (CGPSC)",
+    "notification_number": null,
+    "title": "COURT_MANAGER_EXAM-2025_ADVERTISEMENT (25-09-2025)",
+    "official_notification_url": "https://psc.cg.gov.in/PDFs/advertisement/COURT_MANAGER_EXAM-2025_ADVERTISEMENT (25-09-2025).pdf",
+    "source_url": "https://psc.cg.gov.in/Advertisement.php",
+    "document_type": "pdf",
+    "document_hash": "fdd8eb1dcf2bbeaaef2ad1e88c1d6fc382567db32c74bf85a8ae3a8bc3004cb6",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "cgpsc-cg-6d8f2074aa85",
+    "source_id": "cgpsc-cg",
+    "organization": "Chhattisgarh Public Service Commission (CGPSC)",
+    "notification_number": null,
+    "title": "PSYCHIATRY_SPECIALIST,_PATHOLOGY_SPECIALIST,_CLINICAL_PSYCHOLOGIST,_COUNSELLOR_PSYCHIATRY-2025_ADVERTISEMENT (22-04-2025)",
+    "official_notification_url": "https://psc.cg.gov.in/PDFs/advertisement/PSYCHIATRY_SPECIALIST,_PATHOLOGY_SPECIALIST,_CLINICAL_PSYCHOLOGIST,_COUNSELLOR_PSYCHIATRY-2025_ADVERTISEMENT (22-04-2025).pdf",
+    "source_url": "https://psc.cg.gov.in/Advertisement.php",
+    "document_type": "pdf",
+    "document_hash": "6d8f2074aa856ee3d70dc82a47d014111ad19d06ce796ea075597fe9a8259953",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "keralapsc-kl-9b30db0b36f3",
+    "source_id": "keralapsc-kl",
+    "organization": "Kerala Public Service Commission (Kerala PSC)",
+    "notification_number": null,
+    "title": "Reporting Vacancies",
+    "official_notification_url": "https://www.keralapsc.gov.in/proforma-reporting-vacancies",
+    "source_url": "https://www.keralapsc.gov.in/",
+    "document_type": "html",
+    "document_hash": "9b30db0b36f34ef41a8aacefcb9f3243b552f7502c1cddd7e8ec9956141f0b3f",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "keralapsc-kl-d9202ed61834",
+    "source_id": "keralapsc-kl",
+    "organization": "Kerala Public Service Commission (Kerala PSC)",
+    "notification_number": null,
+    "title": "Download",
+    "official_notification_url": "https://www.keralapsc.gov.in/sites/default/files/2026-11/Erratum%20Notification_1.pdf",
+    "source_url": "https://www.keralapsc.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "d9202ed6183486c3594f93edb7e716e879a77a7c99e8cc59d4af0501a654bf0f",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "keralapsc-kl-9ac28c42aadb",
+    "source_id": "keralapsc-kl",
+    "organization": "Kerala Public Service Commission (Kerala PSC)",
+    "notification_number": null,
+    "title": "Download",
+    "official_notification_url": "https://www.keralapsc.gov.in/sites/default/files/2026-11/erratum_386_sl_0.pdf",
+    "source_url": "https://www.keralapsc.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "9ac28c42aadbb9c5421b565c1d646eed68136be10cc1e100efb1da17e4369164",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "keralapsc-kl-c36abd6ce09d",
+    "source_id": "keralapsc-kl",
+    "organization": "Kerala Public Service Commission (Kerala PSC)",
+    "notification_number": null,
+    "title": "Download",
+    "official_notification_url": "https://www.keralapsc.gov.in/sites/default/files/2026-11/erratum_notfn.pdf",
+    "source_url": "https://www.keralapsc.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "c36abd6ce09de2991e5e6dd2f1126a8dd38af000c6dc70133d51c57519faacb8",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "keralapsc-kl-3914551b9bef",
+    "source_id": "keralapsc-kl",
+    "organization": "Kerala Public Service Commission (Kerala PSC)",
+    "notification_number": null,
+    "title": "PROFORMA FOR SUBMITTING THE EXPRESSION OF INTEREST BY ENGG COLLEGES FOR ENLISTMENT AS THE KPSC ACCREDITED ONLINE EXAMINATION CENTRE",
+    "official_notification_url": "https://www.keralapsc.gov.in/sites/default/files/inline-files/EXP-INTEREST-ENGG-COLLGS_0.pdf",
+    "source_url": "https://www.keralapsc.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "3914551b9befccc2123fab12954ac3168d23674351efa3ba36aa6ccf9790a196",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "tnpsc-tn-377c21c0cccd",
+    "source_id": "tnpsc-tn",
+    "organization": "Tamil Nadu Public Service Commission (TNPSC)",
+    "notification_number": null,
+    "title": "View",
+    "official_notification_url": "https://www.tnpsc.gov.in/Document/PressEnglish/Press release_ CTS reserve list.pdf",
+    "source_url": "https://www.tnpsc.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "377c21c0cccd38e41771918589af31e7412b6da57cbb837ba89ab0ecc9b60dcb",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "tnpsc-tn-16840a7fdc91",
+    "source_id": "tnpsc-tn",
+    "organization": "Tamil Nadu Public Service Commission (TNPSC)",
+    "notification_number": null,
+    "title": "View",
+    "official_notification_url": "https://www.tnpsc.gov.in/Document/PressEnglish/Press release Phase - II PDF.pdf",
+    "source_url": "https://www.tnpsc.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "16840a7fdc91642db095c104dcd375ddad031a2d9ba88679d0aaf8f0b5bd6363",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "tnpsc-tn-fd1b78587568",
+    "source_id": "tnpsc-tn",
+    "organization": "Tamil Nadu Public Service Commission (TNPSC)",
+    "notification_number": null,
+    "title": "View",
+    "official_notification_url": "https://www.tnpsc.gov.in/Document/PressEnglish/128 press Release Phase-XI-listII-final.pdf",
+    "source_url": "https://www.tnpsc.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "fd1b785875689a4d83fd0a21013bbd6274eeaeaca58a19ad2446b7fa1c576305",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "tnpsc-tn-e565174a85a8",
+    "source_id": "tnpsc-tn",
+    "organization": "Tamil Nadu Public Service Commission (TNPSC)",
+    "notification_number": null,
+    "title": "Corrigendum",
+    "official_notification_url": "https://www.tnpsc.gov.in/Document/English/Tender/Corrigendum.pdf",
+    "source_url": "https://www.tnpsc.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "e565174a85a8b501c587b48e509c1d628e63a9651508230908ffd54e4477c8d7",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Updated notification available",
+    "related_notification_id": null,
+    "update_type": "extension",
+    "extraction_status": "non_recruitment"
+  },
+  {
+    "notification_id": "tnpsc-tn-4a6fa775ae1f",
+    "source_id": "tnpsc-tn",
+    "organization": "Tamil Nadu Public Service Commission (TNPSC)",
+    "notification_number": null,
+    "title": "Extension of last date for submission of Bid",
+    "official_notification_url": "https://www.tnpsc.gov.in/Document/English/Tender/Extension of submission date.pdf",
+    "source_url": "https://www.tnpsc.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "4a6fa775ae1f6145e066d3d8338a5cf876f73be39f971e9687960ba2884d5949",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Updated notification available",
+    "related_notification_id": null,
+    "update_type": "extension",
+    "extraction_status": "non_recruitment"
+  },
+  {
+    "notification_id": "tnpsc-tn-74c162d013dc",
+    "source_id": "tnpsc-tn",
+    "organization": "Tamil Nadu Public Service Commission (TNPSC)",
+    "notification_number": null,
+    "title": "Open Tender for Conducting Computer Based Test (CBT) of Examinations for Departmental and Direct Recruitment Examinations conducted by the Tamil Nadu Public Service Commission (TNPSC), Chennai.",
+    "official_notification_url": "https://www.tnpsc.gov.in/Document/english/Tender/CBT-Tender document -18.06.2026-Final.pdf",
+    "source_url": "https://www.tnpsc.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "74c162d013dcffd405062e2df1556c67b03285363a15349dfc5ed5ab9e4c1c69",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_recruitment"
+  },
+  {
+    "notification_id": "opsc-od-ccad99ca57a4",
+    "source_id": "opsc-od",
+    "organization": "Odisha Public Service Commission (OPSC)",
+    "notification_number": null,
+    "title": "Advertisements",
+    "official_notification_url": "https://www.opsc.gov.in/Public/Pages/View_Content.aspx?id=MeNGKau42B9VX4Nn6oZfXA==",
+    "source_url": "https://www.opsc.gov.in/Public/OPSC/Default.aspx",
+    "document_type": "html",
+    "document_hash": "ccad99ca57a4d262a28253ec46e5dbe648a6f24c5d2561fe27e762517e6f9365",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "opsc-od-60df705a3947",
+    "source_id": "opsc-od",
+    "organization": "Odisha Public Service Commission (OPSC)",
+    "notification_number": null,
+    "title": "Recruitment Calendar",
+    "official_notification_url": "https://www.opsc.gov.in/Public/Pages/View_Content.aspx?id=N5n/48rKoj1sNGZtqat51w==",
+    "source_url": "https://www.opsc.gov.in/Public/OPSC/Default.aspx",
+    "document_type": "html",
+    "document_hash": "60df705a3947f8c37281c5c11c73dc45431bb906cc3fff3fe934775b4f973437",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "mpsedc-mp-a64162a669cd",
+    "source_id": "mpsedc-mp",
+    "organization": "Madhya Pradesh State Electronics Development Corporation (MPSEDC)",
+    "notification_number": null,
+    "title": "Click Here",
+    "official_notification_url": "https://mpsedc.mp.gov.in/Uploaded Document/Vacancy/January 2024/1_Project Executive_Jan'24.pdf",
+    "source_url": "https://mpsedc.mp.gov.in/recruitments",
+    "document_type": "pdf",
+    "document_hash": "a64162a669cd989ea6b8c2e53b0fc7fa40740b3c16a2186e032d8f2ae95785c0",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "mpsedc-mp-dc0d340ecf8c",
+    "source_id": "mpsedc-mp",
+    "organization": "Madhya Pradesh State Electronics Development Corporation (MPSEDC)",
+    "notification_number": null,
+    "title": "Click Here",
+    "official_notification_url": "https://mpsedc.mp.gov.in/Uploaded Document/Vacancy/January 2024/2_Testing Engineer_Jan'24.pdf",
+    "source_url": "https://mpsedc.mp.gov.in/recruitments",
+    "document_type": "pdf",
+    "document_hash": "dc0d340ecf8c4d9fab8d90188f0d8a09d1da64da23150a5fec6c6f50c9373ed5",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "mpsedc-mp-9b40f711ad84",
+    "source_id": "mpsedc-mp",
+    "organization": "Madhya Pradesh State Electronics Development Corporation (MPSEDC)",
+    "notification_number": null,
+    "title": "Click Here",
+    "official_notification_url": "https://mpsedc.mp.gov.in/Uploaded Document/Vacancy/January 2024/3_DBA Oracle_Jan24_new.pdf",
+    "source_url": "https://mpsedc.mp.gov.in/recruitments",
+    "document_type": "pdf",
+    "document_hash": "9b40f711ad840d06c92a3f347f7a9c201892a8950d9b51997d9998f24316d729",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "mpsedc-mp-157230b68a2f",
+    "source_id": "mpsedc-mp",
+    "organization": "Madhya Pradesh State Electronics Development Corporation (MPSEDC)",
+    "notification_number": null,
+    "title": "Click Here",
+    "official_notification_url": "https://mpsedc.mp.gov.in/Uploaded Document/August 25 Recruitment/8_CoE_JD_DBA Oracle_Jul'25.pdf",
+    "source_url": "https://mpsedc.mp.gov.in/recruitments",
+    "document_type": "pdf",
+    "document_hash": "157230b68a2f6ce756255db39945ceb2b58b9e4c101ad2d12d048befe4b31d51",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "mpsedc-mp-47f7c0c25f69",
+    "source_id": "mpsedc-mp",
+    "organization": "Madhya Pradesh State Electronics Development Corporation (MPSEDC)",
+    "notification_number": null,
+    "title": "Click Here",
+    "official_notification_url": "https://mpsedc.mp.gov.in/Uploaded Document/August 25 Recruitment/9_CoE_JD_DBA_MySQL_Jul'25.pdf",
+    "source_url": "https://mpsedc.mp.gov.in/recruitments",
+    "document_type": "pdf",
+    "document_hash": "47f7c0c25f69ece9ae95411aa47cebc66687515b2513ee934ef9cdb151a9f487",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "mpsedc-mp-3b79d333f951",
+    "source_id": "mpsedc-mp",
+    "organization": "Madhya Pradesh State Electronics Development Corporation (MPSEDC)",
+    "notification_number": null,
+    "title": "Click Here",
+    "official_notification_url": "https://mpsedc.mp.gov.in/Uploaded Document/August 25 Recruitment/10_CoE_JD_DBD Oracle_Jul'25.pdf",
+    "source_url": "https://mpsedc.mp.gov.in/recruitments",
+    "document_type": "pdf",
+    "document_hash": "3b79d333f951624baddf6d5047139be229b99e6b78aea352e7bbef75df5b72aa",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "mpsedc-mp-a599db8d0783",
+    "source_id": "mpsedc-mp",
+    "organization": "Madhya Pradesh State Electronics Development Corporation (MPSEDC)",
+    "notification_number": null,
+    "title": "Click here",
+    "official_notification_url": "https://mpsedc.mp.gov.in/Uploaded%20Document/Result/JD_Principal%20Consultant%20-%20Technology%20Mgmt%20V3.pdf",
+    "source_url": "https://mpsedc.mp.gov.in/recruitments",
+    "document_type": "pdf",
+    "document_hash": "a599db8d07831e9cae4ef26ff30925f9f1f5e9d32831dd8634f7496a11b5abf7",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "mpsedc-mp-221c360b1d2a",
+    "source_id": "mpsedc-mp",
+    "organization": "Madhya Pradesh State Electronics Development Corporation (MPSEDC)",
+    "notification_number": null,
+    "title": "Click here",
+    "official_notification_url": "https://mpsedc.mp.gov.in/Uploaded%20Document/Result/SAL_JD_Security%20Test%20Engineer.pdf",
+    "source_url": "https://mpsedc.mp.gov.in/recruitments",
+    "document_type": "pdf",
+    "document_hash": "221c360b1d2a58f4c41796e268f2859c18b57e9f722f1d1b2311fa1e50d74009",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "mpsedc-mp-20102240b03f",
+    "source_id": "mpsedc-mp",
+    "organization": "Madhya Pradesh State Electronics Development Corporation (MPSEDC)",
+    "notification_number": null,
+    "title": "Click Here",
+    "official_notification_url": "https://mpsedc.mp.gov.in/Uploaded Document/Vacancy/Consultant - Technology Management (Event Planning & Surveillance).pdf",
+    "source_url": "https://mpsedc.mp.gov.in/recruitments",
+    "document_type": "pdf",
+    "document_hash": "20102240b03f9fb59d0e9ba75500bff59b49e0506eb12bca79ad0297784c7d91",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "mpsedc-mp-79e6748e1c76",
+    "source_id": "mpsedc-mp",
+    "organization": "Madhya Pradesh State Electronics Development Corporation (MPSEDC)",
+    "notification_number": null,
+    "title": "Click Here",
+    "official_notification_url": "https://mpsedc.mp.gov.in/Uploaded Document/Vacancy/Consultant - Technology Management - Copy 1.pdf",
+    "source_url": "https://mpsedc.mp.gov.in/recruitments",
+    "document_type": "pdf",
+    "document_hash": "79e6748e1c76c2e14d27b1ed49f54ad5db5665f9dd6c47820a2bffeaf473a4db",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "hppsc-hp-4a493b6587e4",
+    "source_id": "hppsc-hp",
+    "organization": "Himachal Pradesh Public Service Commission (HPPSC)",
+    "notification_number": null,
+    "title": "Recruitment Methods",
+    "official_notification_url": "https://hppsc.hp.gov.in/Home/ContentPage?qs=h%2Fyhm1mKjnC9mpzNJfOfLbqExl%2BQGMz8LQKLbD58%2B03oEJ3cZsscsGl6GRN3BDia",
+    "source_url": "https://hppsc.hp.gov.in/",
+    "document_type": "html",
+    "document_hash": "4a493b6587e4d8bbe7c6e76d44d32e3a11de59bdc0aae2272da9bc2e48c2500b",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "apsc-as-c0e4abb95670",
+    "source_id": "apsc-as",
+    "organization": "Assam Public Service Commission (APSC)",
+    "notification_number": null,
+    "title": "General Studies (Series-A, B, C, D)",
+    "official_notification_url": "https://apsc.nic.in/misc_2026/VO_BVO_Paper-I_Answerkey_11_2026.pdf",
+    "source_url": "https://apsc.nic.in/",
+    "document_type": "pdf",
+    "document_hash": "c0e4abb95670c71767e3dcc9ee0a4ac57db1f9d29fe7755f550d6f2dfdc1efa3",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "apsc-as-5b238083653c",
+    "source_id": "apsc-as",
+    "organization": "Assam Public Service Commission (APSC)",
+    "notification_number": null,
+    "title": "Animal Husbandry & Veterinary Science (Series-A, B, C, D)",
+    "official_notification_url": "https://apsc.nic.in/misc_2026/VO_BVO_Paper-II_Answerkey_11_2026.pdf",
+    "source_url": "https://apsc.nic.in/",
+    "document_type": "pdf",
+    "document_hash": "5b238083653c3cc12bc53ade3da2433038ce02641928c967adb868f1bdd4c05f",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "apsc-as-d0a312ff4c67",
+    "source_id": "apsc-as",
+    "organization": "Assam Public Service Commission (APSC)",
+    "notification_number": null,
+    "title": "Assistant Geologist (Advt. No. 04/2026)",
+    "official_notification_url": "https://apsc.nic.in/status_app_2026/list_of_candidates_04-2026_signed.pdf",
+    "source_url": "https://apsc.nic.in/",
+    "document_type": "pdf",
+    "document_hash": "d0a312ff4c6764f7bd332f79acb8e479fd8c420080135bdfd88de2676d3ff726",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "apsc-as-e3707475f310",
+    "source_id": "apsc-as",
+    "organization": "Assam Public Service Commission (APSC)",
+    "notification_number": null,
+    "title": "Chemist (Advt. No. 05/2026)",
+    "official_notification_url": "https://apsc.nic.in/status_app_2026/list_of_candidates_05-2026_signed.pdf",
+    "source_url": "https://apsc.nic.in/",
+    "document_type": "pdf",
+    "document_hash": "e3707475f310d4332150b9007e64276c2a6adb55b8764165320985d9c97e2028",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "apsc-as-17cb72ca55d1",
+    "source_id": "apsc-as",
+    "organization": "Assam Public Service Commission (APSC)",
+    "notification_number": null,
+    "title": "Drilling Engineer (Advt. No. 06/2026)",
+    "official_notification_url": "https://apsc.nic.in/status_app_2026/list_of_candidates_06-2026_signed.pdf",
+    "source_url": "https://apsc.nic.in/",
+    "document_type": "pdf",
+    "document_hash": "17cb72ca55d1b5e7a6251b9825a52f946fbfc72f73155d9e995e7e45d24dbe14",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "apsc-as-b1b4a0a2875a",
+    "source_id": "apsc-as",
+    "organization": "Assam Public Service Commission (APSC)",
+    "notification_number": null,
+    "title": "Assistant Mining Engineer (Advt. No. 07/2026)",
+    "official_notification_url": "https://apsc.nic.in/status_app_2026/list_of_candidates_07-2026_signed.pdf",
+    "source_url": "https://apsc.nic.in/",
+    "document_type": "pdf",
+    "document_hash": "b1b4a0a2875a7c9ffea06b3b3fb5a88934351113b5d7ea34a5354fffa96604f6",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "apsc-as-ce9d552693da",
+    "source_id": "apsc-as",
+    "organization": "Assam Public Service Commission (APSC)",
+    "notification_number": null,
+    "title": "Geophysicist (Advt. No. 08/2026)",
+    "official_notification_url": "https://apsc.nic.in/status_app_2026/list_of_candidates_08-2026_signed.pdf",
+    "source_url": "https://apsc.nic.in/",
+    "document_type": "pdf",
+    "document_hash": "ce9d552693da1a478f02f44c01b4748f8a395b413ebc3a73f21c4b6799e92c43",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "apsc-as-4bef2b90828c",
+    "source_id": "apsc-as",
+    "organization": "Assam Public Service Commission (APSC)",
+    "notification_number": null,
+    "title": "Geology (Series-A, B, C, D)",
+    "official_notification_url": "https://apsc.nic.in/misc_2026/25-2025_Ans_Key_SCR_Geology.pdf",
+    "source_url": "https://apsc.nic.in/",
+    "document_type": "pdf",
+    "document_hash": "4bef2b90828c8ca956853ecc09b0744a35f75756b86f5d8e948179cae0de3d71",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "apsc-as-ebd856037312",
+    "source_id": "apsc-as",
+    "organization": "Assam Public Service Commission (APSC)",
+    "notification_number": null,
+    "title": "Physics (Series-A, B, C, D)",
+    "official_notification_url": "https://apsc.nic.in/misc_2026/25-2025_Ans_Key_SCR_Physics.pdf",
+    "source_url": "https://apsc.nic.in/",
+    "document_type": "pdf",
+    "document_hash": "ebd85603731250a9e17ac91dcdc034ec55baf35ce6c594ab4beba7dd6ead13b5",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "ukpsc-uk-25e1ed8bcef5",
+    "source_id": "ukpsc-uk",
+    "organization": "Uttarakhand Public Service Commission (UKPSC)",
+    "notification_number": null,
+    "title": "782030874.pdf",
+    "official_notification_url": "https://psc.uk.gov.in/public/uploads/recruitment/782030874.pdf",
+    "source_url": "https://psc.uk.gov.in/candidate-corner/recruitment",
+    "document_type": "pdf",
+    "document_hash": "25e1ed8bcef530db32bc02702b8d2ea455eae1e15b801a527141887bb9016f9d",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "ukpsc-uk-cf9234764cfa",
+    "source_id": "ukpsc-uk",
+    "organization": "Uttarakhand Public Service Commission (UKPSC)",
+    "notification_number": null,
+    "title": "2028872574.pdf",
+    "official_notification_url": "https://psc.uk.gov.in/public/uploads/recruitment/2028872574.pdf",
+    "source_url": "https://psc.uk.gov.in/candidate-corner/recruitment",
+    "document_type": "pdf",
+    "document_hash": "cf9234764cfacfc13a090a3a95cdd908600da010f73ff2bb130b4d4400b5f636",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "ukpsc-uk-75fdc9d6c085",
+    "source_id": "ukpsc-uk",
+    "organization": "Uttarakhand Public Service Commission (UKPSC)",
+    "notification_number": null,
+    "title": "1966650247.pdf",
+    "official_notification_url": "https://psc.uk.gov.in/public/uploads/recruitment/1966650247.pdf",
+    "source_url": "https://psc.uk.gov.in/candidate-corner/recruitment",
+    "document_type": "pdf",
+    "document_hash": "75fdc9d6c0851acdcea8d9168960da53e99c139f7963fc5809d155a63c91d908",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "ukpsc-uk-63b5c0addd6e",
+    "source_id": "ukpsc-uk",
+    "organization": "Uttarakhand Public Service Commission (UKPSC)",
+    "notification_number": null,
+    "title": "769894453.pdf",
+    "official_notification_url": "https://psc.uk.gov.in/public/uploads/recruitment/769894453.pdf",
+    "source_url": "https://psc.uk.gov.in/candidate-corner/recruitment",
+    "document_type": "pdf",
+    "document_hash": "63b5c0addd6ef614f8d29974f958bee6bb90744a46333d8accb601e55dc74c13",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "ukpsc-uk-938df288f9b1",
+    "source_id": "ukpsc-uk",
+    "organization": "Uttarakhand Public Service Commission (UKPSC)",
+    "notification_number": null,
+    "title": "1718966831.pdf",
+    "official_notification_url": "https://psc.uk.gov.in/public/uploads/recruitment/1718966831.pdf",
+    "source_url": "https://psc.uk.gov.in/candidate-corner/recruitment",
+    "document_type": "pdf",
+    "document_hash": "938df288f9b1547ee9715c5b460842e315195d5b2d3bb89b60bfdde53ac2ac04",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "ukpsc-uk-d755e19749a9",
+    "source_id": "ukpsc-uk",
+    "organization": "Uttarakhand Public Service Commission (UKPSC)",
+    "notification_number": null,
+    "title": "1563211575.pdf",
+    "official_notification_url": "https://psc.uk.gov.in/public/uploads/recruitment/1563211575.pdf",
+    "source_url": "https://psc.uk.gov.in/candidate-corner/recruitment",
+    "document_type": "pdf",
+    "document_hash": "d755e19749a97ca55eb9ff54842711065874cb28d95f6bb2590781c6b44781db",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "ukpsc-uk-17dc9601a8d1",
+    "source_id": "ukpsc-uk",
+    "organization": "Uttarakhand Public Service Commission (UKPSC)",
+    "notification_number": null,
+    "title": "149248227.pdf",
+    "official_notification_url": "https://psc.uk.gov.in/public/uploads/recruitment/149248227.pdf",
+    "source_url": "https://psc.uk.gov.in/candidate-corner/recruitment",
+    "document_type": "pdf",
+    "document_hash": "17dc9601a8d1fee04b9830e2b30a5a84b9a9238f72edc71a8ada5cfec149d15e",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "iiti-mp-d853a8d67e4f",
+    "source_id": "iiti-mp",
+    "organization": "IIT Indore",
+    "notification_number": null,
+    "title": "View Advertisement",
+    "official_notification_url": "https://www.iiti.ac.in/uploads/career/recruitments/June2022/qJWRQ2mF2crF94tCnIUB.pdf",
+    "source_url": "https://www.iiti.ac.in/careers",
+    "document_type": "pdf",
+    "document_hash": "d853a8d67e4fe053d625e21b6928a09a2862edbd0a7161cfbd931a87fb2081d5",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "iiti-mp-8cfa5e8a560b",
+    "source_id": "iiti-mp",
+    "organization": "IIT Indore",
+    "notification_number": null,
+    "title": "View",
+    "official_notification_url": "https://www.iiti.ac.in/uploads/career/2026/Jul/3c0615a38d65f8570d2a5fba7033e0ee.pdf",
+    "source_url": "https://www.iiti.ac.in/careers",
+    "document_type": "pdf",
+    "document_hash": "8cfa5e8a560b4e1434cd0064ab39be3faf2c628ebb61eae169b4e78a08753864",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "iiti-mp-7b05d6a09688",
+    "source_id": "iiti-mp",
+    "organization": "IIT Indore",
+    "notification_number": null,
+    "title": "View",
+    "official_notification_url": "https://www.iiti.ac.in/uploads/career/2026/Jul/0438682a975d894a23f2fa6fe33ce9e1.pdf",
+    "source_url": "https://www.iiti.ac.in/careers",
+    "document_type": "pdf",
+    "document_hash": "7b05d6a0968843969329ba4eeed89ecd7e28ceb0b8efbd2cc0a8f53ba995159f",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
+  },
+  {
+    "notification_id": "iiti-mp-433dd6757777",
+    "source_id": "iiti-mp",
+    "organization": "IIT Indore",
+    "notification_number": null,
+    "title": "View",
+    "official_notification_url": "https://www.iiti.ac.in/uploads/career/2026/Jul/e4dc1a9dbac28cb90ab18474d8e167f4.pdf",
+    "source_url": "https://www.iiti.ac.in/careers",
+    "document_type": "pdf",
+    "document_hash": "433dd6757777f84297b885c06ae879334f5f5e89aea2cbad2c97239c2642ed11",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-01T07:06:01+00:00",
+    "last_verified_at": "2026-12-01T07:06:01+00:00",
+    "verification_status": "Extracted details awaiting verification",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "extracted"
   }
 ]

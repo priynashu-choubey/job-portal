@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   formatDateIN,
   formatPostTitle,
@@ -38,7 +39,39 @@ const RELEVANCE_OPTIONS = [
   { value: "LOW", label: "LOW" },
 ];
 
-export function VacancyExplorer({
+function VacancyExplorerSkeleton({ title, subtitle }: { title: string; subtitle?: string }) {
+  return (
+    <section className="space-y-6" aria-busy="true">
+      <div className="border-b border-[var(--border)] pb-5 space-y-1">
+        <h1 className="font-heading text-[28px] sm:text-[34px] font-semibold tracking-[-0.02em] text-[var(--text)]">
+          {title}
+        </h1>
+        {subtitle && <p className="text-[15px] text-[var(--text-secondary)]">{subtitle}</p>}
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-[245px_minmax(0,1fr)] gap-7 items-start">
+        <div className="hidden lg:block h-96 bg-[var(--card)] border border-[var(--border)] rounded-[12px] animate-pulse" />
+        <div className="space-y-4">
+          {[1, 2, 3].map((idx) => (
+            <div
+              key={idx}
+              className="h-44 bg-[var(--card)] border border-[var(--border)] rounded-[12px] animate-pulse"
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function VacancyExplorer(props: VacancyExplorerProps) {
+  return (
+    <Suspense fallback={<VacancyExplorerSkeleton title={props.title} subtitle={props.subtitle} />}>
+      <VacancyExplorerInner {...props} />
+    </Suspense>
+  );
+}
+
+function VacancyExplorerInner({
   vacancies,
   title,
   subtitle,
@@ -47,66 +80,75 @@ export function VacancyExplorer({
   enableStatusFilter = false,
   defaultStatus = "all",
 }: VacancyExplorerProps) {
+  const searchParams = useSearchParams();
   const captionId = useId();
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const filterDialogRef = useRef<HTMLDialogElement>(null);
+  const filterSheetRef = useRef<HTMLDivElement>(null);
   const [hydrated, setHydrated] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  const [query, setQuery] = useState("");
-  const [qualification, setQualification] = useState("");
-  const [employment, setEmployment] = useState(initialEmployment);
-  const [organization, setOrganization] = useState("");
-  const [stateFilter, setStateFilter] = useState(initialState);
-  const [relevance, setRelevance] = useState("");
-  const [category, setCategory] = useState("");
-  const [deadlineFilter, setDeadlineFilter] = useState<DeadlineOption>("");
-  const [statusFilter, setStatusFilter] = useState<StatusOption>(defaultStatus);
-  const [sortBy, setSortBy] = useState<SortOption>("added");
-  const [viewMode, setViewMode] = useState<ViewMode>("list");
-  const [page, setPage] = useState(1);
+  const initialSortParam = searchParams.get("sort");
+  const resolvedInitialSort: SortOption =
+    initialSortParam === "updated" ||
+    initialSortParam === "deadline" ||
+    initialSortParam === "organization" ||
+    initialSortParam === "title" ||
+    initialSortParam === "salary"
+      ? initialSortParam
+      : "added";
+  const initialStatusParam = searchParams.get("status");
+  const resolvedInitialStatus: StatusOption =
+    enableStatusFilter &&
+    (initialStatusParam === "active" || initialStatusParam === "all" || initialStatusParam === "closed")
+      ? initialStatusParam
+      : defaultStatus;
+  const initialRelParam = searchParams.get("rel");
+  const resolvedRel =
+    initialRelParam === "HIGH" || initialRelParam === "MEDIUM" || initialRelParam === "LOW"
+      ? initialRelParam
+      : "";
+  const initialDlParam = searchParams.get("deadline");
+  const resolvedDl: DeadlineOption =
+    initialDlParam === "7d" || initialDlParam === "30d" || initialDlParam === "specified"
+      ? initialDlParam
+      : "";
+  const initialPageNum = Number(searchParams.get("page"));
+
+  const [query, setQuery] = useState(() => searchParams.get("q") || "");
+  const [qualification, setQualification] = useState(() => searchParams.get("qual") || "");
+  const [employment, setEmployment] = useState(
+    () => (!initialEmployment ? searchParams.get("type") || "" : initialEmployment)
+  );
+  const [organization, setOrganization] = useState(() => searchParams.get("org") || "");
+  const [stateFilter, setStateFilter] = useState(
+    () => (!initialState ? searchParams.get("state") || "" : initialState)
+  );
+  const [relevance, setRelevance] = useState(resolvedRel);
+  const [category, setCategory] = useState(() => searchParams.get("cat") || "");
+  const [deadlineFilter, setDeadlineFilter] = useState<DeadlineOption>(resolvedDl);
+  const [statusFilter, setStatusFilter] = useState<StatusOption>(resolvedInitialStatus);
+  const [sortBy, setSortBy] = useState<SortOption>(resolvedInitialSort);
+  const [viewMode, setViewMode] = useState<ViewMode>(
+    () => (searchParams.get("view") === "table" ? "table" : "list")
+  );
+  const [page, setPage] = useState(
+    () => (Number.isInteger(initialPageNum) && initialPageNum > 0 ? initialPageNum : 1)
+  );
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const q = params.get("q");
-    const qual = params.get("qual");
-    const emp = params.get("type");
-    const org = params.get("org");
-    const st = params.get("state");
-    const rel = params.get("rel");
-    const cat = params.get("cat");
-    const dl = params.get("deadline");
-    const status = params.get("status");
-    const sort = params.get("sort");
-    const view = params.get("view");
-    const p = Number(params.get("page"));
-
-    if (q) setQuery(q);
-    if (qual) setQualification(qual);
-    if (emp && !initialEmployment) setEmployment(emp);
-    if (org) setOrganization(org);
-    if (st && !initialState) setStateFilter(st);
-    if (rel === "HIGH" || rel === "MEDIUM" || rel === "LOW") setRelevance(rel);
-    if (cat) setCategory(cat);
-    if (dl === "7d" || dl === "30d" || dl === "specified") setDeadlineFilter(dl);
-    if (enableStatusFilter && (status === "active" || status === "all" || status === "closed")) {
-      setStatusFilter(status);
-    }
-    if (sort === "latest") setSortBy("added");
-    else if (
-      sort === "added" ||
-      sort === "updated" ||
-      sort === "deadline" ||
-      sort === "organization" ||
-      sort === "title" ||
-      sort === "salary"
-    ) {
-      setSortBy(sort);
-    }
-    if (view === "table") setViewMode("table");
-    else if (view === "list" || view === "cards") setViewMode("list");
-    if (Number.isInteger(p) && p > 0) setPage(p);
     setHydrated(true);
-  }, [initialState, initialEmployment, enableStatusFilter]);
+  }, []);
+
+  useEffect(() => {
+    const dialog = filterDialogRef.current;
+    if (!dialog) return;
+    if (mobileFiltersOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!mobileFiltersOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [mobileFiltersOpen]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -284,27 +326,263 @@ export function VacancyExplorer({
     activeFilters.push({ key: "status", label: `Status: ${statusFilter}`, clear: () => { setStatusFilter(defaultStatus); setPage(1); } });
   }
 
+  const controlClass =
+    "w-full h-10 border border-[var(--border)] rounded-[8px] px-3 text-[14px] bg-[var(--bg)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)]";
+
+  const renderFilterControls = (idPrefix: string) => (
+    <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+      <div className="space-y-1.5">
+        <label htmlFor={`${idPrefix}-search`} className="block text-[13px] font-medium text-[var(--text)]">
+          Keyword
+        </label>
+        <input
+          ref={idPrefix === "desk" ? searchInputRef : undefined}
+          id={`${idPrefix}-search`}
+          name="q"
+          type="search"
+          value={query}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setPage(1);
+          }}
+          placeholder="Designation, org, skill…"
+          className={controlClass}
+        />
+      </div>
+
+      <details open className="group border-t border-[var(--border)] pt-3 space-y-2.5">
+        <summary className="cursor-pointer text-[13px] font-semibold text-[var(--text)] select-none list-none flex items-center justify-between">
+          <span>Qualification</span>
+          <span className="text-[var(--text-muted)] text-[12px] group-open:hidden">+</span>
+          <span className="text-[var(--text-muted)] text-[12px] hidden group-open:inline">−</span>
+        </summary>
+        <input
+          id={`${idPrefix}-qual`}
+          name="qual"
+          type="text"
+          value={qualification}
+          autoComplete="off"
+          spellCheck={false}
+          onChange={(e) => {
+            setQualification(e.target.value);
+            setPage(1);
+          }}
+          placeholder="e.g. B.Tech, MCA…"
+          className={controlClass}
+        />
+        <div className="flex flex-wrap gap-1.5">
+          {QUICK_QUALS.map((q) => {
+            const active = qualification.toLowerCase() === q.toLowerCase();
+            return (
+              <button
+                key={q}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setQualification(active ? "" : q);
+                  setPage(1);
+                }}
+                className={`px-2.5 py-1 text-[12px] rounded-[6px] border font-medium cursor-pointer transition-colors ${
+                  active
+                    ? "bg-[var(--accent-soft)] text-[var(--text)] border-[var(--accent)]"
+                    : "bg-[var(--bg)] text-[var(--text-secondary)] border-[var(--border)] hover:text-[var(--text)]"
+                }`}
+              >
+                {q}
+              </button>
+            );
+          })}
+        </div>
+      </details>
+
+      <details open className="group border-t border-[var(--border)] pt-3 space-y-3">
+        <summary className="cursor-pointer text-[13px] font-semibold text-[var(--text)] select-none list-none flex items-center justify-between">
+          <span>Category &amp; Organization</span>
+          <span className="text-[var(--text-muted)] text-[12px] group-open:hidden">+</span>
+          <span className="text-[var(--text-muted)] text-[12px] hidden group-open:inline">−</span>
+        </summary>
+        <div className="space-y-1.5">
+          <label htmlFor={`${idPrefix}-emp`} className="block text-[12px] text-[var(--text-secondary)]">
+            Employment Type
+          </label>
+          <select
+            id={`${idPrefix}-emp`}
+            value={employment}
+            onChange={(e) => {
+              setEmployment(e.target.value);
+              setPage(1);
+            }}
+            className={controlClass}
+          >
+            <option value="">All types</option>
+            {options.employmentTypes.map((t) => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor={`${idPrefix}-org`} className="block text-[12px] text-[var(--text-secondary)]">
+            Organization
+          </label>
+          <select
+            id={`${idPrefix}-org`}
+            value={organization}
+            onChange={(e) => {
+              setOrganization(e.target.value);
+              setPage(1);
+            }}
+            className={controlClass}
+          >
+            <option value="">All organizations</option>
+            {options.organizations.map((org) => (
+              <option key={org} value={org}>{org}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor={`${idPrefix}-cat`} className="block text-[12px] text-[var(--text-secondary)]">
+            Organization Category
+          </label>
+          <select
+            id={`${idPrefix}-cat`}
+            value={category}
+            onChange={(e) => {
+              setCategory(e.target.value);
+              setPage(1);
+            }}
+            className={controlClass}
+          >
+            <option value="">All sectors</option>
+            {options.categories.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+        </div>
+      </details>
+
+      <details open className="group border-t border-[var(--border)] pt-3 space-y-3">
+        <summary className="cursor-pointer text-[13px] font-semibold text-[var(--text)] select-none list-none flex items-center justify-between">
+          <span>Location, Deadline &amp; Status</span>
+          <span className="text-[var(--text-muted)] text-[12px] group-open:hidden">+</span>
+          <span className="text-[var(--text-muted)] text-[12px] hidden group-open:inline">−</span>
+        </summary>
+        <div className="space-y-1.5">
+          <label htmlFor={`${idPrefix}-state`} className="block text-[12px] text-[var(--text-secondary)]">
+            State / Region
+          </label>
+          <select
+            id={`${idPrefix}-state`}
+            value={stateFilter}
+            onChange={(e) => {
+              setStateFilter(e.target.value);
+              setPage(1);
+            }}
+            className={controlClass}
+          >
+            <option value="">All locations</option>
+            {options.states.map((s) => (
+              <option key={s} value={s}>{s}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor={`${idPrefix}-deadline`} className="block text-[12px] text-[var(--text-secondary)]">
+            Application Deadline
+          </label>
+          <select
+            id={`${idPrefix}-deadline`}
+            value={deadlineFilter}
+            onChange={(e) => {
+              setDeadlineFilter(e.target.value as DeadlineOption);
+              setPage(1);
+            }}
+            className={controlClass}
+          >
+            <option value="">Any deadline</option>
+            <option value="7d">Closing within 7 days</option>
+            <option value="30d">Closing within 30 days</option>
+            <option value="specified">Deadline specified only</option>
+          </select>
+        </div>
+
+        {enableStatusFilter && (
+          <div className="space-y-1.5">
+            <label htmlFor={`${idPrefix}-status`} className="block text-[12px] text-[var(--text-secondary)]">
+              Recruitment Status
+            </label>
+            <select
+              id={`${idPrefix}-status`}
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value as StatusOption);
+                setPage(1);
+              }}
+              className={controlClass}
+            >
+              <option value="active">Active only</option>
+              <option value="all">Active + Closed</option>
+              <option value="closed">Closed / Archived only</option>
+            </select>
+          </div>
+        )}
+      </details>
+
+      <fieldset className="border-t border-[var(--border)] pt-3 space-y-2">
+        <legend className="text-[13px] font-semibold text-[var(--text)]">IT Relevance</legend>
+        <div className="space-y-1.5">
+          {RELEVANCE_OPTIONS.map((opt) => (
+            <label
+              key={opt.label}
+              className="flex items-center gap-2.5 text-[13px] text-[var(--text-secondary)] cursor-pointer py-0.5"
+            >
+              <input
+                type="radio"
+                name={`${idPrefix}-relevance`}
+                value={opt.value}
+                checked={relevance === opt.value}
+                onChange={(e) => {
+                  setRelevance(e.target.value);
+                  setPage(1);
+                }}
+              />
+              <span>{opt.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </form>
+  );
+
   return (
     <section className="space-y-6">
-      <div className="border-b border-[#DDE1E5] pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div className="border-b border-[var(--border)] pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="space-y-1">
-          <h1 className="font-heading text-[27px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#17212B]">
+          <h1 className="font-heading text-[30px] sm:text-[34px] font-semibold tracking-[-0.02em] leading-[1.2] text-[var(--text)]">
             {title}
           </h1>
-          {subtitle && <p className="text-[14px] sm:text-[15px] text-[#596575]">{subtitle}</p>}
+          {subtitle && (
+            <p className="text-[15px] text-[var(--text-secondary)]">{subtitle}</p>
+          )}
         </div>
-        <span className="font-heading text-[12px] text-[#596575] tabular-nums shrink-0">
-          Shortcut: press <kbd className="px-1.5 py-0.5 bg-[#FFFFFF] border border-[#DDE1E5] rounded-sm text-[#17212B]">/</kbd> to focus search
+        <span className="hidden lg:inline-block font-mono text-[12px] text-[var(--text-muted)] shrink-0">
+          Press / to search
         </span>
       </div>
 
-      {/* Compact mobile search + filter drawer toggle */}
-      <div className="lg:hidden flex items-center gap-2">
-        <label htmlFor="mobile-vac-search" className="sr-only">
-          Search vacancies
+      {/* Mobile Search + Filter Drawer Trigger */}
+      <div className="lg:hidden flex items-center gap-2.5">
+        <label htmlFor="mobile-dir-search" className="sr-only">
+          Search recruitment opportunities
         </label>
         <input
-          id="mobile-vac-search"
+          id="mobile-dir-search"
           type="search"
           value={query}
           autoComplete="off"
@@ -313,270 +591,46 @@ export function VacancyExplorer({
             setQuery(e.target.value);
             setPage(1);
           }}
-          placeholder="Search title, org, skill, location…"
-          className="flex-1 min-w-0 border border-[#DDE1E5] rounded-sm px-3 py-2 text-[14px] bg-[#FFFFFF] text-[#17212B]"
+          placeholder="Search designation, org, skill…"
+          className="flex-1 min-w-0 h-11 border border-[var(--border)] rounded-[10px] px-3.5 text-[15px] bg-[var(--card)] text-[var(--text)]"
         />
         <button
           type="button"
+          onClick={() => setMobileFiltersOpen(true)}
           aria-expanded={mobileFiltersOpen}
-          aria-controls="directory-filter-panel"
-          onClick={() => setMobileFiltersOpen((prev) => !prev)}
-          className="px-3.5 py-2 border border-[#DDE1E5] bg-[#FFFFFF] text-[#17212B] font-heading text-[13px] font-semibold rounded-sm shrink-0 hover:border-[#174A7E]"
+          aria-controls="mobile-filter-sheet"
+          className="h-11 px-4 border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--elevated)] text-[var(--text)] text-[14px] font-medium rounded-[10px] shrink-0 cursor-pointer"
         >
           Filters{activeFilters.length > 0 ? ` (${activeFilters.length})` : ""}
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        <aside
-          id="directory-filter-panel"
-          className={`lg:col-span-3 bg-[#FFFFFF] border border-[#DDE1E5] rounded-sm p-4 ${
-            mobileFiltersOpen ? "block" : "hidden lg:block"
-          }`}
-        >
-          <search>
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
-              <div className="flex items-center justify-between border-b border-[#DDE1E5] pb-2.5">
-                <h2 className="font-heading text-[12px] font-semibold uppercase tracking-[0.06em] text-[#596575]">
-                  Filters
-                </h2>
-                {activeFilters.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={resetFilters}
-                    className="font-heading text-[12px] text-[#174A7E] hover:underline font-medium cursor-pointer"
-                  >
-                    Clear all
-                  </button>
-                )}
-              </div>
-
-              <div className="space-y-1">
-                <label htmlFor="vac-search" className="block font-heading text-[12px] font-medium text-[#17212B]">
-                  Keyword
-                </label>
-                <input
-                  ref={searchInputRef}
-                  id="vac-search"
-                  name="q"
-                  type="search"
-                  value={query}
-                  autoComplete="off"
-                  autoCorrect="off"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Title, org, skill, location…"
-                  className="w-full border border-[#DDE1E5] rounded-sm px-2.5 py-1.5 text-[13px] bg-[#FFFFFF] text-[#17212B]"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="vac-qual" className="block font-heading text-[12px] font-medium text-[#17212B]">
-                  Educational Qualification
-                </label>
-                <input
-                  id="vac-qual"
-                  name="qual"
-                  type="text"
-                  value={qualification}
-                  autoComplete="off"
-                  spellCheck={false}
-                  onChange={(e) => {
-                    setQualification(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="e.g. B.Tech, MCA…"
-                  className="w-full border border-[#DDE1E5] rounded-sm px-2.5 py-1.5 text-[13px] bg-[#FFFFFF] text-[#17212B]"
-                />
-                <div className="flex flex-wrap gap-1 pt-0.5">
-                  {QUICK_QUALS.map((q) => {
-                    const active = qualification.toLowerCase() === q.toLowerCase();
-                    return (
-                      <button
-                        key={q}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => {
-                          setQualification(active ? "" : q);
-                          setPage(1);
-                        }}
-                        className={`px-2 py-0.5 text-[11px] font-heading font-medium rounded-sm border cursor-pointer transition-colors ${
-                          active
-                            ? "bg-[#174A7E] text-white border-[#174A7E]"
-                            : "bg-[#F7F7F5] text-[#17212B] border-[#DDE1E5] hover:border-[#174A7E]"
-                        }`}
-                      >
-                        {q}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <label htmlFor="vac-emp" className="block font-heading text-[12px] font-medium text-[#17212B]">
-                  Recruitment Type
-                </label>
-                <select
-                  id="vac-emp"
-                  value={employment}
-                  onChange={(e) => {
-                    setEmployment(e.target.value);
-                    setPage(1);
-                  }}
-                  className="w-full border border-[#DDE1E5] rounded-sm px-2.5 py-1.5 text-[13px] bg-[#FFFFFF] text-[#17212B]"
-                >
-                  <option value="">All types</option>
-                  {options.employmentTypes.map((t) => (
-                    <option key={t} value={t}>{t}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1">
-                <label htmlFor="vac-org" className="block font-heading text-[12px] font-medium text-[#17212B]">
-                  Organization
-                </label>
-                <select
-                  id="vac-org"
-                  value={organization}
-                  onChange={(e) => {
-                    setOrganization(e.target.value);
-                    setPage(1);
-                  }}
-                  className="w-full border border-[#DDE1E5] rounded-sm px-2.5 py-1.5 text-[13px] bg-[#FFFFFF] text-[#17212B]"
-                >
-                  <option value="">All organizations</option>
-                  {options.organizations.map((org) => (
-                    <option key={org} value={org}>{org}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1">
-                <label htmlFor="vac-cat" className="block font-heading text-[12px] font-medium text-[#17212B]">
-                  Recruitment Category
-                </label>
-                <select
-                  id="vac-cat"
-                  value={category}
-                  onChange={(e) => {
-                    setCategory(e.target.value);
-                    setPage(1);
-                  }}
-                  className="w-full border border-[#DDE1E5] rounded-sm px-2.5 py-1.5 text-[13px] bg-[#FFFFFF] text-[#17212B]"
-                >
-                  <option value="">All categories</option>
-                  {options.categories.map((c) => (
-                    <option key={c} value={c}>{c}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1">
-                <label htmlFor="vac-state" className="block font-heading text-[12px] font-medium text-[#17212B]">
-                  State / Location
-                </label>
-                <select
-                  id="vac-state"
-                  value={stateFilter}
-                  onChange={(e) => {
-                    setStateFilter(e.target.value);
-                    setPage(1);
-                  }}
-                  className="w-full border border-[#DDE1E5] rounded-sm px-2.5 py-1.5 text-[13px] bg-[#FFFFFF] text-[#17212B]"
-                >
-                  <option value="">All locations</option>
-                  {options.states.map((s) => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1">
-                <label htmlFor="vac-deadline" className="block font-heading text-[12px] font-medium text-[#17212B]">
-                  Application Deadline
-                </label>
-                <select
-                  id="vac-deadline"
-                  value={deadlineFilter}
-                  onChange={(e) => {
-                    setDeadlineFilter(e.target.value as DeadlineOption);
-                    setPage(1);
-                  }}
-                  className="w-full border border-[#DDE1E5] rounded-sm px-2.5 py-1.5 text-[13px] bg-[#FFFFFF] text-[#17212B]"
-                >
-                  <option value="">Any deadline</option>
-                  <option value="7d">Closing within 7 days</option>
-                  <option value="30d">Closing within 30 days</option>
-                  <option value="specified">Deadline specified only</option>
-                </select>
-              </div>
-
-              {enableStatusFilter && (
-                <div className="space-y-1">
-                  <label htmlFor="vac-status" className="block font-heading text-[12px] font-medium text-[#17212B]">
-                    Recruitment Status
-                  </label>
-                  <select
-                    id="vac-status"
-                    value={statusFilter}
-                    onChange={(e) => {
-                      setStatusFilter(e.target.value as StatusOption);
-                      setPage(1);
-                    }}
-                    className="w-full border border-[#DDE1E5] rounded-sm px-2.5 py-1.5 text-[13px] bg-[#FFFFFF] text-[#17212B]"
-                  >
-                    <option value="active">Active only</option>
-                    <option value="all">Active + Closed / Archived</option>
-                    <option value="closed">Closed / Archived only</option>
-                  </select>
-                </div>
-              )}
-
-              <fieldset className="space-y-1.5 pt-2 border-t border-[#DDE1E5]">
-                <legend className="font-heading text-[12px] font-medium text-[#17212B]">
-                  Technical Discipline (IT)
-                </legend>
-                <div className="space-y-1">
-                  {RELEVANCE_OPTIONS.map((opt) => (
-                    <label
-                      key={opt.label}
-                      className="flex items-center gap-2 text-[12px] text-[#596575] cursor-pointer py-0.5"
-                    >
-                      <input
-                        type="radio"
-                        name="relevance"
-                        value={opt.value}
-                        checked={relevance === opt.value}
-                        onChange={(e) => {
-                          setRelevance(e.target.value);
-                          setPage(1);
-                        }}
-                      />
-                      <span className="text-[#17212B]">{opt.label}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            </form>
-          </search>
+      <div className="grid grid-cols-1 lg:grid-cols-[245px_minmax(0,1fr)] gap-7 items-start">
+        <aside className="hidden lg:block bg-[var(--card)] border border-[var(--border)] rounded-[12px] p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-heading text-[15px] font-semibold text-[var(--text)]">Filters</h2>
+            {activeFilters.length > 0 && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="text-[13px] text-[var(--accent-link)] hover:underline font-medium cursor-pointer"
+              >
+                Clear all
+              </button>
+            )}
+          </div>
+          <search>{renderFilterControls("desk")}</search>
         </aside>
 
-        <div className="lg:col-span-9 space-y-4 min-w-0">
-          <div className="bg-[#FFFFFF] border border-[#DDE1E5] rounded-sm px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[12px] font-heading">
-            <span className="text-[#596575] tabular-nums" aria-live="polite">
-              Showing <strong className="text-[#17212B]">{paginated.length}</strong> of{" "}
-              <strong className="text-[#17212B]">{filtered.length}</strong> record
-              {filtered.length === 1 ? "" : "s"}
+        <div className="space-y-4 min-w-0">
+          <div className="bg-[var(--card)] border border-[var(--border)] rounded-[12px] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[13px]">
+            <span className="text-[var(--text-secondary)] tabular-nums" aria-live="polite">
+              Showing <strong className="text-[var(--text)] font-semibold">{paginated.length}</strong> of{" "}
+              <strong className="text-[var(--text)] font-semibold">{filtered.length}</strong> vacancies
             </span>
 
             <div className="flex flex-wrap items-center gap-3">
-              <label htmlFor="sort-select" className="flex items-center gap-1.5 text-[#596575]">
+              <label htmlFor="sort-select" className="flex items-center gap-2 text-[var(--text-secondary)]">
                 <span>Sort:</span>
                 <select
                   id="sort-select"
@@ -585,7 +639,7 @@ export function VacancyExplorer({
                     setSortBy(e.target.value as SortOption);
                     setPage(1);
                   }}
-                  className="border border-[#DDE1E5] rounded-sm px-2 py-1 bg-[#FFFFFF] text-[#17212B]"
+                  className="border border-[var(--border)] rounded-[8px] px-2.5 py-1.5 bg-[var(--bg)] text-[var(--text)] text-[13px]"
                 >
                   <option value="added">Recently added</option>
                   <option value="updated">Recently updated</option>
@@ -596,27 +650,27 @@ export function VacancyExplorer({
                 </select>
               </label>
 
-              <div className="inline-flex border border-[#DDE1E5] rounded-sm overflow-hidden">
+              <div className="inline-flex border border-[var(--border)] rounded-[8px] overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setViewMode("list")}
                   aria-pressed={viewMode === "list"}
-                  className={`px-2.5 py-1 cursor-pointer transition-colors ${
+                  className={`px-3 py-1.5 text-[13px] font-medium cursor-pointer transition-colors ${
                     viewMode === "list"
-                      ? "bg-[#174A7E] text-white"
-                      : "bg-[#FFFFFF] text-[#596575] hover:bg-[#F0F2F3]"
+                      ? "bg-[var(--elevated)] text-[var(--text)]"
+                      : "bg-[var(--card)] text-[var(--text-secondary)] hover:text-[var(--text)]"
                   }`}
                 >
-                  List
+                  Cards
                 </button>
                 <button
                   type="button"
                   onClick={() => setViewMode("table")}
                   aria-pressed={viewMode === "table"}
-                  className={`px-2.5 py-1 border-s border-[#DDE1E5] cursor-pointer transition-colors ${
+                  className={`px-3 py-1.5 text-[13px] font-medium border-s border-[var(--border)] cursor-pointer transition-colors ${
                     viewMode === "table"
-                      ? "bg-[#174A7E] text-white"
-                      : "bg-[#FFFFFF] text-[#596575] hover:bg-[#F0F2F3]"
+                      ? "bg-[var(--elevated)] text-[var(--text)]"
+                      : "bg-[var(--card)] text-[var(--text-secondary)] hover:text-[var(--text)]"
                   }`}
                 >
                   Table
@@ -626,25 +680,22 @@ export function VacancyExplorer({
           </div>
 
           {activeFilters.length > 0 && (
-            <div
-              aria-label="Active filters"
-              className="flex flex-wrap items-center gap-2 text-[12px] font-heading"
-            >
+            <div className="flex flex-wrap items-center gap-2 text-[13px]">
               {activeFilters.map((f) => (
                 <button
                   key={f.key}
                   type="button"
                   onClick={f.clear}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FFFFFF] border border-[#DDE1E5] rounded-sm text-[#17212B] hover:border-[#174A7E] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-[var(--card)] border border-[var(--border)] rounded-[8px] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
                 >
                   <span>{f.label}</span>
-                  <span aria-hidden="true" className="text-[#596575]">×</span>
+                  <span aria-hidden="true">×</span>
                 </button>
               ))}
               <button
                 type="button"
                 onClick={resetFilters}
-                className="text-[#174A7E] hover:underline font-medium ms-1 cursor-pointer"
+                className="text-[var(--accent-link)] hover:underline font-medium ms-1 cursor-pointer"
               >
                 Clear all filters
               </button>
@@ -652,25 +703,39 @@ export function VacancyExplorer({
           )}
 
           {paginated.length === 0 ? (
-            <div className="bg-[#FFFFFF] border border-[#DDE1E5] rounded-sm p-10 text-center space-y-3">
-              <p className="font-heading text-[15px] font-semibold text-[#17212B]">
-                No matching recruitment records found
+            <div className="bg-[var(--card)] border border-[var(--border)] rounded-[12px] p-10 text-center space-y-3">
+              <p className="font-heading text-[18px] font-semibold text-[var(--text)]">
+                No matching vacancies found
               </p>
-              <p className="text-[13px] text-[#596575] max-w-md mx-auto">
-                Adjust or clear your active filters to inspect available notifications.
+              <p className="text-[14px] text-[var(--text-secondary)]">
+                Try adjusting or clearing your active filters to see available opportunities.
               </p>
-              {activeFilters.length > 0 && (
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="px-4 py-2 bg-[#174A7E] text-white text-[12px] font-heading font-semibold rounded-sm hover:bg-[#10375E] cursor-pointer"
+              <div className="flex flex-wrap justify-center gap-3 pt-1">
+                {activeFilters.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="px-4 py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-fg)] text-[14px] font-semibold rounded-[8px] cursor-pointer"
+                  >
+                    Clear All Filters
+                  </button>
+                )}
+                <Link
+                  href="/jobs"
+                  className="px-4 py-2.5 border border-[var(--border)] hover:bg-[var(--elevated)] text-[var(--text)] text-[14px] font-medium rounded-[8px]"
                 >
-                  Clear All Filters
-                </button>
-              )}
+                  Browse All Active Jobs
+                </Link>
+                <Link
+                  href="/sources"
+                  className="px-4 py-2.5 border border-[var(--border)] hover:bg-[var(--elevated)] text-[var(--text-secondary)] text-[14px] font-medium rounded-[8px]"
+                >
+                  Check Source Health
+                </Link>
+              </div>
             </div>
           ) : viewMode === "list" ? (
-            <div className="bg-[#FFFFFF] border border-[#DDE1E5] rounded-sm divide-y divide-[#DDE1E5]">
+            <div className="space-y-4">
               {paginated.map((vac) => (
                 <RecruitmentListing key={vac.vacancy_id} vacancy={vac} />
               ))}
@@ -689,7 +754,7 @@ export function VacancyExplorer({
                 <thead>
                   <tr>
                     <th scope="col">Post &amp; Organization</th>
-                    <th scope="col">Type &amp; Status</th>
+                    <th scope="col">Category</th>
                     <th scope="col">Qualification</th>
                     <th scope="col">Salary</th>
                     <th scope="col">Last Date</th>
@@ -701,53 +766,53 @@ export function VacancyExplorer({
                     const closingSoon = isClosingSoonClient(v, 7);
                     return (
                       <tr key={v.vacancy_id}>
-                        <th scope="row" className="sm:min-w-[230px]">
+                        <th scope="row" className="sm:min-w-[240px]">
                           <Link
                             href={`/job/${v.vacancy_id}`}
-                            className="font-heading text-[#174A7E] hover:underline font-semibold block leading-snug"
+                            className="font-heading text-[15px] text-[var(--text)] hover:underline font-semibold block leading-snug break-words"
                           >
                             {formatPostTitle(v.post_name)}
                           </Link>
-                          <span className="text-[12px] font-normal text-[#596575] block mt-0.5">
+                          <span className="text-[13px] font-normal text-[var(--text-secondary)] block mt-0.5">
                             {v.organization} · {v.job_location || v.state || "All India"}
                           </span>
                         </th>
-                        <td data-label="Type & Status" className="text-[12px] whitespace-nowrap">
-                          <span className="block font-medium text-[#17212B]">{v.employment_type}</span>
-                          <span className="text-[#596575]">
+                        <td data-label="Category" className="text-[13px] whitespace-nowrap text-[var(--text)]">
+                          <span className="block">{v.employment_type}</span>
+                          <span className="font-mono text-[12px] text-[var(--text-muted)]">
                             IT: {v.it_relevance} · {formatVerificationLabel(v)}
                           </span>
                         </td>
-                        <td data-label="Qualification" className="text-[12px] text-[#596575] max-w-[190px]">
-                          {v.qualification.length > 0 ? v.qualification.join(", ") : "See official notice"}
+                        <td data-label="Qualification" className="text-[13px] text-[var(--text-secondary)] max-w-[190px]">
+                          {v.qualification.length > 0 ? v.qualification.join(", ") : "See notice"}
                         </td>
-                        <td data-label="Salary" className="text-[12px] text-[#17212B] tabular-nums whitespace-nowrap">
-                          {formatSalary(v)}
+                        <td data-label="Salary" className="text-[13px] text-[var(--text)] tabular-nums whitespace-nowrap">
+                          {v.salary_min || v.salary_description ? formatSalary(v) : "See notice"}
                         </td>
                         <td
                           data-label="Last Date"
-                          className={`text-[12px] tabular-nums whitespace-nowrap ${
-                            closingSoon ? "text-[#9A681B] font-semibold" : "text-[#596575]"
+                          className={`font-mono text-[13px] tabular-nums whitespace-nowrap ${
+                            closingSoon ? "text-[var(--warning)] font-medium" : "text-[var(--text-secondary)]"
                           }`}
                         >
-                          {formatDateIN(v.application_end_date)}
+                          {v.application_end_date ? formatDateIN(v.application_end_date) : "See PDF"}
                         </td>
-                        <td data-label="Actions" className="text-[12px] whitespace-nowrap">
+                        <td data-label="Actions" className="text-[13px] whitespace-nowrap">
                           <div className="inline-flex items-center gap-2">
+                            <Link
+                              href={`/job/${v.vacancy_id}`}
+                              className="px-3 py-1.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-fg)] rounded-[6px] font-semibold"
+                            >
+                              Details
+                            </Link>
                             <a
                               href={v.official_notification_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-2.5 py-1 bg-[#174A7E] text-white rounded-sm hover:bg-[#10375E] font-heading font-semibold"
+                              className="px-2.5 py-1.5 border border-[var(--border)] hover:bg-[var(--elevated)] text-[var(--text)] rounded-[6px] font-medium"
                             >
                               PDF ↗
                             </a>
-                            <Link
-                              href={`/job/${v.vacancy_id}`}
-                              className="px-2.5 py-1 border border-[#DDE1E5] bg-[#FFFFFF] text-[#174A7E] rounded-sm hover:border-[#174A7E] font-heading font-medium"
-                            >
-                              Details
-                            </Link>
                             <SaveJobButton vacancyId={v.vacancy_id} compact />
                           </div>
                         </td>
@@ -762,25 +827,24 @@ export function VacancyExplorer({
           {totalPages > 1 && (
             <nav
               aria-label="Pagination"
-              className="flex items-center justify-between border-t border-[#DDE1E5] pt-4 text-[13px] font-heading"
+              className="flex items-center justify-between border-t border-[var(--border)] pt-4 text-[14px]"
             >
               <button
                 type="button"
                 disabled={currentPage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="px-3.5 py-1.5 border border-[#DDE1E5] bg-[#FFFFFF] rounded-sm disabled:opacity-40 hover:border-[#174A7E] cursor-pointer disabled:cursor-default"
+                className="px-4 py-2 border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--elevated)] rounded-[8px] disabled:opacity-40 cursor-pointer"
               >
                 ← Previous
               </button>
-              <span className="text-[#596575] tabular-nums">
-                Page <strong className="text-[#17212B]">{currentPage}</strong> of{" "}
-                <strong className="text-[#17212B]">{totalPages}</strong>
+              <span className="font-mono text-[13px] text-[var(--text-secondary)] tabular-nums">
+                Page {currentPage} of {totalPages}
               </span>
               <button
                 type="button"
                 disabled={currentPage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="px-3.5 py-1.5 border border-[#DDE1E5] bg-[#FFFFFF] rounded-sm disabled:opacity-40 hover:border-[#174A7E] cursor-pointer disabled:cursor-default"
+                className="px-4 py-2 border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--elevated)] rounded-[8px] disabled:opacity-40 cursor-pointer"
               >
                 Next →
               </button>
@@ -788,6 +852,55 @@ export function VacancyExplorer({
           )}
         </div>
       </div>
+
+      {/* Mobile Bottom Sheet Filter Drawer */}
+      <dialog
+        ref={filterDialogRef}
+        id="mobile-filter-sheet"
+        aria-labelledby="mobile-filter-title"
+        onClose={() => setMobileFiltersOpen(false)}
+        onClick={(e) => {
+          if (filterSheetRef.current && !filterSheetRef.current.contains(e.target as Node)) {
+            setMobileFiltersOpen(false);
+          }
+        }}
+        className="app-dialog"
+      >
+        <div ref={filterSheetRef} className="dialog-bottom-sheet p-5 space-y-5">
+          <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <h2 id="mobile-filter-title" className="font-heading text-[18px] font-semibold text-[var(--text)]">
+              Filter Opportunities
+            </h2>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setMobileFiltersOpen(false)}
+              className="px-3 py-1.5 border border-[var(--border)] rounded-[8px] text-[13px] font-medium text-[var(--text)] cursor-pointer"
+            >
+              Done
+            </button>
+          </div>
+
+          <search>{renderFilterControls("mob")}</search>
+
+          <div className="flex items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="px-4 py-2.5 border border-[var(--border)] rounded-[8px] text-[14px] font-medium text-[var(--text-secondary)] cursor-pointer"
+            >
+              Clear All
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen(false)}
+              className="flex-1 px-4 py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-fg)] rounded-[8px] text-[14px] font-semibold cursor-pointer"
+            >
+              Show {filtered.length} Results
+            </button>
+          </div>
+        </div>
+      </dialog>
     </section>
   );
 }

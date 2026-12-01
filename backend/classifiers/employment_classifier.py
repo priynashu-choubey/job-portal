@@ -31,18 +31,34 @@ def _matches_any(text: str, keywords: List[str]) -> bool:
     return any(re.search(rf"\b{re.escape(kw.lower())}\b", lower) for kw in keywords)
 
 
+_INTERN_IGNORE_RE = re.compile(
+    r"(?:(?:past|previous)?\s*(?:internship|apprenticeship)[^.\n]{0,65}(?:not\s+(?:be\s+)?(?:counted|treated|considered|qualify)|excluded|will\s+not)"
+    r"|(?:excluding|other\s+than)\s+(?:training\s*/\s*)?(?:internship|apprenticeship))",
+    flags=re.IGNORECASE,
+)
+
+
 def classify_employment(
     text: str,
     organization_category: str,
     classifications_cfg: Dict,
+    title_text: str = "",
 ) -> EmploymentClassificationResult:
     """Classify employment type from explicit notification text without guessing."""
     rules: Dict[str, List[str]] = classifications_cfg.get("employment_rules", {})
+    cleaned_text = _INTERN_IGNORE_RE.sub(" ", text)
 
     matched_type = EmploymentType.UNCLASSIFIED
     for emp_type in _PRIORITY_ORDER:
         keywords = rules.get(emp_type.value, [])
-        if keywords and _matches_any(text, keywords):
+        if not keywords:
+            continue
+        scope = (
+            f"{title_text} {cleaned_text[:700]}"
+            if emp_type == EmploymentType.APPRENTICESHIP
+            else cleaned_text
+        )
+        if _matches_any(scope, keywords):
             if (
                 emp_type == EmploymentType.PERMANENT
                 and organization_category.upper() == "PSU"

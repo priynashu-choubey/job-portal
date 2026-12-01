@@ -1,8 +1,10 @@
 import { HomeDashboard } from "@/components/HomeDashboard";
 import {
   getActiveVacancies,
+  getCrawlState,
   getNotifications,
   getSources,
+  getUpdates,
   isClosingSoon,
 } from "@/lib/data";
 import { buildPageMetadata } from "@/lib/seo";
@@ -18,9 +20,12 @@ export default function HomePage() {
   const active = getActiveVacancies();
   const notifications = getNotifications();
   const sources = getSources();
+  const updates = getUpdates();
+  const crawlState = getCrawlState();
   const closingSoonCount = active.filter((v) => isClosingSoon(v, 7)).length;
 
   const timestamps = [
+    crawlState?.last_run_at,
     ...active.map((v) => v.last_updated_at),
     ...sources.map((s) => s.last_checked_at),
   ].filter((t): t is string => Boolean(t));
@@ -31,6 +36,7 @@ export default function HomePage() {
       vacancies={active}
       notifications={notifications}
       sources={sources}
+      updates={updates}
       closingSoonCount={closingSoonCount}
       lastUpdatedAt={lastUpdatedAt}
     />

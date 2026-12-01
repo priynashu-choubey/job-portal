@@ -5,7 +5,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import List
 
-from backend.database.schemas import Notification, Organization, Source, Vacancy
+from backend.database.schemas import Notification, Organization, Source, Vacancy, VacancyUpdate
 
 
 class StorageBackend(ABC):
@@ -42,3 +42,9 @@ class StorageBackend(ABC):
     @abstractmethod
     def save_vacancies(self, items: List[Vacancy]) -> None:
         raise NotImplementedError
+
+    def load_updates(self) -> List[VacancyUpdate]:
+        return []
+
+    def save_updates(self, items: List[VacancyUpdate]) -> None:
+        return None

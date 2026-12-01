@@ -1,17 +1,29 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { NotificationRecord, SourceRecord, Vacancy } from "./types";
+import { isArchivedClient, isClosingSoonClient } from "./format";
+import type {
+  CrawlState,
+  NotificationRecord,
+  SourceRecord,
+  Vacancy,
+  VacancyUpdate,
+} from "./types";
 
-const ROOT_DIR = path.resolve(process.cwd(), "..");
+function resolveRootDir(): string {
+  const cwd = process.cwd();
+  if (fs.existsSync(path.join(cwd, "data"))) return cwd;
+  return path.resolve(cwd, "..");
+}
+
+const ROOT_DIR = resolveRootDir();
 
 function readJsonArray<T>(filePath: string): T[] {
-  try {
-    if (!fs.existsSync(filePath)) return [];
-    const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8"));
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
+  if (!fs.existsSync(filePath)) return [];
+  const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+  if (!Array.isArray(parsed)) {
+    throw new Error(`Expected JSON array in ${filePath}`);
   }
+  return parsed as T[];
 }
 
 export function getAllVacancies(): Vacancy[] {
@@ -19,21 +31,7 @@ export function getAllVacancies(): Vacancy[] {
 }
 
 export function isVacancyArchived(v: Vacancy): boolean {
-  if (v.verification_status === "Expired" || v.verification_status === "Cancelled") {
-    return true;
-  }
-  if (v.application_status === "closed" || v.application_status === "cancelled") {
-    return true;
-  }
-  if (v.application_end_date) {
-    const end = new Date(v.application_end_date);
-    if (!Number.isNaN(end.getTime())) {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      return end < today;
-    }
-  }
-  return false;
+  return isArchivedClient(v);
 }
 
 export function getActiveVacancies(): Vacancy[] {
@@ -49,27 +47,37 @@ export function getVacancyById(id: string): Vacancy | undefined {
 }
 
 export function isClosingSoon(v: Vacancy, days = 7): boolean {
-  if (!v.application_end_date || isVacancyArchived(v)) return false;
-  const end = new Date(v.application_end_date);
-  if (Number.isNaN(end.getTime())) return false;
-  const now = new Date();
-  const diffDays = (end.getTime() - now.getTime()) / (1000 * 60 * 60 * 24);
-  return diffDays >= 0 && diffDays <= days;
+  return isClosingSoonClient(v, days);
 }
 
 export function getSources(): SourceRecord[] {
   const runtime = readJsonArray<SourceRecord>(path.join(ROOT_DIR, "data", "sources.json"));
   if (runtime.length > 0) return runtime;
-  try {
-    const cfgPath = path.join(ROOT_DIR, "config", "sources.json");
-    if (!fs.existsSync(cfgPath)) return [];
-    const parsed = JSON.parse(fs.readFileSync(cfgPath, "utf-8"));
-    return Array.isArray(parsed?.sources) ? parsed.sources : [];
-  } catch {
-    return [];
-  }
+  const cfgPath = path.join(ROOT_DIR, "config", "sources.json");
+  if (!fs.existsSync(cfgPath)) return [];
+  const parsed = JSON.parse(fs.readFileSync(cfgPath, "utf-8"));
+  return Array.isArray(parsed?.sources) ? parsed.sources : [];
 }
 
 export function getNotifications(): NotificationRecord[] {
   return readJsonArray<NotificationRecord>(path.join(ROOT_DIR, "data", "notifications.json"));
+}
+
+export function getUpdates(): VacancyUpdate[] {
+  return readJsonArray<VacancyUpdate>(path.join(ROOT_DIR, "data", "updates.json"));
+}
+
+export function getCrawlState(): CrawlState | null {
+  const filePath = path.join(ROOT_DIR, "data", "crawl_state.json");
+  if (!fs.existsSync(filePath)) return null;
+  return JSON.parse(fs.readFileSync(filePath, "utf-8")) as CrawlState;
+}
+
+export function getUpdatesForVacancy(vacancy: Vacancy): VacancyUpdate[] {
+  return getUpdates().filter(
+    (u) =>
+      u.notification_id === vacancy.notification_id ||
+      u.related_notification_id === vacancy.notification_id ||
+      u.organization === vacancy.organization
+  );
 }

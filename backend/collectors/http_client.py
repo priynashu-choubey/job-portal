@@ -61,8 +61,12 @@ class SafeHttpClient:
         self._robots_cache: dict[str, str] = {}
         self._robots_lock = threading.Lock()
         self._client = httpx.Client(
-            timeout=timeout_seconds,
-            headers={"User-Agent": user_agent},
+            timeout=httpx.Timeout(timeout_seconds, connect=min(10.0, timeout_seconds)),
+            headers={
+                "User-Agent": user_agent,
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/pdf,*/*;q=0.8",
+                "Accept-Language": "en-IN,en-US;q=0.9,en;q=0.8",
+            },
             follow_redirects=True,
             transport=transport,
         )

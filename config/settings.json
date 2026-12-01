@@ -1,12 +1,12 @@
 {
   "version": "1.0",
   "crawler": {
-    "request_timeout_seconds": 8,
-    "max_retries": 2,
+    "request_timeout_seconds": 20,
+    "max_retries": 3,
     "backoff_factor": 1.5,
     "per_domain_delay_seconds": 1.0,
     "respect_robots_txt": true,
-    "user_agent": "Mozilla/5.0 (compatible; GovITJobsIndia/1.0; +https://github.com/govit-jobs-india)"
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
   },
   "storage": {
     "backend": "json",
