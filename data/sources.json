@@ -81,8 +81,8 @@
     "last_checked_at": "2026-12-01T07:06:01+00:00",
     "last_successful_check_at": "2026-12-01T07:06:01+00:00",
     "last_detected_change_at": "2026-11-27T10:08:24+00:00",
-    "health_status": "healthy",
-    "error_message": null
+    "health_status": "failed",
+    "error_message": "Failed to fetch https://www.drdo.gov.in/drdo/en/offerings/vacancies after 2 attempts: [Errno 111] Connection refused"
   },
   {
     "source_id": "barc-india",
@@ -285,8 +285,8 @@
     "last_checked_at": "2026-12-01T07:06:01+00:00",
     "last_successful_check_at": null,
     "last_detected_change_at": null,
-    "health_status": "degraded",
-    "error_message": "Disallowed by robots.txt: https://mppsc.mp.gov.in/Advertisement"
+    "health_status": "failed",
+    "error_message": "Failed to fetch https://mppsc.mp.gov.in/Advertisement after 2 attempts: timed out"
   },
   {
     "source_id": "iiti-mp",
@@ -387,8 +387,8 @@
     "last_checked_at": "2026-12-01T07:06:01+00:00",
     "last_successful_check_at": "2026-12-01T07:06:01+00:00",
     "last_detected_change_at": "2026-11-27T10:08:24+00:00",
-    "health_status": "healthy",
-    "error_message": null
+    "health_status": "failed",
+    "error_message": "Failed to fetch https://hpsc.gov.in/en-us/ after 2 attempts: timed out"
   },
   {
     "source_id": "jpsc-jh",
@@ -438,8 +438,8 @@
     "last_checked_at": "2026-12-01T07:06:01+00:00",
     "last_successful_check_at": null,
     "last_detected_change_at": null,
-    "health_status": "degraded",
-    "error_message": "CAPTCHA detected at https://psc.wb.gov.in/"
+    "health_status": "failed",
+    "error_message": "Failed to fetch https://psc.wb.gov.in/ after 2 attempts: timed out"
   },
   {
     "source_id": "tnpsc-tn",
