@@ -78,6 +78,7 @@ def test_full_pipeline_crawl_extract_classify_and_dedup(tmp_path: Path) -> None:
     store = JsonStorageBackend(tmp_path / "data")
     client = SafeHttpClient(
         per_domain_delay_seconds=0.0,
+        resolve_dns=False,
         transport=httpx.MockTransport(handler),
         sleeper=lambda _: None,
     )
@@ -146,6 +147,12 @@ def test_corrigendum_extension_and_html_detail_notice(tmp_path: Path) -> None:
         "Extension of Last Date for Software Engineer Recruitment.",
         "Last date extended up to 28/12/2026.",
     ])
+    other_pdf = _make_pdf([
+        "MPSEDC Recruitment",
+        "Post: Network Engineer",
+        "Qualification: B.Tech Computer Science",
+        "Last Date: 15/12/2026",
+    ])
 
     def handler(request: httpx.Request) -> httpx.Response:
         url = str(request.url)
@@ -157,6 +164,7 @@ def test_corrigendum_extension_and_html_detail_notice(tmp_path: Path) -> None:
                 headers={"content-type": "text/html"},
                 text=(
                     '<a href="/se_orig.pdf">Software Engineer</a>'
+                    '<a href="/network_orig.pdf">Network Engineer</a>'
                     '<a href="/se_corr.pdf">Corrigendum Date Extended</a>'
                     '<a href="/programmer-opening">Programmer Opening 2026</a>'
                 ),
@@ -165,6 +173,8 @@ def test_corrigendum_extension_and_html_detail_notice(tmp_path: Path) -> None:
             return httpx.Response(200, headers={"content-type": "application/pdf"}, content=orig_pdf)
         if url == "https://mpsedc.mp.gov.in/se_corr.pdf":
             return httpx.Response(200, headers={"content-type": "application/pdf"}, content=corr_pdf)
+        if url == "https://mpsedc.mp.gov.in/network_orig.pdf":
+            return httpx.Response(200, headers={"content-type": "application/pdf"}, content=other_pdf)
         if url == "https://mpsedc.mp.gov.in/programmer-opening":
             return httpx.Response(
                 200,
@@ -197,6 +207,7 @@ def test_corrigendum_extension_and_html_detail_notice(tmp_path: Path) -> None:
     store = JsonStorageBackend(tmp_path / "data")
     client = SafeHttpClient(
         per_domain_delay_seconds=0.0,
+        resolve_dns=False,
         transport=httpx.MockTransport(handler),
         sleeper=lambda _: None,
     )
@@ -210,12 +221,14 @@ def test_corrigendum_extension_and_html_detail_notice(tmp_path: Path) -> None:
         force=True,
     )
     assert summary["updates_linked"] == 1
-    assert summary["total_vacancies"] == 2
+    assert summary["total_vacancies"] == 3
     vacs = {v.post_name: v for v in store.load_vacancies()}
     assert vacs["Software Engineer"].application_end_date == "2026-12-28"
+    assert vacs["Network Engineer"].application_end_date == "2026-12-15"
     assert vacs["Software Engineer"].application_fee == "Rs. 500"
     assert vacs["Programmer"].document_hash
     updates = store.load_updates()
     assert len(updates) == 1
     assert updates[0].extended_end_date == "2026-12-28"
+    assert updates[0].related_notification_id == vacs["Software Engineer"].notification_id
     client.close()

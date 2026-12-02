@@ -34,7 +34,7 @@
 - [x] Implement Telegram Bot API notifier with dry-run mode and duplicate prevention
 
 ## Phase 7: Free Deployment & Review (Completed)
-- [x] Configure GitHub Actions workflows and Cloudflare Pages deployment
+- [x] Configure GitHub Actions workflows, GitHub Pages deployment, and Cloudflare Pages hosting guide
 - [x] Implement source health monitoring (`backend/admin/health.py`)
 - [x] Write deployment & troubleshooting guides (`docs/DEPLOYMENT.md`)
 - [x] Perform full code review and run all tests

@@ -329,13 +329,13 @@ class SourceMonitor:
         source: Source,
         existing_hashes: set[str],
         now_iso: str,
-        existing_urls: Optional[set[str]] = None,
+        seen_urls: Optional[set[str]] = None,
         max_pdfs: int = 15,
     ) -> List[Notification]:
         """Check one source, returning any newly discovered notifications."""
         new_notifications: List[Notification] = []
         source.last_checked_at = now_iso
-        known_urls = existing_urls or set()
+        known_urls = seen_urls if seen_urls is not None else set()
         logger.info("Checking source %s (%s)", source.source_id, source.recruitment_page_url)
 
         try:
@@ -434,7 +434,7 @@ class SourceMonitor:
 
         notifications = self.storage.load_notifications()
         existing_hashes = {n.document_hash for n in notifications}
-        existing_urls = {n.official_notification_url for n in notifications}
+        seen_urls: set[str] = set()
 
         due_sources = [s for s in merged_sources if force or is_source_due(s, now)]
         checked = len(due_sources)
@@ -447,7 +447,7 @@ class SourceMonitor:
                     src,
                     existing_hashes,
                     now_iso,
-                    existing_urls=existing_urls,
+                    seen_urls=seen_urls,
                 )
                 for src in due_sources
             ]

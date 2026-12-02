@@ -39,8 +39,8 @@ jobs:
         run: python -m backend.main --notify
       - name: Commit updated data files
         run: |
-          if git diff --quiet data/vacancies.json data/notifications.json data/updates.json data/organizations.json; then
-            echo "No content changes in vacancies, notifications, updates, or organizations; skipping commit."
+          if git diff --quiet -- data/; then
+            echo "No data changes detected; skipping commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"

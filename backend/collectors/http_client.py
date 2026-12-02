@@ -6,6 +6,7 @@ import threading
 import time
 from dataclasses import dataclass
 from typing import Callable, Optional
+from urllib.parse import urljoin
 
 import httpx
 
@@ -47,6 +48,8 @@ class SafeHttpClient:
         per_domain_delay_seconds: float = 2.0,
         user_agent: str = "GovITJobsIndiaBot/1.0",
         respect_robots_txt: bool = True,
+        resolve_dns: bool = True,
+        max_redirects: int = 5,
         transport: Optional[httpx.BaseTransport] = None,
         sleeper: Callable[[float], None] = time.sleep,
     ) -> None:
@@ -54,6 +57,8 @@ class SafeHttpClient:
         self.backoff_factor = backoff_factor
         self.user_agent = user_agent
         self.respect_robots_txt = respect_robots_txt
+        self.resolve_dns = resolve_dns
+        self.max_redirects = max(0, max_redirects)
         self._sleeper = sleeper
         self._rate_limiter = DomainRateLimiter(
             delay_seconds=per_domain_delay_seconds, sleeper=sleeper
@@ -67,7 +72,7 @@ class SafeHttpClient:
                 "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/pdf,*/*;q=0.8",
                 "Accept-Language": "en-IN,en-US;q=0.9,en;q=0.8",
             },
-            follow_redirects=True,
+            follow_redirects=False,
             transport=transport,
         )
 
@@ -92,51 +97,73 @@ class SafeHttpClient:
 
     def get(self, url: str, max_bytes: int = 10_485_760) -> FetchResult:
         """Fetch a URL safely with retries on transient errors and a size cap."""
-        safe_url = validate_external_url(url)
+        safe_url = validate_external_url(url, resolve_dns=self.resolve_dns)
         self._check_robots(safe_url)
 
         last_exc: Optional[Exception] = None
         for attempt in range(1, self.max_retries + 1):
-            self._rate_limiter.wait(safe_url)
             try:
-                with self._client.stream("GET", safe_url) as resp:
-                    if resp.status_code in (401, 403):
-                        raise AccessRestrictedError(
-                            f"Access restricted (HTTP {resp.status_code}) for {safe_url}"
-                        )
-                    if resp.status_code == 404:
+                current_url = safe_url
+                redirects = 0
+                while True:
+                    self._rate_limiter.wait(current_url)
+                    with self._client.stream("GET", current_url) as resp:
+                        if resp.status_code in (301, 302, 303, 307, 308):
+                            location = resp.headers.get("location")
+                            if not location:
+                                raise httpx.HTTPStatusError(
+                                    f"Redirect without Location header for {current_url}",
+                                    request=resp.request,
+                                    response=resp,
+                                )
+                            if redirects >= self.max_redirects:
+                                raise httpx.TooManyRedirects(
+                                    f"Too many redirects for {safe_url}", request=resp.request
+                                )
+                            current_url = validate_external_url(
+                                urljoin(str(resp.url), location), resolve_dns=self.resolve_dns
+                            )
+                            self._check_robots(current_url)
+                            redirects += 1
+                            continue
+
+                        if resp.status_code in (401, 403):
+                            raise AccessRestrictedError(
+                                f"Access restricted (HTTP {resp.status_code}) for {current_url}"
+                            )
+                        if resp.status_code == 404:
+                            resp.raise_for_status()
+                        if resp.status_code >= 500:
+                            raise httpx.HTTPStatusError(
+                                f"Server error {resp.status_code}",
+                                request=resp.request,
+                                response=resp,
+                            )
                         resp.raise_for_status()
-                    if resp.status_code >= 500:
-                        raise httpx.HTTPStatusError(
-                            f"Server error {resp.status_code}",
-                            request=resp.request,
-                            response=resp,
+                        content_len = resp.headers.get("content-length")
+                        if content_len and content_len.isdigit() and int(content_len) > max_bytes:
+                            raise ValueError(f"Content-Length exceeds {max_bytes} bytes for {current_url}")
+
+                        chunks: list[bytes] = []
+                        total = 0
+                        for chunk in resp.iter_bytes():
+                            total += len(chunk)
+                            if total > max_bytes:
+                                raise ValueError(f"Response exceeds {max_bytes} bytes for {current_url}")
+                            chunks.append(chunk)
+                        body = b"".join(chunks)
+
+                        ctype = resp.headers.get("content-type", "").lower()
+                        if "text/html" in ctype:
+                            body_lower = body.decode("utf-8", errors="replace").lower()
+                            if any(marker in body_lower for marker in CAPTCHA_MARKERS):
+                                raise AccessRestrictedError(f"CAPTCHA detected at {current_url}")
+                        return FetchResult(
+                            url=str(resp.url),
+                            status_code=resp.status_code,
+                            content=body,
+                            content_type=ctype,
                         )
-                    resp.raise_for_status()
-                    content_len = resp.headers.get("content-length")
-                    if content_len and content_len.isdigit() and int(content_len) > max_bytes:
-                        raise ValueError(f"Content-Length exceeds {max_bytes} bytes for {safe_url}")
-
-                    chunks: list[bytes] = []
-                    total = 0
-                    for chunk in resp.iter_bytes():
-                        total += len(chunk)
-                        if total > max_bytes:
-                            raise ValueError(f"Response exceeds {max_bytes} bytes for {safe_url}")
-                        chunks.append(chunk)
-                    body = b"".join(chunks)
-
-                    ctype = resp.headers.get("content-type", "").lower()
-                    if "text/html" in ctype:
-                        body_lower = body.decode("utf-8", errors="replace").lower()
-                        if any(marker in body_lower for marker in CAPTCHA_MARKERS):
-                            raise AccessRestrictedError(f"CAPTCHA detected at {safe_url}")
-                    return FetchResult(
-                        url=str(resp.url),
-                        status_code=resp.status_code,
-                        content=body,
-                        content_type=ctype,
-                    )
             except (AccessRestrictedError, httpx.HTTPStatusError) as exc:
                 if isinstance(exc, AccessRestrictedError) or (
                     isinstance(exc, httpx.HTTPStatusError)

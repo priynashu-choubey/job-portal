@@ -77,7 +77,6 @@ export function getUpdatesForVacancy(vacancy: Vacancy): VacancyUpdate[] {
   return getUpdates().filter(
     (u) =>
       u.notification_id === vacancy.notification_id ||
-      u.related_notification_id === vacancy.notification_id ||
-      u.organization === vacancy.organization
+      u.related_notification_id === vacancy.notification_id
   );
 }

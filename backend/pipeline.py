@@ -85,12 +85,16 @@ def _apply_corrigenda(
         existing_updates[upd.update_id] = upd
     storage.save_updates(list(existing_updates.values()))
 
-    ext_by_org = {u.organization: u for u in new_updates if u.extended_end_date}
-    if not ext_by_org:
+    ext_by_notification = {
+        u.related_notification_id: u
+        for u in new_updates
+        if u.extended_end_date and u.related_notification_id
+    }
+    if not ext_by_notification:
         return vacancies
     refreshed: List[Vacancy] = []
     for vac in vacancies:
-        upd = ext_by_org.get(vac.organization)
+        upd = ext_by_notification.get(vac.notification_id)
         if upd and upd.extended_end_date:
             if not vac.application_end_date or upd.extended_end_date > vac.application_end_date:
                 vac = vac.model_copy(
@@ -102,6 +106,24 @@ def _apply_corrigenda(
                 )
         refreshed.append(vac)
     return refreshed
+
+
+def _match_related_notification_id(
+    organization: str,
+    source_id: str,
+    text: str,
+    vacancies: List[Vacancy],
+) -> Optional[str]:
+    """Return a single matching vacancy notification ID, or None when ambiguous."""
+    combined = text.lower()
+    matches = {
+        vacancy.notification_id
+        for vacancy in vacancies
+        if vacancy.organization == organization
+        and vacancy.notification_id.startswith(f"{source_id}-")
+        and vacancy.post_name.lower() in combined
+    }
+    return next(iter(matches)) if len(matches) == 1 else None
 
 
 def _extract_for_notifications(
@@ -147,6 +169,12 @@ def _extract_for_notifications(
 
             is_corr, ext_date = detect_corrigendum_extension(doc_text, notif.title)
             if is_corr:
+                related_notification_id = _match_related_notification_id(
+                    organization=notif.organization,
+                    source_id=notif.source_id,
+                    text=f"{notif.title}\n{doc_text}",
+                    vacancies=existing_vacancies + extracted,
+                )
                 updates.append(
                     VacancyUpdate(
                         update_id=f"upd-{notif.notification_id}",
@@ -156,6 +184,7 @@ def _extract_for_notifications(
                         title=notif.title,
                         update_type="extension" if ext_date else "corrigendum",
                         official_notification_url=notif.official_notification_url,
+                        related_notification_id=related_notification_id,
                         extended_end_date=ext_date,
                         detected_at=notif.first_discovered_at,
                     )

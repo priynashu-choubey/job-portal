@@ -82,6 +82,7 @@ def test_discover_pdf_links_resolves_and_deduplicates() -> None:
 
 def test_source_monitor_handles_all_scenarios(tmp_path: Path) -> None:
     sample_pdf = b"%PDF-1.4\nSample Recruitment Notification\n"
+    current_pdf = [sample_pdf]
 
     def handler(request: httpx.Request) -> httpx.Response:
         url = str(request.url)
@@ -94,7 +95,7 @@ def test_source_monitor_handles_all_scenarios(tmp_path: Path) -> None:
                 text='<a href="/notice.pdf">IT Officer Notice</a>',
             )
         if url == "https://ok.gov.in/notice.pdf":
-            return httpx.Response(200, headers={"content-type": "application/pdf"}, content=sample_pdf)
+            return httpx.Response(200, headers={"content-type": "application/pdf"}, content=current_pdf[0])
         if url == "https://empty.gov.in/jobs":
             return httpx.Response(200, headers={"content-type": "text/html"}, text="<p>No jobs</p>")
         if url == "https://missing.gov.in/jobs":
@@ -112,6 +113,7 @@ def test_source_monitor_handles_all_scenarios(tmp_path: Path) -> None:
     client = SafeHttpClient(
         max_retries=2,
         per_domain_delay_seconds=0.0,
+        resolve_dns=False,
         transport=httpx.MockTransport(handler),
         sleeper=lambda _: None,
     )
@@ -148,6 +150,11 @@ def test_source_monitor_handles_all_scenarios(tmp_path: Path) -> None:
     summary2 = monitor.run(sources, force=True)
     assert summary2["discovered"] == 0
     assert len(store.load_notifications()) == 1
+
+    current_pdf[0] = b"%PDF-1.4\nUpdated Recruitment Notification\n"
+    summary3 = monitor.run(sources, force=True)
+    assert summary3["discovered"] == 1
+    assert len(store.load_notifications()) == 2
     client.close()
 
 
@@ -181,6 +188,7 @@ def test_configured_url_updates_override_stored_sources(tmp_path: Path) -> None:
 
     client = SafeHttpClient(
         per_domain_delay_seconds=0.0,
+        resolve_dns=False,
         transport=httpx.MockTransport(handler),
         sleeper=lambda _: None,
     )
@@ -201,11 +209,30 @@ def test_http_client_aborts_oversized_response() -> None:
     client = SafeHttpClient(
         respect_robots_txt=False,
         per_domain_delay_seconds=0.0,
+        resolve_dns=False,
         transport=httpx.MockTransport(handler),
         sleeper=lambda _: None,
     )
     with pytest.raises(ValueError, match="Content-Length exceeds"):
         client.get("https://example.gov.in/huge.pdf", max_bytes=1024)
+    client.close()
+
+
+def test_http_client_rejects_private_redirect_target() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if str(request.url) == "https://public.gov.in/redirect":
+            return httpx.Response(302, headers={"location": "http://127.0.0.1/internal"})
+        raise AssertionError(f"Unexpected request: {request.url}")
+
+    client = SafeHttpClient(
+        respect_robots_txt=False,
+        per_domain_delay_seconds=0.0,
+        resolve_dns=False,
+        transport=httpx.MockTransport(handler),
+        sleeper=lambda _: None,
+    )
+    with pytest.raises(UnsafeURLError):
+        client.get("https://public.gov.in/redirect")
     client.close()
 
 
