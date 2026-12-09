@@ -34,5 +34,17 @@
     "related_notification_id": null,
     "extended_end_date": null,
     "detected_at": "2026-12-01T07:06:01+00:00"
+  },
+  {
+    "update_id": "upd-tnpsc-tn-ec49b3a6380d",
+    "notification_id": "tnpsc-tn-ec49b3a6380d",
+    "source_id": "tnpsc-tn",
+    "organization": "Tamil Nadu Public Service Commission (TNPSC)",
+    "title": "View",
+    "update_type": "corrigendum",
+    "official_notification_url": "https://www.tnpsc.gov.in/Document/PressEnglish/Press Release - English.pdf",
+    "related_notification_id": null,
+    "extended_end_date": null,
+    "detected_at": "2026-12-09T03:25:43+00:00"
   }
 ]
