@@ -46,5 +46,17 @@
     "related_notification_id": null,
     "extended_end_date": null,
     "detected_at": "2026-12-09T03:25:43+00:00"
+  },
+  {
+    "update_id": "upd-keralapsc-kl-aefa9dbe8619",
+    "notification_id": "keralapsc-kl-aefa9dbe8619",
+    "source_id": "keralapsc-kl",
+    "organization": "Kerala Public Service Commission (Kerala PSC)",
+    "title": "Download",
+    "update_type": "corrigendum",
+    "official_notification_url": "https://www.keralapsc.gov.in/sites/default/files/2026-12/addendum_after_dictation_1_0.pdf",
+    "related_notification_id": null,
+    "extended_end_date": null,
+    "detected_at": "2026-12-11T08:59:45+00:00"
   }
 ]
