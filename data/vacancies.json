@@ -1455,5 +1455,62 @@
     "application_status": "open",
     "first_discovered_at": "2026-12-10T13:37:20+00:00",
     "last_updated_at": "2026-12-10T13:38:38+00:00"
+  },
+  {
+    "vacancy_id": "sameer-india-0cc56fbefad2-v1",
+    "notification_id": "sameer-india-0cc56fbefad2",
+    "organization": "Society for Applied Microwave Electronics Engineering & Research (SAMEER)",
+    "organization_category": "Central Government",
+    "post_name": "CONTRACT POSITIONS IN SAMEER",
+    "department": "",
+    "job_description": "Ref. SAMEER Advt. No.: 11/2026 Page 1 of 11 Society for Applied Microwave Electronics Engineering and Research IIT-B Campus, Hillside Powai, Mumbai 400 076 Advertisement No.: 11/2026 RECRUITMENT FOR CONTRACT POSITIONS IN SAMEER Society for Applied Microwave Electronics Engineering and Research (SAMEER) is a premier R&D laboratory in RF and microwave technology. It is an autonomous society under the Ministry of Electronics and Information Technology (MeitY), Government of…",
+    "employment_type": "Project-Based Job",
+    "employer": "Society for Applied Microwave Electronics Engineering & Research (SAMEER)",
+    "recruiting_agency": "",
+    "staffing_agency": "",
+    "job_location": "All India",
+    "state": "All India",
+    "district": "",
+    "qualification": [
+      "B.Tech",
+      "B.E.",
+      "M.Sc.",
+      "B.Sc.",
+      "M.Tech",
+      "Diploma",
+      "Information Technology"
+    ],
+    "eligible_degrees": [
+      "B.Tech",
+      "B.E.",
+      "M.Sc.",
+      "B.Sc.",
+      "M.Tech",
+      "Diploma"
+    ],
+    "eligible_branches": [
+      "Information Technology"
+    ],
+    "experience_required": "",
+    "age_limit": "",
+    "application_fee": "",
+    "selection_process": "following stages, as applicable:",
+    "vacancy_breakdown": "",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_description": "",
+    "vacancies_count": null,
+    "application_start_date": null,
+    "application_end_date": "2026-11-15",
+    "notification_date": null,
+    "application_url": "",
+    "official_notification_url": "https://sameer.gov.in/storage/recruitment/9w9IGJeFbf0PuqfrVtzRFmLigKXACvbDNr9lKe0f.pdf",
+    "source_url": "https://sameer.gov.in/recruitment",
+    "document_hash": "0cc56fbefad25cb84998779fe9b51415467fc031dfd71564b2e20367f7615ffd",
+    "it_relevance": "HIGH",
+    "verification_status": "Expired",
+    "application_status": "closed",
+    "first_discovered_at": "2026-12-14T07:28:48+00:00",
+    "last_updated_at": "2026-12-14T07:31:13+00:00"
   }
 ]
