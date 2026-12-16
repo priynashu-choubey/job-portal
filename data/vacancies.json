@@ -1577,5 +1577,58 @@
     "application_status": "unknown",
     "first_discovered_at": "2026-12-15T09:43:18+00:00",
     "last_updated_at": "2026-12-15T09:45:49+00:00"
+  },
+  {
+    "vacancy_id": "isro-india-d965746790ac-v1",
+    "notification_id": "isro-india-d965746790ac",
+    "organization": "Indian Space Research Organisation (ISRO)",
+    "organization_category": "Central Government",
+    "post_name": "Junior Research Fellows shall",
+    "department": "",
+    "job_description": "Page 1 of 12 *उम्मीदवार ों क ह ोंदी में भी उत्तर देने का हवकल्प हदया जाएगा* *CANDIDATES WILL BE GIVEN AN OPTION TO ANSWER IN HINDI ALSO* उत्तर पूवी अोंतररक्ष उपय ग केंद्र/North Eastern Space Applications Centre अोंतररक्ष हवभाग/Dept. of Space, भारत सरकार /Govt. of India, उहमयम/Umiam – 793103, मेघालय /Meghalaya दूरभाष/Tel: 0364-2570140 No. NESAC/RMT-TEMP/WI-03/2026 हदनाोंक/Dated: 15.12.2026 उत्तर-पूर्वी अंतररक्ष उपयोग केंद्र (एनईसैक), उमियि, अंतररक्ष मर्वभाग, भारत सरकार के…",
+    "employment_type": "Project-Based Job",
+    "employer": "Indian Space Research Organisation (ISRO)",
+    "recruiting_agency": "",
+    "staffing_agency": "",
+    "job_location": "All India",
+    "state": "All India",
+    "district": "",
+    "qualification": [
+      "B.Tech",
+      "B.E.",
+      "M.Sc.",
+      "M.Tech",
+      "Information Technology"
+    ],
+    "eligible_degrees": [
+      "B.Tech",
+      "B.E.",
+      "M.Sc.",
+      "M.Tech"
+    ],
+    "eligible_branches": [
+      "Information Technology"
+    ],
+    "experience_required": "",
+    "age_limit": "",
+    "application_fee": "",
+    "selection_process": "",
+    "vacancy_breakdown": "",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_description": "",
+    "vacancies_count": null,
+    "application_start_date": null,
+    "application_end_date": null,
+    "notification_date": "2026-12-15",
+    "application_url": "",
+    "official_notification_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Dec/AdvertisementNESAC_15122026.pdf",
+    "source_url": "https://www.isro.gov.in/Careers.html",
+    "document_hash": "d965746790ac0b00ff4527e1db1a96badba101a5aa3231517984763c142b42c6",
+    "it_relevance": "HIGH",
+    "verification_status": "Extracted details awaiting verification",
+    "application_status": "unknown",
+    "first_discovered_at": "2026-12-16T05:41:59+00:00",
+    "last_updated_at": "2026-12-16T05:44:26+00:00"
   }
 ]
