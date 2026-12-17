@@ -1,12 +1,12 @@
 {
-  "last_run_at": "2026-12-16T23:51:49+00:00",
+  "last_run_at": "2026-12-17T05:03:28+00:00",
   "total_sources": 32,
   "active_sources": 32,
-  "healthy_sources": 19,
+  "healthy_sources": 18,
   "degraded_sources": 0,
-  "failed_sources": 13,
-  "documents_discovered_today": 11,
-  "vacancies_extracted_today": 1,
-  "total_notifications": 286,
+  "failed_sources": 14,
+  "documents_discovered_today": 1,
+  "vacancies_extracted_today": 0,
+  "total_notifications": 287,
   "total_vacancies": 33
 }
