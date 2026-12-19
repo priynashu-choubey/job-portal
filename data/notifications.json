@@ -5524,5 +5524,41 @@
     "related_notification_id": null,
     "update_type": null,
     "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "nic-india-c6880ae01a87",
+    "source_id": "nic-india",
+    "organization": "National Informatics Centre (NIC)",
+    "notification_number": null,
+    "title": "Collaborative and Desktop 3D Design & Engineering Drawing Tool",
+    "official_notification_url": "https://www.nic.gov.in/project/collabcad/",
+    "source_url": "https://www.nic.gov.in/",
+    "document_type": "html",
+    "document_hash": "c6880ae01a87ff8b47a09bc457b2f2fdebe1f07059e8de160256fa06f909fba2",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-19T11:39:24+00:00",
+    "last_verified_at": "2026-12-19T11:39:24+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "cdac-india-0ef0bc64bcf0",
+    "source_id": "cdac-india",
+    "organization": "Centre for Development of Advanced Computing (C-DAC)",
+    "notification_number": null,
+    "title": "Careers",
+    "official_notification_url": "https://www.cdac.in/index.aspx?id=career",
+    "source_url": "https://www.cdac.in/index.aspx?id=current_jobs",
+    "document_type": "html",
+    "document_hash": "0ef0bc64bcf0972c12db597639fed0c49cbb9e56ec0a5fafd6e36d03b5170231",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-19T11:39:24+00:00",
+    "last_verified_at": "2026-12-19T11:39:24+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
   }
 ]
