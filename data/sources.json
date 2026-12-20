@@ -316,11 +316,11 @@
     "monitoring_frequency_hours": 48,
     "scraper_type": "html",
     "enabled": true,
-    "last_checked_at": "2026-12-18T12:11:51+00:00",
+    "last_checked_at": "2026-12-20T16:59:39+00:00",
     "last_successful_check_at": "2026-12-18T12:11:51+00:00",
     "last_detected_change_at": "2026-12-01T07:06:01+00:00",
-    "health_status": "healthy",
-    "error_message": null
+    "health_status": "failed",
+    "error_message": "Failed to fetch https://www.manit.ac.in/content/non-teaching-positions after 3 attempts: _ssl.c:1001: The handshake operation timed out"
   },
   {
     "source_id": "rpsc-rj",
@@ -401,8 +401,8 @@
     "monitoring_frequency_hours": 48,
     "scraper_type": "html",
     "enabled": true,
-    "last_checked_at": "2026-12-18T12:11:51+00:00",
-    "last_successful_check_at": "2026-12-18T12:11:51+00:00",
+    "last_checked_at": "2026-12-20T16:59:39+00:00",
+    "last_successful_check_at": "2026-12-20T16:59:39+00:00",
     "last_detected_change_at": "2026-12-01T07:06:01+00:00",
     "health_status": "healthy",
     "error_message": null
@@ -435,7 +435,7 @@
     "monitoring_frequency_hours": 48,
     "scraper_type": "html",
     "enabled": true,
-    "last_checked_at": "2026-12-18T12:11:51+00:00",
+    "last_checked_at": "2026-12-20T16:59:39+00:00",
     "last_successful_check_at": null,
     "last_detected_change_at": null,
     "health_status": "failed",
@@ -452,11 +452,11 @@
     "monitoring_frequency_hours": 48,
     "scraper_type": "html",
     "enabled": true,
-    "last_checked_at": "2026-12-18T12:11:51+00:00",
+    "last_checked_at": "2026-12-20T16:59:39+00:00",
     "last_successful_check_at": "2026-12-18T12:11:51+00:00",
     "last_detected_change_at": "2026-12-18T12:11:51+00:00",
-    "health_status": "healthy",
-    "error_message": null
+    "health_status": "failed",
+    "error_message": "Failed to fetch https://www.tnpsc.gov.in/ after 3 attempts: timed out"
   },
   {
     "source_id": "keralapsc-kl",
@@ -469,8 +469,8 @@
     "monitoring_frequency_hours": 48,
     "scraper_type": "html",
     "enabled": true,
-    "last_checked_at": "2026-12-18T12:11:51+00:00",
-    "last_successful_check_at": "2026-12-18T12:11:51+00:00",
+    "last_checked_at": "2026-12-20T16:59:39+00:00",
+    "last_successful_check_at": "2026-12-20T16:59:39+00:00",
     "last_detected_change_at": "2026-12-18T12:11:51+00:00",
     "health_status": "healthy",
     "error_message": null
@@ -486,11 +486,11 @@
     "monitoring_frequency_hours": 48,
     "scraper_type": "html",
     "enabled": true,
-    "last_checked_at": "2026-12-18T12:11:51+00:00",
+    "last_checked_at": "2026-12-20T16:59:39+00:00",
     "last_successful_check_at": "2026-12-18T12:11:51+00:00",
     "last_detected_change_at": "2026-12-18T12:11:51+00:00",
-    "health_status": "healthy",
-    "error_message": null
+    "health_status": "failed",
+    "error_message": "Failed to fetch https://www.opsc.gov.in/Public/OPSC/Default.aspx after 3 attempts: timed out"
   },
   {
     "source_id": "apsc-as",
@@ -503,7 +503,7 @@
     "monitoring_frequency_hours": 48,
     "scraper_type": "html",
     "enabled": true,
-    "last_checked_at": "2026-12-18T12:11:51+00:00",
+    "last_checked_at": "2026-12-20T16:59:39+00:00",
     "last_successful_check_at": "2026-12-01T07:06:01+00:00",
     "last_detected_change_at": "2026-12-01T07:06:01+00:00",
     "health_status": "failed",
@@ -520,7 +520,7 @@
     "monitoring_frequency_hours": 48,
     "scraper_type": "html",
     "enabled": true,
-    "last_checked_at": "2026-12-18T12:11:51+00:00",
+    "last_checked_at": "2026-12-20T16:59:39+00:00",
     "last_successful_check_at": "2026-12-01T07:06:01+00:00",
     "last_detected_change_at": "2026-12-01T07:06:01+00:00",
     "health_status": "failed",
@@ -537,7 +537,7 @@
     "monitoring_frequency_hours": 48,
     "scraper_type": "html",
     "enabled": true,
-    "last_checked_at": "2026-12-18T12:11:51+00:00",
+    "last_checked_at": "2026-12-20T16:59:39+00:00",
     "last_successful_check_at": "2026-12-01T07:06:01+00:00",
     "last_detected_change_at": "2026-12-01T07:06:01+00:00",
     "health_status": "failed",
