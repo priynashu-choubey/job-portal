@@ -6298,5 +6298,23 @@
     "related_notification_id": null,
     "update_type": null,
     "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "nic-india-550e6bdd2a3f",
+    "source_id": "nic-india",
+    "organization": "National Informatics Centre (NIC)",
+    "notification_number": null,
+    "title": "Collaborative and Desktop 3D Design & Engineering Drawing Tool",
+    "official_notification_url": "https://www.nic.gov.in/project/collabcad/",
+    "source_url": "https://www.nic.gov.in/",
+    "document_type": "html",
+    "document_hash": "550e6bdd2a3f73f44b827ed944443af82c02573a55c84588f40187a6869f05a2",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-23T05:14:53+00:00",
+    "last_verified_at": "2026-12-23T05:14:53+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
   }
 ]
