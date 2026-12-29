@@ -1726,5 +1726,54 @@
     "application_status": "unknown",
     "first_discovered_at": "2026-12-28T15:50:53+00:00",
     "last_updated_at": "2026-12-28T15:52:21+00:00"
+  },
+  {
+    "vacancy_id": "cdac-india-5aef96d1519c-v1",
+    "notification_id": "cdac-india-5aef96d1519c",
+    "organization": "Centre for Development of Advanced Computing (C-DAC)",
+    "organization_category": "Central Government",
+    "post_name": "System Administrator",
+    "department": "",
+    "job_description": "Centre for Development of Advanced Computing (C-DAC), is a Scientific Society of the Department of Information Technology under the Ministry of Electronics and Information Technology, Government of India. C-DAC has today emerged as a premier R&D organization in ICT&E (Information, Communications Technologies and Electronics) in the country, working on strengthening national technological capabilities in the context of global developments in the field and responding to change…",
+    "employment_type": "Project-Based Job",
+    "employer": "Centre for Development of Advanced Computing (C-DAC)",
+    "recruiting_agency": "",
+    "staffing_agency": "",
+    "job_location": "All India",
+    "state": "All India",
+    "district": "",
+    "qualification": [
+      "MCA",
+      "Computer Science",
+      "Information Technology"
+    ],
+    "eligible_degrees": [
+      "MCA"
+    ],
+    "eligible_branches": [
+      "Computer Science",
+      "Information Technology"
+    ],
+    "experience_required": "",
+    "age_limit": "is 57 years at the time of the submission of application. In",
+    "application_fee": "",
+    "selection_process": "",
+    "vacancy_breakdown": "",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_description": "",
+    "vacancies_count": null,
+    "application_start_date": null,
+    "application_end_date": null,
+    "notification_date": null,
+    "application_url": "",
+    "official_notification_url": "https://www.cdac.in/index.aspx?id=job_corp_CAE_2020",
+    "source_url": "https://www.cdac.in/index.aspx?id=current_jobs",
+    "document_hash": "5aef96d1519c843db75afd59e2cd928cc6628e1876d4e3b754c779dbd1f8f6cd",
+    "it_relevance": "HIGH",
+    "verification_status": "Extracted details awaiting verification",
+    "application_status": "unknown",
+    "first_discovered_at": "2026-12-29T01:35:59+00:00",
+    "last_updated_at": "2026-12-29T01:38:32+00:00"
   }
 ]
