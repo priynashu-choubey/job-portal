@@ -7630,5 +7630,41 @@
     "related_notification_id": null,
     "update_type": null,
     "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "nic-india-51b5ad38f619",
+    "source_id": "nic-india",
+    "organization": "National Informatics Centre (NIC)",
+    "notification_number": null,
+    "title": "Collaborative and Desktop 3D Design & Engineering Drawing Tool",
+    "official_notification_url": "https://www.nic.gov.in/project/collabcad/",
+    "source_url": "https://www.nic.gov.in/",
+    "document_type": "html",
+    "document_hash": "51b5ad38f6191fc18e4506947fc07b499cc096c4dfe2361781f6e64352f3ec07",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-30T05:29:24+00:00",
+    "last_verified_at": "2026-12-30T05:29:24+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "bpsc-br-b8922b523cf5",
+    "source_id": "bpsc-br",
+    "organization": "Bihar Public Service Commission (BPSC)",
+    "notification_number": null,
+    "title": "Important Notices: Updated Examination Dates for Advt. No. 15/2026 -TRE 4.0 and Advt. No. 16/2026 AEDO",
+    "official_notification_url": "https://bpsc.bihar.gov.in/wp-content/uploads/2025/06/Calendar-AEDO-TRE_4.pdf",
+    "source_url": "https://bpsc.bihar.gov.in/",
+    "document_type": "pdf",
+    "document_hash": "b8922b523cf5c03d207b3b7c9c19f388d8751643bee7c8219ecaca98d8ecfc19",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-30T05:29:24+00:00",
+    "last_verified_at": "2026-12-30T05:29:24+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
   }
 ]

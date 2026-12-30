@@ -1860,8 +1860,8 @@
     "source_url": "https://www.opsc.gov.in/Public/OPSC/Default.aspx",
     "document_hash": "5c1246d5de7ac48ef2fb1e72039fa0709d41cbeec43d472ba99054b22d17d00b",
     "it_relevance": "HIGH",
-    "verification_status": "Extracted details awaiting verification",
-    "application_status": "open",
+    "verification_status": "Expired",
+    "application_status": "closed",
     "first_discovered_at": "2026-12-29T14:42:29+00:00",
     "last_updated_at": "2026-12-29T14:45:15+00:00"
   },
