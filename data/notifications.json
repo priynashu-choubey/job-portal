@@ -7756,5 +7756,41 @@
     "related_notification_id": null,
     "update_type": null,
     "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "nic-india-a956d7aec098",
+    "source_id": "nic-india",
+    "organization": "National Informatics Centre (NIC)",
+    "notification_number": null,
+    "title": "Collaborative and Desktop 3D Design & Engineering Drawing Tool",
+    "official_notification_url": "https://www.nic.gov.in/project/collabcad/",
+    "source_url": "https://www.nic.gov.in/",
+    "document_type": "html",
+    "document_hash": "a956d7aec098bdd074cbdcc6509e0c0e79fda5321eac9c24853709c2546a915f",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-31T05:30:42+00:00",
+    "last_verified_at": "2026-12-31T05:30:42+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
+  },
+  {
+    "notification_id": "ncs-india-7136435cd5e3",
+    "source_id": "ncs-india",
+    "organization": "National Career Service (NCS)",
+    "notification_number": null,
+    "title": "https://ncsdocs...",
+    "official_notification_url": "https://ncsdocsstorage.blob.core.windows.net/ncsdocsstorage/common%2Fclassifieds%2Fclassified_1798624310189.pdf?sv=2023-11-03&spr=https&st=2026-12-30T09%3A46%3A50Z&se=2028-12-30T09%3A51%3A50Z&sr=b&sp=r&sig=jXl94%2B1gtcmCLHfK%2Bu3tOJp2giBUF3lRD6sKOALnAbs%3D",
+    "source_url": "https://ncs.gov.in",
+    "document_type": "pdf",
+    "document_hash": "7136435cd5e3005a98a3a02f4923d731cd4a608874333c77815b824864832578",
+    "notification_date": null,
+    "first_discovered_at": "2026-12-31T05:30:42+00:00",
+    "last_verified_at": "2026-12-31T05:30:42+00:00",
+    "verification_status": "Official recruitment page detected",
+    "related_notification_id": null,
+    "update_type": null,
+    "extraction_status": "non_it"
   }
 ]
